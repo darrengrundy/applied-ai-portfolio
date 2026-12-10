@@ -57,7 +57,9 @@ Resource names are shown. Subscription and tenant IDs, keys and endpoint URLs ar
 
 **Response:** not kept from the original September run. Azure doesn't log playground chats.
 
-_Pending: a fresh playground excerpt, plus redacted screenshots of the project home page, the portal playground and the Foundry Toolkit playground in VS Code._
+**Live check, 11 December 2026:** the retained playground returned the requested short confirmation. This verifies current portal inference; local SDK authentication and the Lab 1.3 application remain untested.
+
+_Pending: redacted screenshots of the project home page, the portal playground and the Foundry Toolkit playground in VS Code._
 
 ## Testing and evidence
 
@@ -65,7 +67,7 @@ _Pending: a fresh playground excerpt, plus redacted screenshots of the project h
 |---|---|---|
 | Foundry project created | Activity log: project and resource created in rg-grundy_darren-4177, East US 2, 6–7 Sep 2026 | Verified |
 | Model deployed | `gpt-4.1` deployment on 6 Sep 2026, shown in the project's deployments | Verified |
-| Model responding in playground | Not recorded by Azure. Pending a fresh playground screenshot | Not independently verifiable |
+| Model responding in playground | Live playground check on 11 Dec 2026 returned the requested short confirmation; original September response not retained | Current portal inference verified |
 | Key and endpoints viewed | Activity log: List Keys events 7–8 Sep and 13 Oct 2026 (values withheld) | Verified |
 | VS Code connected to project | Pending screenshot | Pending |
 
@@ -76,7 +78,7 @@ Cleanup: the resource group was deliberately kept so later labs can reuse it.
 ## Known limitations
 
 - Portal-only lab, so there is no source code to run
-- The lab was done before Microsoft updated it to gpt-5.2 and the Foundry Toolkit step
+- The lab was done before Microsoft updated it to gpt-5.2 and the Foundry Toolkit step. The model difference alone does not invalidate the demonstrated portal outcomes; the added VS Code step remains pending
 - Playground chats aren't logged by Azure, so the original prompt and response weren't kept
 
 ## What I learned
