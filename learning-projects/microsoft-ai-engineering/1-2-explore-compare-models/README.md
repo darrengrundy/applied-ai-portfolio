@@ -69,7 +69,7 @@ Evidence reviewed in the Foundry portal on 2026-11-27. Screenshots weren't kept 
 
 ## Known limitations
 
-- The lab has changed since I ran it. It now compares `gpt-5.2` with `gpt-5-mini`, where my run used `gpt-4.1`
+- The lab has changed since I ran it. It now compares `gpt-5.2` with `gpt-5-mini`, where my run used `gpt-4.1`. The model difference alone does not invalidate the completed comparison and evaluation outcomes. The exact reason for the original model choice was not retained; no specific quota or availability constraint is claimed
 - The current lab tells you to remove the Safety evaluators. My run kept them, which only adds checks
 - The evaluation used synthetic data, not data from my domain
 
