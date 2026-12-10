@@ -8,11 +8,13 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 
 ## How labs are run
 
-- **Subscription:** labs are run in my personal pay-as-you-go Azure subscription (`AI-103-labs`), separate from any employer or course tenant. Earlier DAX work was run on the course subscription.
+- **Subscription:** labs are run in my personal pay-as-you-go Azure subscription, separate from any employer or course tenant. Earlier DAX work was run on the course subscription.
 - **Portal first, then code:** the early labs are completed in the Microsoft Foundry portal; later labs use VS Code with the Python SDKs and `DefaultAzureCredential` (Azure CLI sign-in), consistent with the rest of this repository.
 - **One folder per lab:** each completed lab gets its own folder in this directory, named `<number>-<short-name>` (for example `1-2-explore-compare-models/`), scaffolded from [`templates/PROJECT_README_TEMPLATE.md`](../../templates/PROJECT_README_TEMPLATE.md). Shared DAX labs link to the existing DAX project instead of duplicating it.
 - **Clean-up:** each lab's resource group is deleted when the lab is finished, unless a later lab reuses it.
 - **Security:** `.env` files, keys, endpoints, tenant IDs and email addresses are never committed; screenshots are scrubbed before publishing.
+
+**Model choice:** record the model actually used. A different model from the current guide does not by itself invalidate a completed exercise when the required capabilities and exercise outcomes were demonstrated. Record any known compatibility constraints; unfinished exercise steps remain pending. This tracker records portfolio evidence, not formal assessment credit.
 
 ## Status key
 
