@@ -4,12 +4,12 @@
 
 ## Project status
 
-**Status:** Scripts updated with API key auth fallback — ready for local run
+**Status:** Complete - synchronous streaming and asynchronous clients validated live with Entra ID on 11 December 2026
 
 **Context:** AI Engineering Bootcamp assignment
 
 **Implemented:** July 2026  
-**Updated:** August 2026
+**Updated:** 11 December 2026
 
 ## Problem
 
@@ -88,11 +88,11 @@ Enter a prompt (or type "quit" to exit): quit
 
 The second exchange confirms `previous_response_id` is working: the model answered without the user repeating context from the first turn.
 
-`chat_async.py` — asynchronous client. Static review confirms the required `async def main`, `await client.responses.create`, and `asyncio.run(main())` patterns are present alongside the same API key / Entra ID dual-auth factory. A separate live run is a remaining step.
+**Live revalidation, 11 December 2026 (shared with [AI-103 Lab 1.3](../../microsoft-ai-engineering/1-3-generative-ai-chat-app/)):** both published clients were run against a compatible existing `gpt-4.1` deployment using `DefaultAzureCredential`. The streaming client remembered the synthetic word `wombat` in a follow-up; the async client remembered `echidna`. Both exited cleanly with `quit`. The async credential session and both SDK clients are closed on exit. Configuration loads only this project's `.env`, avoiding unrelated parent-folder settings. The API-key fallback was not exercised in this revalidation.
 
 ## Known limitations
 
-- No live terminal output has been retained as evidence yet.
+- Synthetic terminal excerpts are recorded in the linked AI-103 evidence page; screenshots are not retained.
 - Conversation state exists only for the lifetime of the process.
 - The console interface does not include retry, telemetry, content-safety display, or persistent history.
 - Model availability, API behaviour, and Foundry portal terminology may change while these services are evolving.
