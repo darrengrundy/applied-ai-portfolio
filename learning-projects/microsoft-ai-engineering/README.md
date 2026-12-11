@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 9 of 30 labs run hands-on in my own subscription (30%) · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 10 of 30 labs run hands-on in my own subscription (33%; includes lab 2.6 Agent Framework adaptation) · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -54,7 +54,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | 2.3 | [Integrate MCP tools with Azure AI Agents](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/03-mcp-integration.html) | 2026-12-11 (own subscription) | [Complete - lab evidence](2-3-mcp-tool-integration/) | MCP server exposing a mock consignment-tracking API |
 | 2.4 | [Build knowledge-enhanced AI agents with Foundry IQ](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/04-integrate-agent-with-foundry-iq.html) | 2026-12-11 (own subscription) | [Complete - lab evidence](2-4-foundry-iq-product-agent/) · Curriculum overlap - DAX #9 | Agent grounded on Chain of Responsibility (CoR) guidance documents |
 | 2.5 | [Integrate your agent with Microsoft 365](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/05a-m365-teams-integration.html) | | Pending - agent grounded and tested; Teams publishing blocked because Teams is not provisioned in personal tenant | Transport-desk agent published to Teams |
-| 2.6 | [Build agent-driven workflows using Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/06-build-workflow-ms-foundry.html) | | Pending - portal reports visual workflows retired 2026-12-01; Agent Framework adaptation not yet built · Curriculum overlap - DAX #10 | Freight-invoice approval workflow with a human approval step |
+| 2.6 | [Build agent-driven workflows using Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/06-build-workflow-ms-foundry.html) | 2026-12-11 (own subscription; Agent Framework adaptation) | [Complete - adapted lab evidence](2-6-agent-framework-workflow/) · Visual builder retired; curriculum overlap - DAX #10 | Freight-invoice approval workflow with a human approval step |
 | 2.7 | [Develop an AI agent with Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/07-agent-framework.html) | | Planned | Carrier performance agent built with the Agent Framework SDK |
 | 2.8 | [Orchestrate a multi-agent solution using Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/08-agent-framework-multi-agents.html) | | Related work - verify | Builds on the [CoR multi-agent prototype](../../my-lane-projects/transport-cor-multi-agent/) |
 | 2.9 | [Discover Azure AI Agents with A2A](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/09-multi-remote-agents-with-a2a.html) | | Planned | Shipper agent negotiating a booking with a remote carrier agent |
