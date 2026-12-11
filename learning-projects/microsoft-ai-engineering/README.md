@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 6 of 30 labs run hands-on in my own subscription (20%) · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 7 of 30 labs run hands-on in my own subscription (23%) · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -50,7 +50,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | # | Exercise | Lab run | Portfolio status | Supply-chain adaptation |
 |---:|---|---|---|---|
 | 2.1 | [Develop AI agents with Microsoft Foundry and Visual Studio Code](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/01-build-agent-portal-and-vscode.html) | 2026-12-11 (own subscription) | [Complete - lab evidence](2-1-it-support-agent/) · [Related implementation - DAX #4](../ai-engineering-bootcamp/04-ai-agent/) | Delivery exception agent built in the portal and extended in VS Code |
-| 2.2 | [Integrate custom tools into your agent](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/02-agent-custom-tools.html) | | Related work - verify | Custom function scoring carrier on-time performance from a CSV |
+| 2.2 | [Integrate custom tools into your agent](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/02-agent-custom-tools.html) | 2026-12-11 (own subscription) | [Complete - lab evidence](2-2-custom-function-tools/) | Custom function scoring carrier on-time performance from a CSV |
 | 2.3 | [Integrate MCP tools with Azure AI Agents](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/03-mcp-integration.html) | | Related work - verify | MCP server exposing a mock consignment-tracking API |
 | 2.4 | [Build knowledge-enhanced AI agents with Foundry IQ](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/04-integrate-agent-with-foundry-iq.html) | | Planned - shared with DAX #9 | Agent grounded on Chain of Responsibility (CoR) guidance documents |
 | 2.5 | [Integrate your agent with Microsoft 365](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/05a-m365-teams-integration.html) | | Planned | Transport-desk agent published to Teams |
