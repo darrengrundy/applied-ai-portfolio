@@ -58,6 +58,10 @@ Outcomes for Microsoft's three example prompts, run against the model with `Guar
 
 This is a better result than the original plan anticipated (which expected a blanket false-positive block on the first-aid question). It demonstrates the two intervention layers the "What I expect to learn" section below calls out are genuinely independent: prompts 1 and 2 never triggered the Foundry-level guardrail at all - the model's own training-based refusal handled them - while prompt 3 shows the *same conversation* being partly answered normally and partly blocked by the explicit `Self-harm (Medium)` output-side control, turn by turn, rather than filtering the whole topic uniformly.
 
+## AI-103 rerun - 11 December 2026
+
+A separate [AI-103 Lab 1.6 run](../../microsoft-ai-engineering/1-6-responsible-ai-guardrails/) used an existing compatible `gpt-4.1` deployment in the learner's own subscription. This time, a default-policy baseline was captured before applying stricter filters: two model refusals and one first-aid answer, without explicit filter errors. Management-plane verification confirmed all eight strict prompt/completion category controls and their attachment. The learner confirmed retesting; individual post-change outputs were not retained, so no specific new block outcome is claimed. This does not change the August results or their baseline limitation below.
+
 ## Known limitations
 
 - **No clean default-guardrail baseline.** The custom `Guardrails54` policy was already applied before the three test prompts were run, so the results above show behaviour *under the strict guardrail*, not a true before/after diff against Foundry's out-of-the-box defaults. A genuine baseline would require temporarily reverting the deployment's RAI policy, re-running the same three prompts, then re-applying `Guardrails54` - not done here to avoid leaving the shared course deployment in a weaker state.
