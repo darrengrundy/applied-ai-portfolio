@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>Network Design | My Lane AI</title>
+  <meta name="description" content="Network Design: a synthetic Australian freight network comparing the current route with a direct option on cost, distance and delivery service, in interactive 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Network Design | My Lane AI">
+  <meta property="og:description" content="Why does a Darwin order travel west before it goes north? Compare the current network with a direct option: 30% lower modelled transport cost on the same 871 synthetic orders.">
+  <meta property="og:url" content="https://demos.mylaneai.com.au/network-design/">
+  <meta property="og:image" content="https://demos.mylaneai.com.au/network-design/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+  </script>
+  <style>
+    :root{--ink:#172a29;--muted:#5f706e;--line:#dce3dd;--paper:#fff;--wash:#f4f6f2;--teal:#087d70;--teal-deep:#075b54;--teal-pale:#e7f2ed;--amber:#b86c2c;--amber-pale:#fbf0e4;--late:#b4472e;--night:#153b3a;--shadow:0 12px 34px rgba(26,54,48,.065)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{height:66px;padding:0 max(24px,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,255,255,.88)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;letter-spacing:.09em}
+    .brand-sep{width:1px;height:20px;background:var(--line)}.brand-product{font-size:15px;font-weight:780;letter-spacing:-.01em;color:var(--teal-deep)}
+    .product-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-pale);color:var(--teal-deep);border-radius:99px;padding:6px 13px 6px 9px;font-size:14px;font-weight:800;letter-spacing:.01em}.product-tag i{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+    .brand-mark{height:27px;width:27px;border-radius:8px;background:var(--night);color:#a9d7c3;display:grid;place-items:center;font-size:12px}
+    .header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:#62a78e;display:inline-block;margin-right:6px}
+    .wrap{max-width:1240px;margin:auto;padding:34px 24px 62px}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:28px}
+    .eyebrow{color:var(--teal);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    .hero h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.06;max-width:800px;margin:10px 0 12px;font-weight:740}
+    .hero p{max-width:750px;color:var(--muted);font-size:16px;margin:0}
+    .case-tag{white-space:nowrap;border:1px solid #d7e3dc;background:#fff;padding:9px 12px;border-radius:99px;color:#45625a;font-size:12px;font-weight:750}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 25px}
+    .kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-height:112px}
+    .kpi-top{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.075em}
+    .kpi-value{font-size:30px;font-weight:780;letter-spacing:-.045em;line-height:1.15;margin:6px 0 3px;font-variant-numeric:tabular-nums}
+    .kpi-value small{font-size:17px;color:#91a09b;font-weight:650;letter-spacing:0}
+    .kpi-note{color:var(--muted);font-size:12.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+    .kpi.highlight{background:var(--night);border-color:var(--night);color:#fff}
+    .kpi.highlight .kpi-top,.kpi.highlight .kpi-note{color:#c5dad2}
+    .kpi.highlight .kpi-value{color:#b3e0c8}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:29px 0 12px}
+    .section-head h2{margin:0;font-size:20px;letter-spacing:-.025em}
+    .section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+    .view-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+    .view-bar .bar-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+    .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+    .chip:hover{border-color:#b9cbc1}
+    .chip[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:#fff}
+    .chip.ghost{background:transparent}
+    .chip-sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+    .scenes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .scene-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+    .scene-top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 12px;gap:12px}
+    .state-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.09em}
+    .state-label.current{color:#9c5e28}.state-label.future{color:var(--teal)}
+    .state-dot{height:8px;width:8px;border-radius:50%;background:currentColor}
+    .scene-title{margin:5px 0 1px;font-size:19px;letter-spacing:-.025em}
+    .scene-route{margin:0;color:var(--muted);font-size:13px}
+    .scene-stats{text-align:right;color:var(--muted);font-size:12px;white-space:nowrap;padding-top:2px}
+    .scene-stats strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+    .scene-view{height:400px;position:relative;background:#e3ecef}
+    .scene-view canvas{display:block;width:100%;height:100%;outline:0;cursor:grab}
+    .scene-view canvas:active{cursor:grabbing}
+    .race{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+    .race-badge{background:rgba(255,255,255,.92);border:1px solid rgba(210,222,214,.9);border-radius:10px;padding:8px 11px;box-shadow:0 4px 14px rgba(20,50,45,.08);min-width:150px}
+    .race-day{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+    .race-status{font-size:12px;color:var(--muted);font-weight:650}
+    .net-badge{background:rgba(255,255,255,.88);border:1px solid rgba(210,222,214,.9);border-radius:10px;padding:7px 10px;font-size:12px;color:var(--muted);text-align:right;line-height:1.35}
+    .net-badge strong{display:block;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+    .net-badge:empty,.race-badge[hidden]{display:none}
+    .race-badge.late .race-day,.race-badge.late .race-status{color:var(--late)}
+    .race-badge.done .race-status{color:var(--teal-deep)}
+    .race-badge.done.late .race-status{color:var(--late)}
+    .race-track{position:absolute;left:12px;right:12px;bottom:12px;height:22px;pointer-events:none}
+    .race-track .rail{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
+    .race-track .fill{position:absolute;left:0;top:9px;height:4px;border-radius:4px;width:0}
+    .race-track .promise{position:absolute;top:2px;width:2px;height:18px;background:var(--ink);opacity:.55}
+    .race-track .promise span{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.85);padding:1px 6px;border-radius:5px}
+    .scene-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:32px;text-align:center;color:#536963;font-size:14px;background:#eef3ef}
+    .scene-foot{padding:11px 17px 13px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12.5px}
+    .scene-foot strong{color:var(--ink);font-weight:700}
+    .trace{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px;display:grid;grid-template-columns:1.3fr 1.6fr 1fr 1fr 1.25fr;gap:13px;align-items:center}
+    .trace-select label{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-bottom:4px}
+    .trace-select select{width:100%;background:#f9fbf9;border:1px solid var(--line);border-radius:8px;padding:8px 9px;color:var(--ink);font:inherit;font-size:13px}
+    .trace-item{border-left:1px solid var(--line);padding-left:13px;min-width:0}
+    .trace-item label{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .trace-item strong{display:block;font-size:16px;letter-spacing:-.02em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .trace-item.route strong{font-size:13px;letter-spacing:0}
+    .trace-item.gain strong{color:var(--teal-deep)}
+    .decision{margin-top:26px;display:grid;grid-template-columns:.85fr 2.15fr;gap:24px;align-items:start}
+    .decision-intro h2{margin:0;font-size:20px;letter-spacing:-.025em}
+    .decision-intro p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+    .decision-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 12px;min-height:112px}
+    .step-index{font-size:11px;color:var(--teal);font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+    .step strong{display:block;font-size:14px;margin:5px 0 3px}
+    .step span{display:block;color:var(--muted);font-size:12.5px;line-height:1.42}
+    .scope{margin-top:22px;padding:14px 16px;background:#edf1ed;border-radius:10px;color:#4f605c;font-size:13px;line-height:1.55}
+    .scope strong{color:#273e3a}
+    .footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;display:flex;justify-content:space-between;color:#6f7c78;font-size:11px;letter-spacing:.02em}
+    @media(max-width:1100px){.kpis{grid-template-columns:1fr 1fr}}
+    @media(max-width:900px){.hero{display:block}.case-tag{display:inline-flex;margin-top:16px}.scenes{grid-template-columns:1fr}.scene-view{height:380px}.trace{grid-template-columns:1fr 1.5fr 1fr 1fr}.trace-select{grid-column:1/-1}.decision{grid-template-columns:1fr}}
+    @media(max-width:600px){.net-badge{font-size:11px;padding:5px 8px}.net-badge strong{font-size:13px}header{height:58px;padding:0 16px}.brand>span:nth-child(2),.brand-sep{display:none}.header-right{display:none}.wrap{padding:26px 14px 42px}.hero h1{font-size:32px}.kpis{gap:8px;margin:20px 0}.kpi{padding:12px;min-height:100px}.kpi-value{font-size:24px}.section-head{display:block}.scene-top{padding:14px 13px 10px}.scene-view{height:320px}.race-badge{min-width:0;padding:6px 9px}.race-day{font-size:18px}.trace{grid-template-columns:1fr 1fr;padding:12px;gap:9px}.trace-item{padding-left:9px}.trace-item:nth-child(2){grid-column:1/-1}.decision-steps{grid-template-columns:1fr 1fr}.footer{display:block}.footer span{display:block;margin-bottom:4px}}
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="brand-mark">ML</span><span>MY LANE AI</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-product">Network Design</span></div><div class="header-right"><span><i class="status-dot"></i>SYNTHETIC NETWORK STUDY</span></div></header>
+  <main class="wrap">
+    <section class="hero"><div><div class="product-tag"><i aria-hidden="true"></i>Network Design</div><h1 id="headline">Why does this order take the long way?</h1><p id="heroSub">See the current route, compare a direct option, and see what changes in cost, distance and service.</p></div><div class="case-tag">Illustrative Australian network&nbsp; · &nbsp;Synthetic data</div></section>
+
+    <section class="kpis" aria-label="Network comparison summary">
+      <div class="kpi highlight"><div class="kpi-top">Estimated transport cost</div><div class="kpi-value" id="kpiCost">–</div><div class="kpi-note" id="kpiCostNote"></div></div>
+      <div class="kpi"><div class="kpi-top">Distance travelled</div><div class="kpi-value" id="kpiKm">–</div><div class="kpi-note" id="kpiKmNote"></div></div>
+      <div class="kpi"><div class="kpi-top">Delivery promise met</div><div class="kpi-value" id="kpiService">–</div><div class="kpi-note" id="kpiServiceNote"></div></div>
+      <div class="kpi"><div class="kpi-top">Orders sent the long way</div><div class="kpi-value" id="kpiWestEast">–</div><div class="kpi-note" id="kpiWestEastNote"></div></div>
+    </section>
+
+    <div class="section-head"><div><h2>One order. Two network states.</h2><p>Thin lines are every lane used by the same comparison orders. Line width and the numbers show order volume, and each small parcel stands for about 6 orders. The bold line is the selected order: both of its parcels leave on day 0. Drag to rotate, scroll to zoom, click a site to fly to it.</p></div></div>
+    <div class="view-bar" role="toolbar" aria-label="Camera views">
+      <span class="bar-label">View</span>
+      <button class="chip" data-view="australia" aria-pressed="false">Australia</button>
+      <button class="chip" data-view="route" aria-pressed="false">Fit route</button>
+      <span class="chip-sep" aria-hidden="true"></span>
+      <span class="bar-label">Zoom to site</span>
+      <span id="siteChips" style="display:contents"></span>
+      <span class="chip-sep" aria-hidden="true"></span>
+      <span class="bar-label">Show</span>
+      <button class="chip" id="layerNetwork" aria-pressed="true">All flows</button>
+      <button class="chip" id="layerOrder" aria-pressed="true">This order</button>
+      <span class="chip-sep" aria-hidden="true"></span>
+      <button class="chip ghost" id="replayIntro">Replay intro</button>
+      <button class="chip ghost" id="replayRace">Restart race</button>
+    </div>
+
+    <section class="scenes" id="scenes" aria-label="Three dimensional current and future network views">
+      <article class="scene-card"><div class="scene-top"><div><div class="state-label current"><span class="state-dot"></span>Current state</div><h3 class="scene-title">The observed network</h3><p class="scene-route" id="currentRouteLabel"></p></div><div class="scene-stats"><strong id="currentMoves"></strong><span id="currentTransit"></span></div></div>
+        <div class="scene-view"><canvas id="currentScene" aria-label="Three dimensional view of the current warehouse route"></canvas>
+          <div class="race"><div class="race-badge" id="raceCurrent"><div class="race-day">Day 0</div><div class="race-status">Leaving</div></div><div class="net-badge" id="netCurrent"></div></div>
+          <div class="race-track" id="trackCurrent"><div class="rail"></div><div class="fill" style="background:#c17a3b"></div><div class="promise"><span></span></div></div>
+          <div class="scene-fallback"></div></div>
+        <div class="scene-foot"><span id="currentFoot"></span><span id="currentCost"></span></div></article>
+      <article class="scene-card"><div class="scene-top"><div><div class="state-label future"><span class="state-dot"></span>Future state</div><h3 class="scene-title">A direct option</h3><p class="scene-route" id="futureRouteLabel"></p></div><div class="scene-stats"><strong id="futureMoves"></strong><span id="futureTransit"></span></div></div>
+        <div class="scene-view"><canvas id="futureScene" aria-label="Three dimensional view of the future warehouse route"></canvas>
+          <div class="race"><div class="race-badge" id="raceFuture"><div class="race-day">Day 0</div><div class="race-status">Leaving</div></div><div class="net-badge" id="netFuture"></div></div>
+          <div class="race-track" id="trackFuture"><div class="rail"></div><div class="fill" style="background:#087d70"></div><div class="promise"><span></span></div></div>
+          <div class="scene-fallback"></div></div>
+        <div class="scene-foot"><span id="futureFoot"></span><span id="futureCost"></span></div></article>
+    </section>
+
+    <section class="trace" aria-label="Order level comparison">
+      <div class="trace-select"><label for="caseSelect">Explore a synthetic order</label><select id="caseSelect"></select></div>
+      <div class="trace-item route"><label>Current route</label><strong id="currentRouteShort"></strong></div>
+      <div class="trace-item gain"><label>Modelled cost difference</label><strong id="orderSaving"></strong></div>
+      <div class="trace-item"><label>Distance</label><strong id="distancePair"></strong></div>
+      <div class="trace-item"><label>Days in transit</label><strong id="promisePair"></strong></div>
+    </section>
+
+    <section class="decision"><div class="decision-intro"><div class="eyebrow">Architecture choices</div><h2>A clear route from data to decision</h2><p>Deterministic calculations own the numbers. Specialist roles check evidence and risk. A person owns the final action.</p></div><div class="decision-steps"><div class="step"><div class="step-index">01 / Evidence</div><strong>Check the route history</strong><span>Data quality role flags missing movements and broken order links.</span></div><div class="step"><div class="step-index">02 / Model</div><strong>Compare eligible lanes</strong><span>Route engine prices each path and checks the delivery promise.</span></div><div class="step"><div class="step-index">03 / Review</div><strong>Challenge the result</strong><span>Service and evidence roles question risk and savings claims.</span></div><div class="step"><div class="step-index">04 / Decide</div><strong>Confirm the operation</strong><span>Human review checks lane access, stock and capacity.</span></div></div></section>
+    <div class="scope" id="scopeNote"></div>
+    <div class="footer"><span>MY LANE AI &nbsp; / &nbsp; NETWORK DESIGN</span><span>SUPPORT FOR DISCUSSION &nbsp; · &nbsp; NOT A LIVE ROUTING SYSTEM</span></div>
+  </main>
+
+  <!-- Data and page text. Plain script, so the numbers and order details still work if the 3D view cannot load. -->
+  <script>
+  (function(){
+    const DATA = __PAYLOAD__;
+    const summary = DATA.summary, nodes = DATA.nodes;
+    const examples = (summary.showcase_orders && summary.showcase_orders.length ? summary.showcase_orders : [summary.showcase_order]).filter(Boolean);
+    const nodeById = Object.fromEntries(nodes.map(n => [n.node_id, n]));
+    const city = id => (nodeById[id] && nodeById[id].name.split(' ')[0]) || id;
+    const roleWord = {supply:'supply', candidate_dc:'distribution centre', cross_dock:'cross dock'};
+    const money = v => new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0}).format(v);
+    const moneyK = v => v >= 1e6 ? '$' + (v/1e6).toFixed(2) + 'M' : '$' + Math.round(v/1e3) + 'k';
+    const number = v => new Intl.NumberFormat('en-AU',{maximumFractionDigits:0}).format(v);
+    const kmM = v => (v/1e6).toFixed(2) + 'M km';
+    const pct = v => (Math.round(v*10)/10).toString().replace(/\.0$/,'') + '%';
+    const $ = id => document.getElementById(id);
+    const days = v => Number(v);
+
+    // Executive metrics, all read from the scenario output.
+    const cur = summary.current, fut = summary.future, diff = summary.difference, n = summary.comparison_cohort_orders;
+    $('kpiCost').textContent = Math.round(diff.estimated_cost_reduction_pct) + '% lower';
+    $('kpiCostNote').textContent = `${moneyK(cur.estimated_transport_cost_aud)} to ${moneyK(fut.estimated_transport_cost_aud)}, ${moneyK(diff.estimated_cost_reduction_aud)} less on the same ${number(n)} orders`;
+    const kmPct = diff.distance_reduction_km / cur.distance_km * 100;
+    $('kpiKm').textContent = Math.round(kmPct) + '% less';
+    $('kpiKmNote').textContent = `${kmM(cur.distance_km)} to ${kmM(fut.distance_km)}, and ${number(diff.movement_legs_reduced)} fewer movement legs (${number(cur.movement_legs)} to ${number(fut.movement_legs)})`;
+    $('kpiService').innerHTML = `${pct(cur.service_attainment_pct)} <small>to</small> ${pct(fut.service_attainment_pct)}`;
+    $('kpiServiceNote').textContent = `Same ${number(n)} orders. The model only picks paths that meet the promise where one exists.`;
+    $('kpiWestEast').textContent = number(diff.westbound_then_eastbound_orders_rerouted) + ' orders';
+    $('kpiWestEastNote').textContent = 'Went west, then back east. Each one is now sent direct from ' + city((examples[0]||{}).future_route ? examples[0].future_route.split(' > ')[0] : 'MEL') + '.';
+    $('scopeNote').innerHTML = `<strong>What this result means:</strong> the cost difference is a synthetic model result, not a realised saving. The comparison holds Melbourne as the supply point and excludes vehicle capacity, stock availability, inventory cost, site cost, consolidation schedules and live carrier rates. It compares the same ${number(n)} orders with complete route history. Another ${number(summary.excluded_for_route_integrity_review)} orders need data review. Future service reaches ${pct(fut.service_attainment_pct)} because the model chooses paths that meet each promise, so treat it as a design target, not a forecast. Days in transit are spread across legs by distance in the animation. The current role workflow uses structured rules. Language model agents come after the operating constraints are modelled.`;
+
+    // Order picker, grouped by route pattern.
+    const select = $('caseSelect');
+    const groups = {};
+    examples.forEach((e,i) => { (groups[e.current_route] = groups[e.current_route] || []).push(i); });
+    Object.entries(groups).forEach(([route, idxs]) => {
+      const g = document.createElement('optgroup');
+      g.label = route.split(' > ').map(city).join(' > ') + ` (${idxs.length} examples)`;
+      idxs.forEach(i => { const e = examples[i], o = document.createElement('option'); o.value = i; o.textContent = `${e.order_id} · ${money(e.cost_delta_aud)} less`; g.appendChild(o); });
+      select.appendChild(g);
+    });
+
+    function direction(a, b){
+      const dLat = b.lat - a.lat, dLon = b.lon - a.lon;
+      return Math.abs(dLat) >= Math.abs(dLon) ? (dLat > 0 ? 'north' : 'south') : (dLon > 0 ? 'east' : 'west');
+    }
+    function footText(ids, isFuture){
+      return ids.map((id,i) => {
+        const role = i === 0 ? 'supply' : i === ids.length - 1 ? 'destination' : (roleWord[(nodeById[id]||{}).role] || 'site');
+        return `<strong>${city(id)}</strong> ${role}`;
+      }).join(' &nbsp;·&nbsp; ');
+    }
+
+    const api = window.NetDemo = { DATA, nodes, examples, current: null, onOrder: null, viewerReady: false };
+    function update(){
+      const e = examples[Number(select.value)] || examples[0]; if (!e) return;
+      api.current = e;
+      const a = e.current_route.split(' > '), b = e.future_route.split(' > ');
+      const legsA = a.length - 1, legsB = b.length - 1;
+      const dest = city(e.destination_node), origin = city(a[0]);
+      const firstHop = nodeById[a[1]], start = nodeById[a[0]], end = nodeById[a[a.length-1]];
+      const wentWest = firstHop && start && legsA > 1 && (start.lon - firstHop.lon) > 3;
+      $('headline').textContent = wentWest
+        ? `Why does this ${dest} order travel west before it goes ${direction(start, end)}?`
+        : `Why does this ${dest} order take ${legsA} legs to arrive?`;
+      $('heroSub').textContent = `See the current route, compare a direct option from ${origin}, and see what changes in cost, distance and service.`;
+      const label = ids => ids.map(city).join(' > ');
+      $('currentRouteLabel').textContent = label(a); $('currentRouteShort').textContent = label(a); $('futureRouteLabel').textContent = label(b);
+      $('currentMoves').textContent = `${legsA} movement leg${legsA===1?'':'s'}`; $('futureMoves').textContent = `${legsB} movement leg${legsB===1?'':'s'}`;
+      $('currentTransit').textContent = `${days(e.current_transit_days)} days in transit`; $('futureTransit').textContent = `${days(e.future_transit_days)} days in transit`;
+      $('currentFoot').innerHTML = footText(a); $('futureFoot').innerHTML = footText(b, true);
+      $('currentCost').textContent = money(e.current_cost_aud); $('futureCost').textContent = money(e.future_cost_aud);
+      $('orderSaving').textContent = money(e.cost_delta_aud) + ' less';
+      $('distancePair').textContent = `${number(e.current_km)} to ${number(e.future_km)} km`;
+      $('promisePair').textContent = `${days(e.current_transit_days)} to ${days(e.future_transit_days)} days, ${days(e.promised_transit_days)} day promise`;
+      if (api.onOrder) api.onOrder(e);
+    }
+    api.update = update;
+    select.addEventListener('change', update);
+    update();
+
+    // If the 3D module never reports in (blocked file, opened from disk, no WebGL), explain why instead of showing an empty box.
+    api.showFallback = msg => document.querySelectorAll('.scene-view').forEach(el => {
+      el.querySelector('canvas').style.display = 'none';
+      el.querySelectorAll('.race,.race-track').forEach(x => x.style.display = 'none');
+      const f = el.querySelector('.scene-fallback'); f.textContent = msg; f.style.display = 'flex';
+    });
+    setTimeout(() => {
+      if (!api.viewerReady) api.showFallback(location.protocol === 'file:'
+        ? 'The 3D view needs this page to be opened from a web server, not straight from disk. See the README. The results and order details on this page still work.'
+        : 'The 3D view could not load in this browser. The results and order details on this page still work.');
+    }, 6000);
+  })();
+  </script>
+
+  <!-- 3D network views. -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const api = window.NetDemo;
+    const nodes = api.nodes;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Map projection: 1 degree = S scene units. North is -z.
+    const S = .16;
+    const point = (lon,lat,y=0) => new THREE.Vector3((lon-134)*S, y, -(lat+27)*S);
+    const positions = Object.fromEntries(nodes.map(n => [n.node_id, point(n.lon, n.lat)]));
+    const mainland = [[113.4,-22.6],[114.1,-21.8],[116.7,-20.6],[118.6,-20.3],[121.0,-19.5],[122.2,-18.0],[123.5,-16.6],[124.5,-15.5],[125.6,-14.3],[126.9,-13.8],[128.1,-15.0],[129.4,-14.9],[130.1,-13.2],[130.8,-12.4],[132.0,-11.5],[133.5,-11.9],[135.0,-12.2],[136.6,-12.0],[135.9,-13.6],[135.4,-14.9],[137.0,-16.0],[139.3,-17.5],[140.8,-17.4],[141.5,-15.0],[141.6,-12.5],[142.5,-10.7],[143.5,-12.5],[143.8,-14.3],[145.3,-15.0],[145.8,-16.9],[146.3,-18.9],[148.8,-20.3],[149.5,-21.8],[150.8,-22.6],[151.2,-23.8],[152.9,-25.3],[153.1,-26.7],[153.6,-28.2],[153.6,-29.0],[153.1,-30.3],[152.6,-32.0],[151.3,-33.9],[150.8,-34.7],[150.0,-36.9],[149.9,-37.5],[148.2,-37.8],[146.4,-38.8],[145.0,-38.5],[144.4,-38.2],[143.5,-38.8],[142.0,-38.4],[140.6,-38.0],[139.7,-37.2],[139.4,-35.9],[138.5,-35.6],[138.5,-34.8],[137.9,-32.6],[136.0,-34.8],[135.2,-34.5],[134.2,-33.0],[133.7,-32.1],[131.0,-31.5],[128.9,-31.7],[126.0,-32.3],[124.0,-33.0],[121.9,-33.9],[119.9,-34.0],[118.0,-35.0],[116.0,-34.9],[115.0,-34.3],[115.6,-33.3],[115.7,-32.0],[115.0,-30.0],[114.6,-28.8],[114.0,-27.0],[113.3,-26.0],[113.7,-24.5],[113.4,-23.5]];
+    const tasmania = [[144.6,-40.7],[146.0,-41.1],[147.4,-40.9],[148.3,-40.9],[148.3,-42.2],[147.9,-43.2],[146.9,-43.6],[146.0,-43.5],[145.2,-42.2],[144.7,-41.2]];
+    const roleColour = {supply:'#075b54', candidate_dc:'#2f5763', cross_dock:'#45625a'};
+    const roleText = {supply:'Supply centre', candidate_dc:'Distribution centre', cross_dock:'Cross dock'};
+    const cityName = n => n.name.split(' ')[0];
+
+    function labelSprite(node){
+      const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+      x.fillStyle = 'rgba(255,255,255,.95)'; x.beginPath(); x.roundRect(4,4,504,120,26); x.fill();
+      x.strokeStyle = 'rgba(190,206,198,.9)'; x.lineWidth = 3; x.stroke();
+      x.fillStyle = roleColour[node.role] || '#45625a'; x.font = '800 50px Inter,Segoe UI,Arial'; x.fillText(node.node_id, 26, 60);
+      const w = x.measureText(node.node_id).width;
+      x.fillStyle = '#2b3d3a'; x.font = '650 34px Inter,Segoe UI,Arial'; x.fillText(cityName(node), 26 + w + 16, 58);
+      x.fillStyle = '#5d706b'; x.font = '600 26px Inter,Segoe UI,Arial'; x.fillText((roleText[node.role]||'').toUpperCase(), 26, 100);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      // sizeAttenuation off keeps labels readable at every zoom level.
+      const m = new THREE.SpriteMaterial({map:t, transparent:true, depthTest:false, sizeAttenuation:false});
+      const s = new THREE.Sprite(m); s.center.set(.5, 0); s.scale.set(.19, .0475, 1); s.renderOrder = 10; return s;
+    }
+
+    function volumeSprite(orders, colour){
+      const c = document.createElement('canvas'); c.width = 256; c.height = 80; const x = c.getContext('2d');
+      x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.roundRect(3,3,250,74,30); x.fill();
+      x.fillStyle = colour; x.font = '800 40px Inter,Segoe UI,Arial'; x.textAlign = 'center'; x.fillText(orders.toLocaleString('en-AU'), 128, 54);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthTest:false, sizeAttenuation:false}));
+      s.center.set(.5, 0); s.scale.set(.09, .028, 1); s.renderOrder = 9; return s;
+    }
+
+    function warehouse(node){
+      const root = new THREE.Group(); root.position.copy(positions[node.node_id]);
+      const role = node.role, k = role === 'supply' ? 1.2 : role === 'candidate_dc' ? 1 : .85;
+      const w = .26*k, d = .18*k, h = .12*k;
+      const meshes = [];
+      const mat = (color, roughness=.78) => new THREE.MeshStandardMaterial({color, roughness, metalness:.04});
+      const add = (geo, material, x, y, z) => { const o = new THREE.Mesh(geo, material); o.position.set(x,y,z); o.castShadow = true; o.receiveShadow = true; root.add(o); meshes.push(o); return o; };
+      add(new THREE.BoxGeometry(w+.1,.02,d+.12), mat('#c3d3ca'), 0,.01,0);
+      add(new THREE.BoxGeometry(w,h,d), mat(role==='supply'?'#f4f1e8':'#eeefe7'), 0,.02+h/2,0);
+      add(new THREE.BoxGeometry(w+.024,.03,d+.024), mat(roleColour[role]||'#536b65'), 0,.035+h,0);
+      for (let i=-1;i<=1;i++) add(new THREE.BoxGeometry(.03,.024,.04), mat('#b8cbc1'), i*w*.27,.06+h,0);
+      const doors = role==='supply' ? 3 : 2;
+      for (let i=0;i<doors;i++){ const dx=(i-(doors-1)/2)*w*.26; add(new THREE.BoxGeometry(w*.15,h*.5,.01), mat('#527c73'), dx,.02+h*.3,d/2+.006); }
+      add(new THREE.BoxGeometry(.055,.06,.05), mat('#c88c59'), -w*.7,.05,.01);
+      const tag = labelSprite(node); tag.position.set(0,.1+h,0); root.add(tag);
+      // Invisible, larger hit box so a click near the building selects it.
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(w+.2,.4,d+.2), new THREE.MeshBasicMaterial({visible:false})); hit.position.y=.2; hit.userData.nodeId = node.node_id; root.add(hit);
+      Object.assign(root.userData, {meshes, label:tag, hit, nodeId:node.node_id});
+      return root;
+    }
+
+    function landMesh(coords, material){
+      const shape = new THREE.Shape(); coords.forEach(([lon,lat],i) => { const p = point(lon,lat); i ? shape.lineTo(p.x,-p.z) : shape.moveTo(p.x,-p.z); }); shape.closePath();
+      const g = new THREE.ExtrudeGeometry(shape,{depth:.06,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.02,bevelThickness:.02}); g.rotateX(-Math.PI/2);
+      const m = new THREE.Mesh(g, material); m.position.y = -.08; m.receiveShadow = true; return m;
+    }
+    function coastLine(coords){
+      const pts = coords.map(([lon,lat]) => point(lon,lat,.003)); pts.push(pts[0]);
+      return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:'#8fae9c'}));
+    }
+    function makeMap(scene){
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(80,80), new THREE.MeshStandardMaterial({color:'#cddfe8', roughness:1})); sea.rotation.x = -Math.PI/2; sea.position.y = -.1; sea.receiveShadow = true; scene.add(sea);
+      const landMat = new THREE.MeshStandardMaterial({color:'#f1f3e8', roughness:.95});
+      scene.add(landMesh(mainland, landMat)); scene.add(landMesh(tasmania, landMat));
+      scene.add(coastLine(mainland)); scene.add(coastLine(tasmania));
+    }
+
+    // Shared camera state so both views always show the same framing.
+    const OVERVIEW = {target:new THREE.Vector3(.1,0,.15), dist:9.2, polar:.72, azimuth:0};
+    function viewForAspect(v){ const a = viewers[0] ? viewers[0].camera.aspect : 1.6; const extra = a < 1.4 ? (1.4/a - 1) * 10 : 0; return {...v, dist: v.dist + extra}; }
+
+    function makeViewer(canvas, kind){
+      const scene = new THREE.Scene(); scene.background = new THREE.Color('#cddfe8'); scene.fog = new THREE.Fog('#cddfe8', 14, 30);
+      const camera = new THREE.PerspectiveCamera(34, 1, .05, 100);
+      const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true;
+      scene.add(new THREE.HemisphereLight('#ffffff','#a9b9ae',2.0));
+      const key = new THREE.DirectionalLight('#fff7e9',2.8); key.position.set(-3,8,5); key.castShadow = true; key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5}); scene.add(key);
+      const rim = new THREE.DirectionalLight('#bedcd0',1.0); rim.position.set(3,4,-5); scene.add(rim);
+      makeMap(scene);
+      const sites = {}; nodes.forEach(n => { const g = warehouse(n); sites[n.node_id] = g; scene.add(g); });
+      const routeGroup = new THREE.Group(); scene.add(routeGroup);
+      const colour = kind === 'current' ? '#a8521a' : '#04665a', glow = kind === 'current' ? '#7a330c' : '#023f37';
+      const cargo = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(.09,.075,.11), new THREE.MeshStandardMaterial({color:colour, roughness:.55, emissive:glow, emissiveIntensity:.4})); body.castShadow = true; cargo.add(body);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(.095,.018,.115), new THREE.MeshStandardMaterial({color:'#f3e2bd'})); band.position.y = .015; cargo.add(band);
+      cargo.scale.setScalar(1.5); scene.add(cargo);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false; controls.minDistance = .7; controls.maxDistance = 16; controls.maxPolarAngle = 1.38; controls.minPolarAngle = .1;
+
+      // ---- Whole network: every lane used by the comparison orders, width by volume, with parcels moving on it.
+      const flowData = (api.DATA.flows && api.DATA.flows[kind]) || {lanes:[], local:[], orders:0};
+      const flowGroup = new THREE.Group(); scene.add(flowGroup);
+      const flowLight = kind === 'current' ? '#e6c39f' : '#9dd3c7', flowDark = kind === 'current' ? '#c98a4f' : '#36a08c', flowText = kind === 'current' ? '#8a4b18' : '#05584e';
+      const flowNodes = new Set();
+      const lanes = [];
+      flowData.lanes.forEach(l => {
+        const a = positions[l.from], b = positions[l.to]; if (!a || !b) return;
+        flowNodes.add(l.from); flowNodes.add(l.to);
+        const len = a.distanceTo(b);
+        // Offset each lane to its right, so A to B and B to A sit side by side instead of on top of each other.
+        const dir = new THREE.Vector3(b.x-a.x, 0, b.z-a.z).normalize(), side = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(.1);
+        const mid = new THREE.Vector3((a.x+b.x)/2 + side.x, .16 + len*.12, (a.z+b.z)/2 + side.z);
+        const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x,.13,a.z), mid, new THREE.Vector3(b.x,.13,b.z));
+        const radius = .004 + Math.sqrt(l.orders) * .0016;
+        flowGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 64, radius, 8, false), new THREE.MeshStandardMaterial({color:flowLight, roughness:.6, transparent:true, opacity:.7, depthWrite:false})));
+        if (l.orders >= 20) { const tag = volumeSprite(l.orders, flowText); tag.position.copy(curve.getPointAt(.5)); tag.position.y += radius + .02; flowGroup.add(tag); }
+        lanes.push({curve, orders:l.orders, secs: 2.4 + len * .9});
+      });
+      flowData.local.forEach(l => flowNodes.add(l.node));
+      // One moving parcel for every 6 orders on a lane.
+      const slots = [];
+      lanes.forEach((ln, i) => { const k = Math.max(1, Math.round(ln.orders / 6)); for (let j = 0; j < k; j++) slots.push({lane:i, phase: (j + Math.random()*.6) / k}); });
+      const parcels = new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.032,.05), new THREE.MeshStandardMaterial({color:flowDark, roughness:.55}), Math.max(1, slots.length));
+      parcels.count = slots.length; parcels.frustumCulled = false; flowGroup.add(parcels);
+      const tmp = new THREE.Object3D();
+      function moveParcels(now){
+        if (!flowGroup.visible) return;
+        const s = now / 1000;
+        slots.forEach((p, i) => {
+          const ln = lanes[p.lane], t = (s / ln.secs + p.phase) % 1;
+          tmp.position.copy(ln.curve.getPointAt(t)); tmp.position.y += .02;
+          const tan = ln.curve.getTangentAt(Math.min(.999, Math.max(.001, t))); tmp.rotation.set(0, Math.atan2(tan.x, tan.z), 0);
+          tmp.updateMatrix(); parcels.setMatrixAt(i, tmp.matrix);
+        });
+        parcels.instanceMatrix.needsUpdate = true;
+      }
+      const legs = flowData.lanes.reduce((n,l) => n + l.orders, 0) + flowData.local.reduce((n,l) => n + l.orders, 0);
+      const flowStats = {orders: flowData.orders, legs, lanes: lanes.length, local: flowData.local, parcels: slots.length};
+
+      let curves = [], legShare = [], routeIds = [], showNetwork = true, showOrder = true;
+      function refreshSites(){
+        const on = new Set(showOrder ? routeIds : []);
+        if (showNetwork) flowNodes.forEach(id => on.add(id));
+        Object.values(sites).forEach(g => {
+          const active = on.has(g.userData.nodeId);
+          g.userData.meshes.forEach(o => { o.material.transparent = !active; o.material.opacity = active ? 1 : .3; o.material.depthWrite = active; o.material.needsUpdate = true; });
+          g.userData.label.material.opacity = active ? 1 : .5;
+          g.userData.label.scale.set(active ? .19 : .15, active ? .0475 : .0375, 1);
+        });
+      }
+      function setLayers(network, order){
+        showNetwork = network; showOrder = order;
+        flowGroup.visible = network; routeGroup.visible = order; cargo.visible = order && curves.length > 0;
+        refreshSites();
+      }
+      function setRoute(ids){
+        routeGroup.clear(); curves = []; routeIds = ids;
+        refreshSites();
+        for (let i = 0; i < ids.length - 1; i++){
+          const a = positions[ids[i]], b = positions[ids[i+1]], len = a.distanceTo(b);
+          // Longer legs arc higher, so a cross country trip reads as one.
+          const mid = new THREE.Vector3((a.x+b.x)/2, .2 + len*.17, (a.z+b.z)/2);
+          const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x,.16,a.z), mid, new THREE.Vector3(b.x,.16,b.z)); curves.push(curve);
+          routeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,64,.019,8,false), new THREE.MeshStandardMaterial({color:colour, emissive:glow, emissiveIntensity:.55, roughness:.4})));
+          const p = curve.getPointAt(.62), t = curve.getTangentAt(.62);
+          const arrow = new THREE.Mesh(new THREE.ConeGeometry(.05,.13,12), new THREE.MeshStandardMaterial({color:colour, roughness:.38}));
+          arrow.position.copy(p); arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), t); routeGroup.add(arrow);
+        }
+        const lens = curves.map(c => c.getLength()), total = lens.reduce((s,x)=>s+x,0) || 1;
+        let acc = 0; legShare = lens.map(l => { const r = [acc/total, (acc+l)/total]; acc += l; return r; });
+        cargo.visible = showOrder && curves.length > 0;
+      }
+      // progress 0..1 along the whole route, time split across legs by distance.
+      function placeCargo(progress, time){
+        if (!curves.length) return;
+        let i = legShare.findIndex(r => progress <= r[1]); if (i < 0) i = curves.length - 1;
+        const [s,e] = legShare[i], t = e > s ? (progress - s) / (e - s) : 1;
+        cargo.position.copy(curves[i].getPointAt(Math.min(1, Math.max(0, t)))); cargo.position.y += .05;
+        const tan = curves[i].getTangentAt(Math.min(.999, Math.max(.001, t))); cargo.rotation.y = Math.atan2(tan.x, tan.z);
+      }
+      function resize(){ const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight); renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+      new ResizeObserver(resize).observe(canvas); resize();
+      return {kind, scene, camera, controls, renderer, sites, setRoute, setLayers, placeCargo, moveParcels, flowStats, canvas};
+    }
+
+    const viewers = [];
+    try {
+      viewers.push(makeViewer(document.getElementById('currentScene'),'current'));
+      viewers.push(makeViewer(document.getElementById('futureScene'),'future'));
+    } catch (err) { console.error(err); api.showFallback('The 3D view could not start in this browser (WebGL is unavailable). The results and order details on this page still work.'); throw err; }
+    api.viewerReady = true;
+
+    // ---- Camera: apply a target/distance/angle to both views, with eased flights between views.
+    function applyView(v){
+      viewers.forEach(({camera, controls}) => {
+        const off = new THREE.Vector3().setFromSpherical(new THREE.Spherical(v.dist, v.polar, v.azimuth));
+        controls.target.copy(v.target); camera.position.copy(v.target).add(off); camera.lookAt(v.target);
+      });
+    }
+    function currentView(){
+      const {camera, controls} = viewers[0];
+      const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      return {target: controls.target.clone(), dist: s.radius, polar: s.phi, azimuth: s.theta};
+    }
+    let flight = null;
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+    function flyTo(view, ms=1800, done){
+      const from = currentView(), to = viewForAspect(view);
+      let dAz = to.azimuth - from.azimuth; dAz = Math.atan2(Math.sin(dAz), Math.cos(dAz));
+      if (reduceMotion) ms = 0;
+      flight = {from, to:{...to, azimuth: from.azimuth + dAz}, start: performance.now(), ms, done};
+      viewers.forEach(v => v.controls.enabled = false);
+    }
+    function stepFlight(now){
+      if (!flight) return;
+      const t = flight.ms ? Math.min(1, (now - flight.start) / flight.ms) : 1, k = ease(t), a = flight.from, b = flight.to;
+      applyView({target: a.target.clone().lerp(b.target, k), dist: a.dist + (b.dist - a.dist)*k, polar: a.polar + (b.polar - a.polar)*k, azimuth: a.azimuth + (b.azimuth - a.azimuth)*k});
+      if (t >= 1){ const done = flight.done; flight = null; viewers.forEach(v => { v.controls.enabled = true; v.controls.update(); }); if (done) done(); }
+    }
+    const siteView = id => ({target: positions[id].clone().setY(.08), dist: 1.25, polar: .95, azimuth: .55});
+    function routeView(){
+      const e = api.current; if (!e) return OVERVIEW;
+      const ids = [...new Set([...e.current_route.split(' > '), ...e.future_route.split(' > ')])];
+      const box = new THREE.Box3(); ids.forEach(id => box.expandByPoint(positions[id]));
+      const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+      c.z += .25; return {target: c, dist: Math.max(3.6, Math.max(size.x, size.z*1.4) * 1.4 + 1.8), polar: .72, azimuth: 0};
+    }
+
+    // Keep the two views locked together when the user drags or zooms.
+    let syncing = false;
+    viewers.forEach((v,i) => v.controls.addEventListener('change', () => {
+      if (syncing || flight) return; syncing = true;
+      const o = viewers[1-i]; o.camera.position.copy(v.camera.position); o.controls.target.copy(v.controls.target); o.controls.update();
+      syncing = false;
+    }));
+
+    // ---- View toolbar.
+    const chipBox = document.getElementById('siteChips');
+    nodes.forEach(n => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.view = 'site:' + n.node_id; b.setAttribute('aria-pressed','false'); b.textContent = n.node_id; b.title = n.name; chipBox.appendChild(b); });
+    function markChip(key){ document.querySelectorAll('.chip[data-view]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.view === key))); }
+    function go(key){
+      markChip(key);
+      if (key === 'australia') flyTo(OVERVIEW, 1600);
+      else if (key === 'route') flyTo(routeView(), 1400);
+      else if (key.startsWith('site:')) flyTo(siteView(key.slice(5)), 1600);
+    }
+    document.querySelectorAll('.view-bar').forEach(bar => bar.addEventListener('click', e => { const b = e.target.closest('.chip[data-view]'); if (b) go(b.dataset.view); }));
+    viewers.forEach(v => v.controls.addEventListener('start', () => markChip('')));
+
+    // Click a building to fly to it (ignored if the pointer was dragged).
+    const ray = new THREE.Raycaster();
+    viewers.forEach(v => {
+      let down = null;
+      v.canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+      v.canvas.addEventListener('pointerup', e => {
+        if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 5) return;
+        const r = v.canvas.getBoundingClientRect();
+        ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1), v.camera);
+        const hit = ray.intersectObjects(Object.values(v.sites).map(s => s.userData.hit))[0];
+        if (hit) go('site:' + hit.object.userData.nodeId);
+      });
+    });
+
+    // ---- Race: both parcels leave on day 0; time is proportional to days in transit.
+    const DAY_MS = 650, HOLD_MS = 3200;
+    let raceStart = null;
+    const badges = [document.getElementById('raceCurrent'), document.getElementById('raceFuture')];
+    const tracks = [document.getElementById('trackCurrent'), document.getElementById('trackFuture')];
+    function raceInfo(e){ return [Number(e.current_transit_days), Number(e.future_transit_days)]; }
+    function layoutTracks(e){
+      const [a,b] = raceInfo(e), span = Math.max(a, b, Number(e.promised_transit_days)) || 1, promise = Number(e.promised_transit_days);
+      tracks.forEach(t => { const p = t.querySelector('.promise'); const at = promise/span*100; p.style.left = at + '%'; const lab = p.querySelector('span'); lab.textContent = `${promise} day promise`; lab.style.left = at > 80 ? 'auto' : '50%'; lab.style.right = at > 80 ? '0' : 'auto'; lab.style.transform = at > 80 ? 'none' : 'translateX(-50%)'; });
+      return span;
+    }
+    function drawRace(now){
+      const e = api.current; if (!e) return;
+      const [dA, dB] = raceInfo(e), promise = Number(e.promised_transit_days), span = Math.max(dA, dB, promise) || 1;
+      let day;
+      if (reduceMotion) day = span;
+      else if (raceStart === null) day = 0;
+      else { const ms = now - raceStart; if (ms > span*DAY_MS + HOLD_MS) { raceStart = now; day = 0; } else day = Math.min(span, ms / DAY_MS); }
+      [dA, dB].forEach((d, i) => {
+        const progress = d > 0 ? Math.min(1, day / d) : 1, arrived = progress >= 1, late = arrived ? d > promise : day > promise;
+        viewers[i].placeCargo(progress, now);
+        const badge = badges[i];
+        badge.classList.toggle('done', arrived); badge.classList.toggle('late', late);
+        badge.querySelector('.race-day').textContent = arrived ? `Delivered day ${d}` : `Day ${Math.floor(day)}`;
+        badge.querySelector('.race-status').textContent = arrived
+          ? (d > promise ? `${d - promise} days past the ${promise} day promise` : `Within the ${promise} day promise`)
+          : (late ? `In transit, past the ${promise} day promise` : 'In transit');
+        tracks[i].querySelector('.fill').style.width = (Math.min(day, d) / span * 100) + '%';
+        tracks[i].querySelector('.fill').style.background = late ? '#b4472e' : (i === 0 ? '#c17a3b' : '#087d70');
+      });
+    }
+
+    // ---- Layers: whole network flows and the selected order.
+    let showNetwork = true, showOrder = true;
+    const netBadges = [document.getElementById('netCurrent'), document.getElementById('netFuture')];
+    const fmt = n => n.toLocaleString('en-AU');
+    function drawLayers(){
+      viewers.forEach(v => v.setLayers(showNetwork, showOrder));
+      document.getElementById('layerNetwork').setAttribute('aria-pressed', String(showNetwork));
+      document.getElementById('layerOrder').setAttribute('aria-pressed', String(showOrder));
+      badges.forEach(b => b.hidden = !showOrder);
+      tracks.forEach(t => t.style.visibility = showOrder ? 'visible' : 'hidden');
+      viewers.forEach((v, i) => {
+        const f = v.flowStats, local = f.local.reduce((n,l) => n + l.orders, 0);
+        netBadges[i].innerHTML = showNetwork && f.orders ? `<strong>${fmt(f.legs)} movement legs</strong>${fmt(f.orders)} orders on ${f.lanes} lanes${local ? `<br>${fmt(local)} local at ${f.local.map(l => l.node).join(', ')}` : ''}` : '';
+      });
+    }
+    document.getElementById('layerNetwork').addEventListener('click', () => { showNetwork = !showNetwork; if (!showNetwork && !showOrder) showOrder = true; drawLayers(); });
+    document.getElementById('layerOrder').addEventListener('click', () => { showOrder = !showOrder; if (!showNetwork && !showOrder) showNetwork = true; drawLayers(); });
+
+    api.onOrder = e => {
+      viewers[0].setRoute(e.current_route.split(' > '));
+      viewers[1].setRoute(e.future_route.split(' > '));
+      layoutTracks(e);
+      if (raceStart !== null) raceStart = performance.now();
+    };
+    api.onOrder(api.current);
+    drawLayers();
+
+    // ---- Intro: start close on the supply DC, then pull back to the whole of Australia, then fit the route and start the race.
+    function playIntro(){
+      const origin = api.current ? api.current.current_route.split(' > ')[0] : nodes[0].node_id;
+      markChip('site:' + origin);
+      flight = null; raceStart = null;
+      applyView(viewForAspect({...siteView(origin), dist: .9, azimuth: .9}));
+      if (reduceMotion) { applyView(viewForAspect(OVERVIEW)); markChip('australia'); return; }
+      setTimeout(() => { markChip('australia'); flyTo(OVERVIEW, 3400, () => setTimeout(() => { markChip('route'); flyTo(routeView(), 1500, () => { raceStart = performance.now(); }); }, 900)); }, 900);
+    }
+    document.getElementById('replayIntro').addEventListener('click', playIntro);
+    document.getElementById('replayRace').addEventListener('click', () => { raceStart = performance.now(); });
+
+    // Only draw while the views are on screen.
+    let visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {threshold:0}).observe(document.getElementById('scenes'));
+    let started = false;
+    function frame(now){
+      if (!visible) return;
+      stepFlight(now);
+      if (!flight) viewers.forEach(v => v.controls.update());
+      drawRace(now);
+      viewers.forEach(v => v.moveParcels(reduceMotion ? 0 : now));
+      viewers.forEach(v => v.renderer.render(v.scene, v.camera));
+    }
+    viewers[0].renderer.setAnimationLoop(frame);
+    playIntro();
+  </script>
+</body>
+</html>

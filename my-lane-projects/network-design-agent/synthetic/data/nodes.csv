@@ -1,0 +1,7 @@
+node_id,name,state,lat,lon,role
+MEL,Melbourne Supply Hub,VIC,-37.81,144.96,supply
+ADL,Adelaide Cross-dock,SA,-34.93,138.6,cross_dock
+PER,Perth Distribution Hub,WA,-31.95,115.86,candidate_dc
+SYD,Sydney Cross-dock,NSW,-33.87,151.21,cross_dock
+BNE,Brisbane Cross-dock,QLD,-27.47,153.03,cross_dock
+DRW,Darwin Service Hub,NT,-12.46,130.84,candidate_dc

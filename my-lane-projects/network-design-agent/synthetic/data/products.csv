@@ -1,0 +1,4 @@
+product_id,family,kg_per_unit,cube_m3_per_unit,handling_class
+PIP-01,pipe_fittings,18.0,0.035,standard
+VAL-02,valves,7.5,0.018,standard
+PMP-03,pump_sets,82.0,0.42,oversize
