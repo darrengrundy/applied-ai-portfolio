@@ -32,6 +32,8 @@ Carded parcels go to Australia Post Parcel Lockers (held 2 business days) and Po
 
 **Demo:** open [`demo/index.html`](demo/index.html). Play the 90-second tour, click any dot to follow that parcel through the agents and see the customer's phone, then scroll for the end-of-day scorecard and the "where's my parcel?" chat.
 
+**3D build:** [`demo/v2-3d/index.html`](demo/v2-3d/index.html) replays the same recorded run with no new agent calls. Failed deliveries rise as hexagonal columns over each city, and "Follow one parcel" is a camera fly-through from the depot to the customer's phone. Checked in a headless browser at desktop and phone sizes; not yet measured on a range of real devices.
+
 ## Architecture
 
 ```mermaid
@@ -75,6 +77,7 @@ Each node reads and writes the shared state through a typed view (`project_into`
 ```text
 last-mile-exception-agent-au/
 |-- demo/index.html              # built demo page (synthetic day + recorded agent run)
+|-- demo/v2-3d/index.html        # 3D build of the demo page (same recorded data)
 |-- playbook/exception_playbook.md
 |-- ref/get_reference.py         # downloads the postcode table
 |-- synthetic/
@@ -90,6 +93,8 @@ last-mile-exception-agent-au/
 |   |-- run.py                   # batch runner (resumable)
 |   |-- evaluate.py              # scores a run against the answer key
 |   |-- build_demo.py            # builds demo/index.html from a run
+|   |-- build_demo_3d.py         # builds demo/v2-3d/index.html from the data in demo/index.html
+|   |-- demo_template_3d.html    # 3D page template
 |   `-- demo_template.html
 |-- .env.example
 |-- requirements.txt
@@ -116,6 +121,7 @@ python src/run.py --env path\to\.env --sample 40 --out runs/test40            # 
 python src/run.py --env path\to\.env --all --wismo -1 --workers 6 --out runs/full   # whole day, ~US$8, resumable
 python src/evaluate.py --run runs/full
 python src/build_demo.py --run runs/full --out demo/index.html --aud-rate 1.43
+python src/build_demo_3d.py                       # 3D page, built from demo/index.html
 ```
 
 The runner stops cleanly if the API key is wrong or the account runs out of credit. Re-running the same command carries on where it stopped.

@@ -1,0 +1,710 @@
+<title>Where's My Stuff? 3D</title>
+<meta name="claude:search" content="An animated 3D replay of one synthetic delivery day for a fictional online retailer across Melbourne and Sydney. Failed deliveries rise as hexagonal columns over two dark night-time city maps, and a camera fly-through follows a single parcel from the depot to the customer's phone as AI agents decide what happens next. A logistics control-tower style demo of last-mile delivery exception handling.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="__DESC__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where's My Stuff? Last-mile exception agents">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__OGIMAGE__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="__OGURL__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: night control room. Two city maps side by side are the hero; a parcel drawer slides over them;
+   the scorecard and the "ask it" phone sit underneath. Single dark look by design (a city at night). */
+:root{
+  --night:#070b10; --surface:#0e151c; --surface-2:#15202a; --line:#22303c;
+  --ink:#eaf0f4; --ink-2:#a6b4bf; --muted:#6f7f8b;
+  --lamp:#f2a93b;     /* van trails: sodium streetlight */
+  --done:#4f9fd8;     /* delivered */
+  --flare:#ff5a4f;    /* exception, not yet sorted */
+  --sorted:#3cc9a7;   /* sorted by the agents */
+  --person:#f7c548;   /* handed to a person */
+  --storm:#9b8cff; --fire:#ff7a1a; --cust:#ff7ac6;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;max-width:1500px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1{font-size:40px;line-height:1}
+h2{font-size:26px}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+a{color:var(--done)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+
+header.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.brand .kicker{font:600 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--lamp)}
+.brand p{margin:6px 0 0;color:var(--ink-2);max-width:62ch}
+.brand .note{color:var(--person);font-weight:600}
+.clock{display:flex;align-items:baseline;gap:10px}
+.clock .t{font:600 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.clock .d{font-size:12px;color:var(--ink-2);line-height:1.3}
+
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.ctr{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-width:0}
+.ctr .v{font:600 28px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.ctr .l{font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+
+.stage{position:relative;margin-top:12px;height:clamp(440px,68vh,760px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--night)}
+#deck{position:absolute;inset:0}
+.cityhud{position:absolute;top:10px;pointer-events:none;display:flex;flex-direction:column;gap:2px;max-width:46%}
+.cityhud.mel{left:12px}.cityhud.syd{left:calc(50% + 12px)}
+.cityhud .n{font:700 22px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+.cityhud .s{font-size:12px;color:var(--ink-2)}
+.cityhud .temp{font:600 15px var(--f-mono)}
+.divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line)}
+.caption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(7,11,16,.88);border:1px solid var(--line);
+  border-radius:6px;padding:8px 14px;font:600 20px var(--f-display);letter-spacing:.03em;max-width:90%;text-align:center;pointer-events:none}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2);background:rgba(7,11,16,.8);padding:6px 10px;border-radius:5px;max-width:calc(50% - 24px)}
+.legend span{display:flex;align-items:center;gap:5px}
+
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:7px 14px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--lamp);color:#1b1306;border-color:var(--lamp)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 11px;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--night)}
+#scrub{flex:1 1 220px;accent-color:var(--lamp);min-width:0}
+
+.feed{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feed .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sorted);border-radius:5px;padding:6px 10px;font-size:12.5px;cursor:pointer;min-width:0}
+.feed .item.esc{border-left-color:var(--person)}
+.feed .item .h{display:flex;justify-content:space-between;gap:8px;color:var(--ink-2);font-size:11.5px}
+.feed .item .b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* parcel drawer */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);border-left:1px solid var(--line);
+  overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:-20px 0 40px rgba(0,0,0,.45);z-index:5}
+.drawer .x{position:sticky;top:0;align-self:flex-end;margin-bottom:-36px;z-index:2}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.dhead{display:flex;flex-direction:column;gap:6px;padding-right:60px}
+.dhead .t{font:600 30px/1.05 var(--f-display)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.tl .w{font-family:var(--f-mono);color:var(--ink-2)}
+.tl .c{font-weight:600}
+.tl li.cust .c{color:var(--cust)}
+.tl li.exc .c{color:var(--flare)}
+.relay{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.relay li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:6px 0;opacity:.25;transition:opacity .35s}
+.relay li.on{opacity:1}
+.relay .node{width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--ink-2);position:relative}
+.relay .node::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:calc(100% + 14px);background:var(--line)}
+.relay li:last-child .node::after{display:none}
+.relay li.det .node{border-radius:2px;background:var(--ink)}
+.relay li.llm .node{background:var(--lamp)}
+.relay li.rev .node{background:var(--flare)}
+.relay .nm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-weight:600}
+.relay .meta{font:11px var(--f-mono);color:var(--muted)}
+.relay .tx{font-size:12.5px;color:var(--ink-2)}
+.badge{font:600 10px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;background:var(--surface-2);color:var(--ink-2)}
+.badge.pii{background:var(--cust);color:#2a0b1d}
+
+.phone{width:230px;max-width:100%;border:2px solid #2c3a46;border-radius:30px;padding:14px 10px 18px;background:#05080b;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.phone .notch{width:70px;height:6px;border-radius:4px;background:#1c2630;align-self:center}
+.phone .who{font-size:11px;color:var(--muted);text-align:center}
+.bubble{background:#1f2c38;border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:12.5px;line-height:1.4;white-space:pre-wrap}
+.bubble.me{background:#2a4f6e;border-radius:14px 14px 4px 14px;align-self:flex-end}
+.email{background:#eef2f5;color:#13202b;border-radius:8px;padding:8px 10px;font-size:11.5px;line-height:1.4;white-space:pre-wrap;max-height:300px;overflow:auto}
+.email b{display:block;margin-bottom:4px}
+.call{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px;text-align:center}
+.call .big{font:600 34px var(--f-mono)}
+.toggle{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-2)}
+
+section.below{margin-top:34px;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.kpi .v{font:600 34px/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--ink-2)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cv{position:relative;height:240px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:6px}
+.qs button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:8px 10px;cursor:pointer}
+.qs button[aria-pressed="true"]{border-color:var(--lamp)}
+.qs .qt{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.flow .st{background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+.flow .st.det{border-color:var(--ink-2)}
+.flow .st.llm{border-color:var(--lamp)}
+.flow .ar{color:var(--muted)}
+.notes{color:var(--ink-2);font-size:13px;max-width:90ch;display:flex;flex-direction:column;gap:6px}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:980px){
+  .counters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feed{grid-template-columns:minmax(0,1fr)}
+  .feed .item:nth-child(n+3){display:none}
+  .grid3,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ask{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .ctr:last-child{grid-column:span 2}
+  h1{font-size:32px}.clock .t{font-size:40px}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{height:clamp(560px,86vh,820px)}
+  .divider{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
+  .cityhud.syd{left:12px;top:calc(50% + 10px)}
+  .legend{display:none}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .phone{width:100%}
+  .grid3,.kpis{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.relay li{transition:none}}
+/* 3D build: one city fills the stage while a single parcel is followed */
+.stage.solo .divider,.stage.solo .legend{display:none}
+.stage.solo-MEL .cityhud.syd,.stage.solo-SYD .cityhud.mel{display:none}
+.stage.solo-SYD .cityhud.syd{left:12px;top:10px}
+.fl{position:absolute;inset:0;pointer-events:none;z-index:4}
+.fl>*{pointer-events:auto}
+.fl-cap{position:absolute;left:14px;bottom:22px;width:min(540px,calc(100% - 290px));background:rgba(7,11,16,.88);border:1px solid var(--line);border-left:3px solid var(--lamp);border-radius:6px;padding:10px 14px}
+.fl-time{font:500 13px var(--f-mono);color:var(--lamp);font-variant-numeric:tabular-nums}
+.fl-title{font:600 28px/1.1 var(--f-display);text-wrap:balance}
+.fl-sub{font-size:13.5px;color:var(--ink-2);margin-top:4px;min-height:2.9em}
+.fl-relay{position:absolute;left:14px;top:86px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;width:min(310px,46%)}
+.fl-relay li{opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s;background:rgba(14,21,28,.92);border:1px solid var(--line);border-radius:5px;padding:4px 9px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.fl-relay li.on{opacity:1;transform:none}
+.fl-relay{transition:opacity .5s}.fl-relay.gone{opacity:0;pointer-events:none}
+.fl-relay li.cur{border-color:var(--lamp)}
+.fl-relay i{width:9px;height:9px;border-radius:50%;background:var(--lamp);flex:none}
+.fl-relay li.det i{border-radius:2px;background:var(--ink)}
+.fl-relay .s{margin-left:auto;font:11px var(--f-mono);color:var(--muted);white-space:nowrap}
+.fl-phone{position:absolute;right:16px;top:50%;transform:translate(130%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1);min-height:300px;max-height:calc(100% - 100px);overflow:auto}
+.fl-phone.on{transform:translate(0,-50%)}
+.fl-ctl{position:absolute;right:14px;top:10px;display:flex;gap:8px}
+.fl-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.fl-prog i{display:block;height:100%;width:0;background:var(--lamp)}
+.hint{font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .fl-cap{left:10px;right:10px;width:auto;bottom:auto;top:66px}
+  .fl-title{font-size:22px}.fl-sub{min-height:0}
+  .fl-relay{display:none}
+  .fl-phone{left:10px;right:10px;width:auto;top:auto;bottom:14px;transform:translateY(130%);min-height:0;max-height:44%}
+  .fl-phone.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.fl-relay li,.fl-phone{transition:none}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="kicker">My Lane AI · Last-mile exception agents · 3D build</div>
+    <h1>Where's my stuff?</h1>
+    <p class="note" id="note" hidden></p>
+    <p>One synthetic delivery day for an online retailer, Stoa &amp; Co., across Melbourne and Sydney. Every failed delivery is sorted by AI agents, and the customer hears what happens next before they have to ask.</p>
+  </div>
+  <div class="clock"><span class="t mono" id="clk">7:00</span><span class="d"><span id="ampm">am</span><br>Fri 27 Feb 2026<br>last business day of the month</span></div>
+</header>
+
+<div class="counters" aria-live="off">
+  <div class="ctr"><div class="v mono" id="c-del">0</div><div class="l"><i class="dot" style="background:var(--done)"></i>Delivered</div></div>
+  <div class="ctr"><div class="v mono" id="c-exc">0</div><div class="l"><i class="dot" style="background:var(--flare)"></i>Couldn't be delivered</div></div>
+  <div class="ctr"><div class="v mono" id="c-ok">0</div><div class="l"><i class="dot" style="background:var(--sorted)"></i>Sorted by the agents</div></div>
+  <div class="ctr"><div class="v mono" id="c-esc">0</div><div class="l"><i class="dot" style="background:var(--person)"></i>Handed to a person</div></div>
+  <div class="ctr"><div class="v mono" id="c-msg">0</div><div class="l"><i class="dot" style="background:var(--cust)"></i>Customers told first</div></div>
+</div>
+
+<div class="stage" id="stage">
+  <div id="deck"></div>
+  <div class="divider"></div>
+  <div class="cityhud mel"><span class="n">Melbourne</span><span class="temp" id="t-mel">24°</span><span class="s" id="e-mel"></span></div>
+  <div class="cityhud syd"><span class="n">Sydney</span><span class="temp" id="t-syd">23°</span><span class="s" id="e-syd"></span></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--lamp)"></i>Van</span>
+    <span><i class="dot" style="background:var(--done)"></i>Delivered</span>
+    <span><i class="dot" style="background:var(--flare)"></i>Problem</span>
+    <span><i class="dot" style="background:var(--sorted)"></i>Sorted</span>
+    <span><i class="dot" style="background:var(--person)"></i>To a person</span>
+    <span><i class="dot" style="background:var(--cust)"></i>Customer complaint</span>
+    <span>Columns: problems in each area, click to zoom in</span>
+  </div>
+  <div class="caption" id="caption" hidden></div>
+  <div class="fl" id="fl" hidden>
+    <ol class="fl-relay" id="fl-relay"></ol>
+    <div class="fl-cap" aria-live="polite"><div class="fl-time" id="fl-time"></div><div class="fl-title" id="fl-title"></div><div class="fl-sub" id="fl-sub"></div></div>
+    <div class="phone fl-phone" id="fl-phone"></div>
+    <div class="fl-ctl"><button class="btn" id="fl-replay" hidden>Replay</button><button class="btn primary" id="fl-exit">Back to the day</button></div>
+    <div class="fl-prog"><i id="fl-bar"></i></div>
+  </div>
+  <aside class="drawer" id="drawer" hidden aria-label="Parcel detail">
+    <button class="btn x" id="close">Close</button>
+    <div class="dhead" id="dhead"></div>
+    <button class="btn" id="followsel" style="align-self:flex-start">Follow this parcel in 3D</button>
+    <div class="dgrid">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div><h3>Tracking</h3><ul class="tl" id="tl"></ul></div>
+        <div><h3>What the agents did</h3><ol class="relay" id="relay"></ol></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+        <h3>The customer's phone</h3>
+        <label class="toggle"><input type="checkbox" id="without"> Show it without agents</label>
+        <div class="phone" id="phone"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="controls">
+  <button class="btn primary" id="tour">Play the 90-second tour</button>
+  <button class="btn" id="follow">Follow one parcel</button>
+  <button class="btn" id="play">Play</button>
+  <div class="seg" role="group" aria-label="Speed">
+    <button data-s="4" aria-pressed="false">Slow</button><button data-s="10" aria-pressed="true">Normal</button><button data-s="24" aria-pressed="false">Fast</button>
+  </div>
+  <input type="range" id="scrub" min="330" max="1290" value="420" aria-label="Time of day">
+</div>
+<div class="feed" id="feed"></div>
+
+<section class="below">
+  <div><h2>End of day</h2><p class="muted" id="endnote" style="margin:4px 0 0"></p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid3">
+    <div class="card"><h3>What went wrong</h3><div class="cv"><canvas id="ch-code"></canvas></div></div>
+    <div class="card"><h3>What the agents decided</h3><div class="cv"><canvas id="ch-res"></canvas></div></div>
+    <div class="card"><h3>Why a person was needed</h3><div class="cv"><canvas id="ch-esc"></canvas></div></div>
+  </div>
+
+  <div><h2>Ask it: "Where's my parcel?"</h2><p class="muted" style="margin:4px 0 0">Real questions from the day, answered from the tracking scans as they stood at that moment.</p></div>
+  <div class="ask"><div class="qs" id="qs"></div><div class="phone" id="askphone"></div></div>
+
+  <div><h2>How it works</h2></div>
+  <div class="flow">
+    <span class="st det">Scans and customer messages</span><span class="ar">→</span>
+    <span class="st det">Preprocessor: dedupe, read delays, block injected instructions</span><span class="ar">→</span>
+    <span class="st det">Rule engine: must-escalate cases, no AI</span><span class="ar">→</span>
+    <span class="st llm">Resolution agent + critic (playbook)</span><span class="ar">→</span>
+    <span class="st llm">Message agent + critic (only step with the customer's name)</span><span class="ar">→</span>
+    <span class="st det">Customer told / team leader alerted</span>
+  </div>
+  <div class="notes" id="notes"></div>
+</section>
+<footer><span>Synthetic data: Stoa &amp; Co., its customers and parcels are fictional. Parcel Locker and Post Office locations are illustrative.</span><span id="foot"></span></footer>
+</div>
+
+<script src="https://unpkg.com/deck.gl@8.9.35/dist.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script id="day-data" type="application/octet-stream">__DATA__</script>
+<script type="module">
+// The day's data ships gzip-compressed (base64) to keep the page small; unpack it in the browser.
+async function loadDay(){
+  const b=atob(document.getElementById('day-data').textContent.trim());
+  const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(s).text());
+}
+const D=await loadDay();
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hex=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const C={lamp:hex(css('--lamp')),done:hex(css('--done')),flare:hex(css('--flare')),sorted:hex(css('--sorted')),person:hex(css('--person')),storm:hex(css('--storm')),fire:hex(css('--fire')),cust:hex(css('--cust')),ink:hex(css('--ink')),muted:hex(css('--muted'))};
+const RESOLVE_MIN=8;            // flares stay red this many demo-minutes so they can be seen; real decisions take seconds
+const fmtT=m=>{m=Math.round(m);let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'pm':'am';h=h%12||12;return [h+':'+String(mm).padStart(2,'0'),ap]};
+const t12=m=>fmtT(m).join(' ');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>n.toLocaleString('en-AU');
+const aud=(usd,d)=>'A$'+(usd*(D.fx||1)).toFixed(d);
+
+// ---------------- data prep ----------------
+const CASES=D.cases;
+CASES.forEach((c,i)=>{c.i=i;c.done=c.t+RESOLVE_MIN});
+const CITY={};
+for(const k of ['MEL','SYD']){
+  const s=D.cities[k];const pts=[];
+  for(let i=0;i<s.x.length;i++)pts.push({p:[s.x[i],s.y[i]],t:s.c[i]<0?s.t[i]:1e5});
+  CITY[k]={pts,vans:s.vans.map(v=>({path:v.p,ts:v.t})),cases:CASES.filter(c=>c.city===k),depots:s.depots,points:s.points};
+}
+const delT=[];for(const k in CITY)for(const p of CITY[k].pts)if(p.t<1e5)delT.push(p.t);delT.sort((a,b)=>a-b);
+const excT=CASES.map(c=>c.t).sort((a,b)=>a-b);
+const okT=CASES.filter(c=>!c.esc).map(c=>c.done).sort((a,b)=>a-b);
+const escT=CASES.filter(c=>c.esc).map(c=>c.done).sort((a,b)=>a-b);
+const msgT=CASES.filter(c=>c.msg).map(c=>c.done).sort((a,b)=>a-b);
+const upto=(arr,t)=>{let lo=0,hi=arr.length;while(lo<hi){const m=(lo+hi)>>1;if(arr[m]<=t)lo=m+1;else hi=m}return lo};
+const byDone=[...CASES].sort((a,b)=>a.done-b.done);
+const S=D.story;
+const temps=k=>{const tt=S.temps[k];return m=>{const h=m/60,a=Math.floor(h),b=a+1,f=h-a;const va=tt[a]??tt[Object.keys(tt)[0]],vb=tt[b]??va;return va+(vb-va)*f}};
+const tMel=temps('MEL'),tSyd=temps('SYD');
+const BRK=S.breakdowns.map(b=>({...b,m:b.at*60}));
+const LABELS={MEL:[{p:[144.963,-37.814],t:'CBD'},{p:[145.36,-37.86],t:'Dandenong Ranges'},{p:[144.733,-37.83],t:'Truganina depot'},{p:[145.212,-38.03],t:'Dandenong South depot'},{p:[144.945,-37.625],t:'Somerton depot'}],
+  SYD:[{p:[151.209,-33.869],t:'CBD'},{p:[151.003,-33.815],t:'Parramatta'},{p:[151.105,-33.815],t:'Ryde'},{p:[150.852,-33.80],t:'Eastern Creek depot'},{p:[151.198,-33.955],t:'Botany depot'},{p:[151.18,-33.80],t:'Artarmon depot'}]};
+
+// ---------------- deck (3D) ----------------
+let T=420,playing=false,speed=10,selected=null,last=0,vt=0,tourOn=false,follow=null,solo=null,quietUntil=0,dirty=true;
+const narrow=()=>innerWidth<=700;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const home={MEL:{longitude:145.02,latitude:-37.9,zoom:9.1,pitch:52,bearing:-8,maxPitch:75},SYD:{longitude:151.03,latitude:-33.9,zoom:9.1,pitch:52,bearing:-8,maxPitch:75}};
+let vs={MEL:{...home.MEL},SYD:{...home.SYD}};
+const touched={MEL:false,SYD:false};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const lerp=(a,b,u)=>a+(b-a)*u;
+function views(){const n=narrow();
+  if(solo)return [new deck.MapView({id:solo,controller:false,x:0,y:0,width:'100%',height:'100%'})];
+  return ['MEL','SYD'].map((k,i)=>new deck.MapView({id:k,controller:true,
+    x:n?0:(i?'50%':0),y:n?(i?'50%':0):0,width:n?'100%':'50%',height:n?'50%':'100%'}))}
+const tipStyle={background:'#0e151c',color:'#eaf0f4',border:'1px solid #22303c',fontFamily:'IBM Plex Sans, sans-serif',fontSize:'12px',padding:'6px 9px'};
+const deckgl=new deck.Deck({parent:$('#deck'),views:views(),viewState:vs,controller:true,
+  effects:[new deck.LightingEffect({ambient:new deck.AmbientLight({color:[255,255,255],intensity:.85}),
+    key:new deck.DirectionalLight({color:[255,236,214],intensity:1.05,direction:[-2,-3,-4]}),
+    fill:new deck.DirectionalLight({color:[150,190,255],intensity:.35,direction:[3,2,-1]})})],
+  onViewStateChange:({viewId,viewState,interactionState:s})=>{if(follow)return;
+    if(s&&(s.isDragging||s.isZooming||s.isPanning||s.isRotating))touched[viewId]=true;
+    vs={...vs,[viewId]:viewState};deckgl.setProps({viewState:vs})},
+  layerFilter:({layer,viewport})=>layer.id.startsWith(viewport.id+'-'),
+  getCursor:({isHovering})=>isHovering?'pointer':'grab',
+  onClick:info=>{if(follow||!info.object)return;const o=info.object;
+    if(o.cell)flyCell(o.cell);else if(o.id)open(o.i,false)},
+  getTooltip:({object:o})=>{if(!o||follow)return null;
+    if(o.cell){const c=o.cell,n=Math.round(c.tg[0]+c.tg[1]+c.tg[2]);
+      return {html:`<b>Around ${esc(c.name)}</b><br>${n} of ${c.n} problems so far<br>${Math.round(c.tg[0])} sorted · ${Math.round(c.tg[1])} to a person · ${Math.round(c.tg[2])} in progress<br><span style="color:#6f7f8b">Click to zoom in</span>`,style:tipStyle}}
+    return o.label?{html:`<b>${esc(o.label)}</b><br>${esc(o.suburb)} · ${t12(o.t)}<br>${esc(o.resl)}`,style:tipStyle}:null}});
+addEventListener('resize',()=>{deckgl.setProps({views:views()});dirty=true});
+const filt=new deck.DataFilterExtension({filterSize:1});
+
+// Hex columns: every exception is binned into a 1.3 km hexagon. A column is a stack of three counts:
+// sorted by the agents (teal), handed to a person (yellow), still in progress (red, on top).
+const HEX_KM=1.3,CELLS={MEL:[],SYD:[]};let maxCell=1;
+for(const k of ['MEL','SYD']){
+  const lat0=home[k].latitude,lon0=home[k].longitude,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57,m=new Map();
+  for(const c of CITY[k].cases){
+    const x=(c.x-lon0)*kx,y=(c.y-lat0)*ky,q=(Math.sqrt(3)/3*x-y/3)/HEX_KM,r=(2/3*y)/HEX_KM;
+    let rx=Math.round(q),rz=Math.round(r);const ry=Math.round(-q-r);
+    const dx=Math.abs(rx-q),dy=Math.abs(ry+q+r),dz=Math.abs(rz-r);
+    if(dx>dy&&dx>dz)rx=-ry-rz;else if(dy<=dz)rz=-rx-ry;
+    const key=rx+','+rz;let cell=m.get(key);
+    if(!cell){cell={k,p:[lon0+HEX_KM*Math.sqrt(3)*(rx+rz/2)/kx,lat0+HEX_KM*1.5*rz/ky],n:0,h:[0,0,0],tg:[0,0,0],sub:{}};m.set(key,cell)}
+    cell.n++;cell.sub[c.suburb]=(cell.sub[c.suburb]||0)+1;c.cell=cell;
+  }
+  for(const cell of m.values()){cell.name=Object.entries(cell.sub).sort((a,b)=>b[1]-a[1])[0][0];maxCell=Math.max(maxCell,cell.n);
+    for(let j=0;j<3;j++)CELLS[k].push({cell,j})}
+}
+const ELEV=15000/maxCell;                      // metres of column per parcel; the busiest hexagon stands 15 km tall
+const SEGCOL=[C.sorted,C.person,C.flare];
+let targT=-1,colTick=0;
+function cellTargets(){for(const k in CELLS)for(const s of CELLS[k])s.cell.tg[s.j]=0;
+  for(const c of CASES){if(c.t>T)continue;c.cell.tg[T<c.done?2:c.esc?1:0]++}targT=T}
+function easeCells(dt){let moving=false;const a=Math.min(1,dt/170);
+  for(const k in CELLS){const arr=CELLS[k];for(let i=0;i<arr.length;i+=3){const h=arr[i].cell.h,tg=arr[i].cell.tg;
+    for(let j=0;j<3;j++){const d=tg[j]-h[j];if(d===0)continue;moving=true;if(Math.abs(d)<.02)h[j]=tg[j];else h[j]+=d*a}}}
+  return moving}
+const segBase=s=>{const h=s.cell.h;return s.j===0?0:s.j===1?h[0]:h[0]+h[1]};
+const colFade=k=>Math.max(0,Math.min(1,(11.9-vs[k].zoom)/.7));
+function flyCell(cell){touched[cell.k]=true;quietUntil=vt+1600;
+  vs={...vs,[cell.k]:{...vs[cell.k],longitude:cell.p[0],latitude:cell.p[1],zoom:12.4,pitch:55,transitionDuration:1300,transitionInterpolator:new deck.FlyToInterpolator()}};
+  deckgl.setProps({viewState:vs})}
+
+function vanAt(v,tau){const ts=v.ts,n=ts.length;if(tau<=ts[0])return v.path[0];if(tau>=ts[n-1])return v.path[n-1];
+  let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(ts[m]<=tau)lo=m;else hi=m}
+  const f=(tau-ts[lo])/Math.max(1e-6,ts[hi]-ts[lo]);return [lerp(v.path[lo][0],v.path[hi][0],f),lerp(v.path[lo][1],v.path[hi][1],f)]}
+function vanTrail(v,tau){const out=[];for(let i=0;i<v.ts.length&&v.ts[i]<=tau;i++)out.push(v.path[i]);out.push(vanAt(v,tau));return out}
+function arc3(a,b,H,p,n=48){const o=[],m=Math.max(1,Math.round(n*p));for(let i=0;i<=m;i++){const u=i/n;o.push([lerp(a[0],b[0],u),lerp(a[1],b[1],u),4*H*u*(1-u)])}return o}
+const km=(a,b)=>Math.hypot((a[0]-b[0])*88,(a[1]-b[1])*111);
+
+function layers(){
+  const L=[];
+  for(const k of ['MEL','SYD']){
+    if(solo&&solo!==k)continue;
+    const c=CITY[k],F=follow&&follow.c.city===k?follow:null;
+    L.push(new deck.ScatterplotLayer({id:k+'-base',data:c.pts,getPosition:d=>d.p,radiusUnits:'pixels',getRadius:1,getFillColor:[60,82,100,70]}));
+    L.push(new deck.ScatterplotLayer({id:k+'-del',data:c.pts,getPosition:d=>d.p,radiusUnits:'pixels',getRadius:1.6,getFillColor:[...C.done,170],
+      extensions:[filt],getFilterValue:d=>d.t,filterRange:[0,T]}));
+    if(k==='SYD'){const a=stormAlpha();if(a>0)L.push(new deck.ScatterplotLayer({id:k+'-storm',data:[S.storm],getPosition:s=>[s.centre[1],s.centre[0]],
+      getRadius:s=>s.radius_km*1000,getFillColor:[...C.storm,Math.round(70*a)],stroked:true,getLineColor:[...C.storm,Math.round(200*a)],lineWidthMinPixels:1.5,
+      updateTriggers:{getFillColor:T,getLineColor:T}}))}
+    if(k==='MEL'&&T>=S.fire.at*60&&S.fire.hull.length){const pulse=.65+.35*Math.sin(vt/350);
+      L.push(new deck.PolygonLayer({id:k+'-fire',data:[{h:S.fire.hull}],getPolygon:d=>d.h,getFillColor:[...C.fire,Math.round(80*pulse)],
+        getLineColor:[...C.fire,220],lineWidthMinPixels:1.5,updateTriggers:{getFillColor:vt}}))}
+    if(F)L.push(new deck.PathLayer({id:k+'-routes',data:c.vans,getPath:d=>d.path,getColor:[...C.lamp,ROUTE_A],widthUnits:'pixels',getWidth:1}));
+    L.push(new deck.TripsLayer({id:k+'-vans',data:c.vans,getPath:d=>d.path,getTimestamps:d=>d.ts,getColor:C.lamp,widthMinPixels:1.3,
+      trailLength:18,currentTime:T,opacity:F?.35:.9,capRounded:true,jointRounded:true,fadeTrail:true}));
+    L.push(new deck.ScatterplotLayer({id:k+'-cases',data:c.cases,pickable:!F,getPosition:d=>[d.x,d.y],radiusUnits:'pixels',
+      extensions:[filt],getFilterValue:d=>d.t,filterRange:[0,T+0.01],
+      getRadius:d=>{const age=T-d.t;return age<RESOLVE_MIN?3+5*(1-age/RESOLVE_MIN):d.esc?2.4:1.7},
+      getFillColor:d=>T<d.done?(d.complaint?[...C.cust,240]:[...C.flare,240]):d.esc?[...C.person,230]:[...C.sorted,150],
+      stroked:true,getLineColor:d=>T<d.done?[...C.flare,120]:[0,0,0,0],lineWidthUnits:'pixels',getLineWidth:d=>T<d.done?6*(1-(T-d.t)/RESOLVE_MIN):0,
+      updateTriggers:{getRadius:T,getFillColor:T,getLineColor:T,getLineWidth:T}}));
+    const fade=colFade(k)*(F?1-ease(F.s/1.4):1);
+    if(fade>0)L.push(new deck.ColumnLayer({id:k+'-cols',data:CELLS[k],diskResolution:6,angle:30,radius:HEX_KM*640,extruded:true,pickable:!F&&fade>.5,opacity:fade,
+      getPosition:s=>s.cell.h[s.j]>.03?[s.cell.p[0],s.cell.p[1],ELEV*segBase(s)]:[s.cell.p[0],s.cell.p[1],-30000],
+      getElevation:s=>ELEV*s.cell.h[s.j],getFillColor:s=>s.cell.h[s.j]>.03?SEGCOL[s.j]:[0,0,0,0],
+      material:{ambient:.5,diffuse:.65,shininess:28,specularColor:[70,76,84]},
+      updateTriggers:{getPosition:colTick,getElevation:colTick,getFillColor:colTick}}));
+    const br=BRK.filter(b=>b.city===k&&T>=b.m);
+    if(br.length)L.push(new deck.ScatterplotLayer({id:k+'-brk',data:br,getPosition:b=>[b.lon,b.lat],radiusUnits:'pixels',getRadius:10,
+      filled:false,stroked:true,getLineColor:[...C.person,230],lineWidthMinPixels:2}));
+    const lab=[...LABELS[k].map(l=>({...l,c:[...C.muted,230]}))];
+    br.forEach(b=>lab.push({p:[b.lon,b.lat],t:'Van off road',c:[...C.person,255],dy:-16}));
+    if(k==='MEL'&&T>=S.fire.at*60)lab.push({p:[145.40,-37.90],t:'Roads closed: grass fire',c:[...C.fire,255]});
+    if(k==='SYD'&&stormAlpha()>0)lab.push({p:[S.storm.centre[1],S.storm.centre[0]],t:T<=S.storm.end*60?'Hail and flash flooding':'Roads reopening',c:[...C.storm,255]});
+    if(F){
+      const fc=F.c,home_=[fc.x,fc.y];
+      if(F.trail)L.push(new deck.PathLayer({id:k+'-ftrail',data:[{p:F.trail}],getPath:d=>d.p,getColor:[...C.lamp,235],widthUnits:'pixels',getWidth:3,capRounded:true,jointRounded:true}));
+      if(F.van)L.push(new deck.ScatterplotLayer({id:k+'-fvan',data:[F.van],getPosition:d=>d,radiusUnits:'pixels',getRadius:7,getFillColor:[255,246,224],
+        stroked:true,getLineColor:C.lamp,lineWidthUnits:'pixels',getLineWidth:3}));
+      if(F.beam>0){
+        L.push(new deck.ScatterplotLayer({id:k+'-fring',data:[home_],getPosition:d=>d,radiusUnits:'pixels',getRadius:16+5*Math.sin(vt/260),filled:false,stroked:true,
+          getLineColor:[...F.beamCol,220],lineWidthMinPixels:2,updateTriggers:{getRadius:vt,getLineColor:vt}}));
+        L.push(new deck.ColumnLayer({id:k+'-fbeam',data:[home_],getPosition:d=>d,diskResolution:16,radius:28,extruded:true,getElevation:650*F.beam,
+          getFillColor:[...F.beamCol,215],material:{ambient:1,diffuse:.2,shininess:8,specularColor:[0,0,0]},updateTriggers:{getElevation:vt,getFillColor:vt}}))}
+      if(F.arcMsg>0)L.push(new deck.PathLayer({id:k+'-farc1',data:[{p:arc3(F.msgFrom,home_,520,F.arcMsg)}],
+        getPath:d=>d.p,getColor:[...C.cust,240],widthUnits:'pixels',getWidth:3,widthMaxPixels:4,capRounded:true,billboard:true,updateTriggers:{getPath:vt}}));
+      if(F.pt&&F.arcNext>0)L.push(new deck.PathLayer({id:k+'-farc2',data:[{p:arc3(home_,[F.pt.lon,F.pt.lat],Math.max(350,km(home_,[F.pt.lon,F.pt.lat])*260),F.arcNext)}],
+        getPath:d=>d.p,getColor:[...C.sorted,240],widthUnits:'pixels',getWidth:3,widthMaxPixels:4,capRounded:true,billboard:true,updateTriggers:{getPath:vt}}));
+      if(F.pt&&F.arcNext>0)L.push(new deck.ScatterplotLayer({id:k+'-fpt',data:[F.pt],getPosition:d=>[d.lon,d.lat],radiusUnits:'pixels',getRadius:9,
+        getFillColor:[...C.sorted,255],stroked:true,getLineColor:[7,11,16,255],lineWidthUnits:'pixels',getLineWidth:2}));
+      lab.length=0;
+      lab.push({p:[F.depot.lon,F.depot.lat],t:F.depot.name,c:[...C.lamp,255],dy:-16});
+      if(F.beam>.5)lab.push({p:home_,t:fc.suburb,c:[...C.ink,255],dy:22});
+      if(F.pt&&F.arcNext>.6)lab.push({p:[F.pt.lon,F.pt.lat],t:F.pt.name,c:[...C.sorted,255],dy:-18});
+    }
+    L.push(new deck.TextLayer({id:k+'-lab',data:lab,getPosition:l=>l.p,getText:l=>l.t,getSize:F?14:12,getColor:l=>l.c,getPixelOffset:l=>[0,l.dy||0],
+      fontFamily:'IBM Plex Sans, sans-serif',fontWeight:500,outlineWidth:3,outlineColor:[7,11,16,255],fontSettings:{sdf:true},billboard:true,
+      updateTriggers:{getText:[T,F&&F.phase,F&&F.beam>.5,F&&F.arcNext>.6],getPixelOffset:[F&&F.phase]}}));
+    if(selected&&selected.city===k)L.push(new deck.ScatterplotLayer({id:k+'-sel',data:[selected],getPosition:d=>[d.x,d.y],radiusUnits:'pixels',
+      getRadius:14+3*Math.sin(vt/200),filled:false,stroked:true,getLineColor:C.ink,lineWidthMinPixels:2,updateTriggers:{getRadius:vt}}));
+  }
+  return L;
+}
+function stormAlpha(){const s=S.storm.start*60,e=S.storm.end*60,c=S.storm.clear*60;if(T<s-10||T>c)return 0;if(T<s)return (T-s+10)/10;if(T<=e)return 1;return Math.max(0,1-(T-e)/(c-e))*.6+.15}
+
+// ---------------- follow one parcel (camera fly-through) ----------------
+// A short directed sequence: depot -> van run -> the door -> the agents -> the customer's phone -> what happens next.
+// Each phase only says where the camera wants to be; the camera eases toward it every frame.
+const STEP_S=1.25,ROUTE_A=26;
+function bearingOf(a,b){return Math.atan2((b[0]-a[0])*Math.cos(a[1]*Math.PI/180),b[1]-a[1])*180/Math.PI}
+const nearAng=(a,ref)=>a+360*Math.round((ref-a)/360);
+function side(line,ref){const a=nearAng(line+90,ref),b=nearAng(line-90,ref);return Math.abs(a-ref)<Math.abs(b-ref)?a:b}
+function startFollow(i){
+  const c=CASES[i],cc=CITY[c.city];if(tourOn)stopTour();setPlaying(false);
+  let v=null,j=0,bd=1e9;
+  for(const w of cc.vans)for(let q=1;q<w.path.length;q++){const d=km(w.path[q],[c.x,c.y]);if(d<bd){bd=d;v=w;j=q}}
+  const tl=c.tl,sc=tl.find(x=>x[1]==='SCANNED'),out=tl.find(x=>x[1]==='OUT_FOR_DELIVERY'),ev=tl.find(x=>x[1]===c.code)||tl.find(x=>!['SCANNED','OUT_FOR_DELIVERY','CUSTOMER'].includes(x[1]))||tl[tl.length-1];
+  const depot=cc.depots.reduce((a,b)=>km([b.lon,b.lat],v.path[0])<km([a.lon,a.lat],v.path[0])?b:a);
+  const ph=[];let t=0;const add=(name,dur)=>{ph.push({name,t0:t,t1:t+dur});t+=dur};
+  add('depot',4.5);add('ride',12);add('door',6);add('agents',1.4+c.steps.length*STEP_S);add('phone',7.5);add('next',7);
+  follow={c,i,v,j,depot,pt:c.pt?cc.points.find(p=>p.name===c.pt):null,ph,total:t,s:0,phase:'',tv0:v.ts[0],tv1:v.ts[j],scan:sc?sc[0]:v.ts[0]-60,
+    vanId:((out&&/van (\S+)/.exec(out[2]))||[])[1]||'',ev,cust:tl.filter(x=>x[1]==='CUSTOMER'),beam:0,beamCol:C.flare,arcMsg:0,arcNext:0,stepOn:-1,van:null,trail:null,
+    cam:{longitude:vs[c.city].longitude,latitude:vs[c.city].latitude,zoom:vs[c.city].zoom,pitch:vs[c.city].pitch,bearing:vs[c.city].bearing}};
+  {const dp=[depot.lon,depot.lat],d=km(dp,[c.x,c.y]),f=Math.min(1,2.2/Math.max(.01,d));follow.msgFrom=[lerp(c.x,dp[0],f),lerp(c.y,dp[1],f)]}
+  solo=c.city;selected=null;$('#drawer').hidden=true;$('#fl-relay').classList.remove('gone');
+  const st=$('#stage');st.classList.add('solo','solo-'+c.city);st.classList.remove('solo-'+(c.city==='MEL'?'SYD':'MEL'));
+  $('#fl').hidden=false;$('#fl-phone').classList.remove('on');$('#fl-relay').innerHTML='';$('#fl-replay').hidden=true;
+  $('#fl-relay').innerHTML=c.steps.map(([k,sec])=>{const det=!/agent|critic/.test(k);
+    return `<li class="${det?'det':'llm'}"><i></i><span>${esc(D.node_labels[k]||k)}</span><span class="s">${det?'code':'Claude'}${sec?' · '+sec.toFixed(1)+' s':''}</span></li>`}).join('');
+  deckgl.setProps({views:views()});dirty=true;
+}
+function exitFollow(){if(!follow)return;const k=follow.c.city;follow=null;solo=null;
+  $('#stage').classList.remove('solo','solo-MEL','solo-SYD');$('#fl').hidden=true;
+  vs={MEL:{...home.MEL},SYD:{...home.SYD}};touched.MEL=touched.SYD=false;quietUntil=vt+1200;
+  deckgl.setProps({views:views(),viewState:vs});dirty=true}
+function flCap(title,sub){$('#fl-title').textContent=title;$('#fl-sub').textContent=sub||''}
+function flPhone(F){const c=F.c,p=$('#fl-phone');
+  const body=c.ch==='EMAIL'?`<div class="email">${c.subj?`<b>${esc(c.subj)}</b>`:''}${esc(c.msg)}</div>`:`<div class="bubble">${esc(c.msg)}</div>`;
+  p.innerHTML=`<div class="notch"></div><div class="who">${c.ch==='EMAIL'?'Email':'Message'} from Stoa & Co. · ${t12(c.t)}</div>
+    ${F.cust.map(x=>`<div class="bubble me">${esc(x[2])}</div>`).join('')}${body}`;p.classList.add('on')}
+function followFrame(dt){
+  const F=follow,c=F.c;F.s=Math.min(F.total,F.s+dt/1000);
+  const P=F.ph.find(p=>F.s<p.t1)||F.ph[F.ph.length-1],u=Math.min(1,(F.s-P.t0)/(P.t1-P.t0)),enter=F.phase!==P.name;F.phase=P.name;
+  const door={longitude:c.x,latitude:c.y};let cam;
+  if(P.name==='depot'){
+    T=lerp(F.scan,F.tv0,ease(u));F.van=F.v.path[0];F.trail=null;
+    if(enter)flCap('Sorted at the '+F.depot.name.replace(/^Stoa /,''),`Parcel ${c.id} for ${c.who} in ${c.suburb}: one of ${num(D.summary.parcels)} leaving six depots this morning.`);
+    cam={longitude:F.depot.lon,latitude:F.depot.lat,zoom:12.7,pitch:58,bearing:-28+14*u}}
+  else if(P.name==='ride'){
+    const tau=lerp(F.tv0,F.tv1,ease(u));T=tau;F.van=vanAt(F.v,tau);F.trail=vanTrail(F.v,tau);
+    if(enter)flCap('Out for delivery',`${F.vanId?'Van '+F.vanId:'The van'} has ${F.j-1} stops to make before this one.`);
+    cam={longitude:F.van[0],latitude:F.van[1],zoom:lerp(11.8,13.7,ease((u-.72)/.28)),pitch:56,bearing:-20+48*u}}
+  else if(P.name==='door'){
+    T=lerp(F.tv1,Math.max(F.tv1,c.t),ease(u*2.2));F.van=F.v.path[F.j];F.trail=vanTrail(F.v,F.tv1);F.beam=ease(u*2.4);
+    if(enter)flCap(c.label,'Driver\'s scan: "'+F.ev[2]+'"');
+    cam={...door,zoom:13.5,pitch:60,bearing:28+22*u}}
+  else if(P.name==='agents'){
+    T=c.t;F.beam=1;const k=Math.max(-1,Math.min(c.steps.length-1,Math.floor((F.s-P.t0-.7)/STEP_S)));
+    if(enter)flCap('The agents take over','A rule engine and two AI agents, each checked by a critic.');
+    if(k!==F.stepOn){F.stepOn=k;const lis=$('#fl-relay').children;
+      for(let q=0;q<lis.length;q++){lis[q].classList.toggle('on',q<=k);lis[q].classList.toggle('cur',q===k)}
+      if(k>=0){const st=c.steps[k];flCap(D.node_labels[st[0]]||st[0],st[2]);
+        if(st[0]==='orchestrator'||k===c.steps.length-1)F.beamCol=c.esc?C.person:C.sorted}}
+    cam={...door,zoom:13.3,pitch:58,bearing:50+30*u}}
+  else if(P.name==='phone'){
+    T=c.t;F.beam=1;F.beamCol=c.esc?C.person:C.sorted;F.arcMsg=ease(u*2.4);
+    if(enter){$('#fl-relay').classList.add('gone');flPhone(F);flCap(F.cust.length?`${c.who} gets a straight answer`:`${c.who} hears first`,
+      (c.esc?'A team leader is alerted as well'+(c.why.length?': '+c.why.join('; ').toLowerCase():'')+'. ':'')+`Decided in ${c.sec} seconds for ${aud(c.cost,4)}.`)}
+    cam={...door,zoom:12.9,pitch:58,bearing:side(bearingOf(F.msgFrom,[c.x,c.y]),80)+8*u}}
+  else{
+    T=c.t;F.beam=1;F.arcMsg=1;F.arcNext=ease(u*1.7);
+    if(enter)flCap(c.resl+(F.pt?': '+F.pt.name:''),F.pt?`Held for ${c.ptd} business days. ${c.pth}`:
+      ({REDELIVER_TODAY:'It goes back out on the evening run, 5pm to 7pm.',RESCHEDULE:'Rebooked for Monday 2 March, the next business day.',REPLACE:'A replacement is picked and sent; nothing for the customer to do.',RETURN_TO_SENDER:'Returned to Stoa & Co. and refunded.'}[c.res]||''));
+    if(F.pt){const d=km([c.x,c.y],[F.pt.lon,F.pt.lat]);
+      cam={longitude:(c.x+F.pt.lon)/2,latitude:(c.y+F.pt.lat)/2,zoom:Math.min(13.6,13.3-Math.log2(Math.max(.6,d))),pitch:56,bearing:side(bearingOf([c.x,c.y],[F.pt.lon,F.pt.lat]),F.cam.bearing)+(enter?0:0)}}
+    else cam={...door,zoom:12.4,pitch:52,bearing:F.cam.bearing+.15}
+    if(F.s>=F.total)$('#fl-replay').hidden=false}
+  const a=reduce?1:1-Math.exp(-dt/1000*2.6),m=F.cam;
+  for(const key of ['longitude','latitude','zoom','pitch'])m[key]=lerp(m[key],cam[key],a);
+  m.bearing+=((((cam.bearing-m.bearing)%360)+540)%360-180)*a;
+  vs={...vs,[c.city]:{...m,maxPitch:75}};
+  $('#fl-time').textContent=t12(T);$('#fl-bar').style.width=(100*F.s/F.total).toFixed(1)+'%';
+}
+$('#fl-exit').onclick=exitFollow;
+$('#fl-replay').onclick=()=>{const i=follow.i;startFollow(i)};
+$('#follow').onclick=()=>{const t=D.tour.find(x=>/Parcel Locker/.test(x.title))||D.tour[0];startFollow(t.case)};
+$('#followsel').onclick=()=>{if(selected)startFollow(selected.i)};
+document.addEventListener('click',e=>{if(follow&&e.target.closest('#play,#tour'))exitFollow()},true);
+document.addEventListener('input',e=>{if(follow&&e.target.id==='scrub')exitFollow()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&follow)exitFollow()});
+
+// ---------------- HUD ----------------
+function hud(){
+  const [hh,ap]=fmtT(T);$('#clk').textContent=hh;$('#ampm').textContent=ap;
+  $('#c-del').textContent=num(upto(delT,T));$('#c-exc').textContent=num(upto(excT,T));
+  $('#c-ok').textContent=num(upto(okT,T));$('#c-esc').textContent=num(upto(escT,T));$('#c-msg').textContent=num(upto(msgT,T));
+  const tm=tMel(T),ts=tSyd(T);$('#t-mel').textContent=tm.toFixed(0)+'°';$('#t-mel').style.color=tm>=30?css('--fire'):'';
+  $('#t-syd').textContent=ts.toFixed(0)+'°';
+  const em=[];if(tm>=30)em.push('Too hot to leave fresh food out');if(T>=S.fire.at*60)em.push('Extreme fire danger: hills roads closed');
+  BRK.filter(b=>b.city==='MEL'&&T>=b.m&&T<b.m+b.delay*60).forEach(()=>em.push('Van broken down, Dandenong South'));
+  $('#e-mel').textContent=em.join(' · ');
+  const es=[];if(stormAlpha()>0&&T<=S.storm.end*60)es.push('Hail and flash flooding, Parramatta to Ryde');else if(stormAlpha()>0)es.push('Storm clearing');
+  BRK.filter(b=>b.city==='SYD'&&T>=b.m&&T<b.m+b.delay*60).forEach(()=>es.push('Van broken down, Botany'));
+  $('#e-syd').textContent=es.join(' · ');
+  $('#scrub').value=Math.round(T);
+  const n=upto(byDone.map(c=>c.done),T),recent=byDone.slice(Math.max(0,n-3),n).reverse();
+  $('#feed').innerHTML=recent.map(c=>`<div class="item ${c.esc?'esc':''}" data-i="${c.i}"><div class="h"><span>${t12(c.t)} · ${esc(c.suburb)}</span><span class="mono">${c.sec}s</span></div>
+    <div class="b">${esc(c.label)} → ${esc(c.resl)}${c.esc?' · team leader':''}</div></div>`).join('');
+}
+$('#feed').addEventListener('click',e=>{const it=e.target.closest('.item');if(it)open(+it.dataset.i,true)});
+
+let drawnT=-1,drawnAt=0,swayOn=false,swayPh=0;const swayBase={};
+// One step of the page clock. The animation loop calls it every frame; tests call it directly (window.MANUAL).
+function step(now,render){
+  const dt=Math.min(100,Math.max(0,now-last));last=now;vt=now;
+  if(follow)followFrame(dt);
+  else if(playing){T+=dt/1000*speed;if(T>=1290){T=1290;setPlaying(false)}}
+  if(T!==targT)cellTargets();
+  if(easeCells(dt)){colTick++;dirty=true}
+  // while the day plays, untouched maps sway a few degrees so the columns read as 3D
+  const sw=playing&&!reduce&&!selected&&!tourOn&&!follow&&now>quietUntil;
+  if(sw){if(!swayOn){swayPh=0;for(const k of ['MEL','SYD'])swayBase[k]=vs[k].bearing}
+    swayPh+=dt/5200;
+    for(const k of ['MEL','SYD'])if(!touched[k]){const {transitionDuration,transitionInterpolator,...rest}=vs[k];vs={...vs,[k]:{...rest,bearing:swayBase[k]+5*Math.sin(swayPh)}}}}
+  swayOn=sw;
+  const pulsing=!!selected||T>=S.fire.at*60;
+  if(render&&!window.FREEZE&&(T!==drawnT||dirty||follow||sw||(pulsing&&now-drawnAt>50))){
+    const p={layers:layers()};if(follow||sw)p.viewState=vs;deckgl.setProps(p);
+    if(T!==drawnT)hud();drawnT=T;drawnAt=now;dirty=false}
+}
+function frame(now){if(!window.MANUAL)step(now,true);requestAnimationFrame(frame)}
+function setPlaying(p){playing=p;$('#play').textContent=p?'Pause':'Play'}
+$('#play').onclick=()=>{if(tourOn)stopTour();setPlaying(!playing)};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#scrub').oninput=e=>{if(tourOn)stopTour();T=+e.target.value};
+
+// ---------------- parcel drawer ----------------
+function fly(c,zoom=12){vs={...vs,[c.city]:{longitude:c.x,latitude:c.y,zoom,pitch:50,bearing:-10,transitionDuration:1400,transitionInterpolator:new deck.FlyToInterpolator()}};deckgl.setProps({viewState:vs})}
+function open(i,doFly){
+  const c=CASES[i];selected=c;dirty=true;if(doFly)fly(c);
+  $('#drawer').hidden=false;$('#without').checked=false;
+  const col=c.esc?'var(--person)':'var(--sorted)';
+  $('#dhead').innerHTML=`<span class="pill" style="color:${c.complaint?'var(--cust)':'var(--flare)'}">${esc(c.label)}</span>
+    <span class="t">${esc(c.resl)}${c.pt?': '+esc(c.pt):''}</span>
+    <span class="muted">${esc(c.suburb)} · ${c.city==='MEL'?'Melbourne':'Sydney'} · ${t12(c.t)} · parcel ${esc(c.id)}${c.type==='TRADE'?' · trade account':c.tier!=='STANDARD'?' · '+c.tier.toLowerCase()+' customer':''}</span>
+    <span><span class="pill" style="color:${col}">${c.esc?'Handed to a team leader':'Sorted, no person needed'}</span> <span class="muted mono">decided in ${c.sec} s · ${aud(c.cost,4)}</span></span>
+    ${c.esc&&c.why.length?`<span class="muted">Why: ${c.why.map(esc).join('; ')}</span>`:''}`;
+  $('#tl').innerHTML=c.tl.map(([m,code,note])=>{const k=code==='CUSTOMER'?'cust':['SCANNED','OUT_FOR_DELIVERY','DELIVERED'].includes(code)?'':'exc';
+    const name=code==='CUSTOMER'?'Customer':(D.labels[code]||({SCANNED:'Sorted at depot',OUT_FOR_DELIVERY:'Out for delivery',DELIVERED:'Delivered'}[code]||code));
+    return `<li class="${k}"><span class="w">${fmtT(m)[0]}</span><span><span class="c">${esc(name)}</span><br><span class="muted">${esc(note)}</span></span></li>`}).join('');
+  const r=$('#relay');r.innerHTML=c.steps.map(([k,sec,x])=>{const det=!/agent|critic/.test(k);const rev=/critic/.test(k)&&/^Sent back/.test(x);
+    return `<li class="${det?'det':'llm'} ${rev?'rev':''}"><span class="node"></span><div><div class="nm">${esc(D.node_labels[k]||k)}
+      <span class="badge">${det?'code, no AI':'Claude'}</span>${/communication_agent/.test(k)?'<span class="badge pii">sees customer name</span>':''}
+      <span class="meta">${sec?sec.toFixed(1)+' s':''}</span></div><div class="tx">${esc(x)}</div></div></li>`}).join('');
+  [...r.children].forEach((li,j)=>setTimeout(()=>li.classList.add('on'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:250+j*380));
+  phone(c,false);
+}
+function phone(c,without){
+  const p=$('#phone');
+  if(without){p.innerHTML=`<div class="notch"></div><div class="who">${t12(c.t+45)}</div>
+    <div class="bubble">Stoa & Co.: Your parcel ${esc(c.id)} delivery was unsuccessful.</div>
+    ${c.complaint?'':`<div class="bubble me">Where's my stuff? What happens now?</div>`}
+    <div class="call"><span class="muted">Calling Stoa customer care</span><span class="big mono" id="hold">00:00</span>
+    <span class="muted">You are caller 14 in the queue</span></div>`;
+    let s=0;clearInterval(phone.iv);phone.iv=setInterval(()=>{s+=7;const e=$('#hold');if(!e){clearInterval(phone.iv);return}e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},100);return}
+  clearInterval(phone.iv);
+  const cm=c.tl.filter(x=>x[1]==='CUSTOMER');
+  const body=c.ch==='EMAIL'?`<div class="email">${c.subj?`<b>${esc(c.subj)}</b>`:''}${esc(c.msg)}</div>`:`<div class="bubble">${esc(c.msg)}</div>`;
+  p.innerHTML=`<div class="notch"></div><div class="who">${c.ch==='EMAIL'?'Email':'Message'} from Stoa & Co. · ${t12(c.t)}</div>
+    ${cm.map(x=>`<div class="bubble me">${esc(x[2])}</div>`).join('')}${body}`;
+}
+$('#without').onchange=e=>selected&&phone(selected,e.target.checked);
+$('#close').onclick=()=>{$('#drawer').hidden=true;selected=null;dirty=true;vs={...vs,MEL:{...home.MEL,transitionDuration:900},SYD:{...home.SYD,transitionDuration:900}};deckgl.setProps({viewState:vs})};
+
+// ---------------- tour ----------------
+let tourTimer=null;
+function stopTour(){tourOn=false;clearTimeout(tourTimer);$('#caption').hidden=true;$('#tour').textContent='Play the 90-second tour'}
+function caption(t){const c=$('#caption');c.textContent=t;c.hidden=!t}
+$('#tour').onclick=()=>{if(tourOn){stopTour();setPlaying(false);return}
+  tourOn=true;$('#tour').textContent='Stop the tour';$('#drawer').hidden=true;selected=null;
+  const stops=[...D.tour].sort((a,b)=>CASES[a.case].t-CASES[b.case].t);let k=0;
+  T=400;speed=14;setPlaying(true);caption('7:00am. 50,000 parcels leave six depots in Melbourne and Sydney.');
+  const step=()=>{if(!tourOn)return;
+    if(k>=stops.length){caption('End of day. Every exception sorted, every customer told.');T=Math.max(T,1200);speed=40;setPlaying(true);
+      tourTimer=setTimeout(()=>{stopTour();document.querySelector('section.below').scrollIntoView({behavior:'smooth'})},4000);return}
+    const s=stops[k],c=CASES[s.case];
+    if(T<c.t+1){caption('');setPlaying(true);tourTimer=setTimeout(step,250);return}
+    setPlaying(false);caption(s.title);open(s.case,true);k++;
+    tourTimer=setTimeout(()=>{$('#drawer').hidden=true;selected=null;
+      vs={...vs,[c.city]:{...home[c.city],transitionDuration:900,transitionInterpolator:new deck.FlyToInterpolator()}};deckgl.setProps({viewState:vs});
+      setPlaying(true);step()},7000)};
+  tourTimer=setTimeout(step,2500)};
+
+// ---------------- end of day ----------------
+function endOfDay(){
+  const s=D.summary,m=s.metrics||{};
+  const pctNoPerson=s.cases?Math.round(100*(s.cases-s.escalated)/s.cases):0;
+  const k=[[num(s.cases),'exceptions sorted by the agents'],[pctNoPerson+'%','needed no person'],[s.sec_avg+' s','typical time from scan to customer message'],
+    [aud(s.cost/Math.max(1,s.cases),4),'AI cost per exception ('+(s.model||'Claude')+')']];
+  if(m.resolution_accuracy_pct!=null)k.push([m.resolution_accuracy_pct+'%','decisions matching the playbook answer'],[m.escalation_accuracy_pct+'%','escalation calls correct'],
+    [m.tone_accuracy_pct+'%','messages in the right tone'],[String(m.messages_leaking_internal_detail??0),'messages leaking driver notes or GPS']);
+  $('#kpis').innerHTML=k.map(([v,l])=>`<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join('');
+  $('#endnote').textContent=`${num(s.parcels)} parcels, ${num(s.cases)} exceptions, ${num(s.complaints)} customer complaints. Total AI cost ${aud(s.cost,2)}.`;
+  Chart.defaults.color=css('--ink-2');Chart.defaults.font.family='"IBM Plex Sans", system-ui, sans-serif';Chart.defaults.borderColor=css('--line');
+  const bar=(id,obj,lab,color)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);new Chart($(id),{type:'bar',
+    data:{labels:e.map(x=>lab[x[0]]||x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:color,borderRadius:2,barThickness:12}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:css('--line')}},y:{grid:{display:false},ticks:{font:{size:11}}}}}})};
+  bar('#ch-code',s.by_code,D.labels,css('--flare'));bar('#ch-res',s.by_res,D.res_labels,css('--sorted'));bar('#ch-esc',s.esc_reasons,{},css('--person'));
+  const notes=[`Decisions are checked against a labelled answer for every exception. The labels come from the same written playbook the agents read, so the score measures how faithfully the agents follow policy.`,
+    `Flares stay red for a few minutes on the map so you can see them. A typical decision took ${s.sec_avg} seconds.`,
+    `Costs are Anthropic API charges, billed in US dollars and shown in Australian dollars at ${D.fx} AUD per USD.`,
+    `Carded parcels go to Australia Post (Parcel Lockers and Post Offices) as a demo assumption, because it is the network everyone recognises.`];
+  $('#notes').innerHTML=notes.map(n=>`<p style="margin:0">${esc(n)}</p>`).join('');
+  $('#foot').textContent='Built by My Lane AI · mylaneai.com.au';
+}
+function ask(){
+  // a spread across the day, favouring parcels that had a problem, one question per hour
+  const seen=new Set(),W=[];
+  for(const pass of [w=>w.case>=0,w=>true])for(const w of D.wismo){const h=Math.floor(w.t/60);
+    if(W.length<8&&w.a&&pass(w)&&!seen.has(h)&&!W.includes(w)){seen.add(h);W.push(w)}}
+  W.sort((a,b)=>a.t-b.t);const qs=$('#qs');
+  qs.innerHTML=W.map((w,i)=>`<button data-i="${i}" aria-pressed="${i===0}"><span class="qt">${t12(w.t)}</span><br>${esc(w.q)}</button>`).join('');
+  const show=i=>{const w=W[i];$('#askphone').innerHTML=`<div class="notch"></div><div class="who">Stoa & Co. chat · ${t12(w.t)}</div>
+    <div class="bubble me">${esc(w.q)}</div><div class="bubble">${esc(w.a)}</div>${w.now?`<div class="who">Status: ${esc(w.now)}</div>`:''}`;
+    qs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+  qs.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};if(W.length)show(0);
+}
+if(D.note){$('#note').textContent=D.note;$('#note').hidden=false}
+endOfDay();ask();hud();requestAnimationFrame(frame);
+window.__demo={open,setPlaying,setT:t=>{T=t;dirty=true},freeze:f=>{window.FREEZE=f},tour:D.tour,startFollow,exitFollow,step,
+  run:(ms,render=true)=>{let n=Math.ceil(ms/50);while(n-->0)step(vt+50,false);step(vt+1,render)},state:()=>({T,follow:follow&&{s:follow.s,phase:follow.phase,total:follow.total},vs})};
+</script>
