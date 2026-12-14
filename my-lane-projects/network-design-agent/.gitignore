@@ -1,0 +1,8 @@
+# Synthetic evaluation labels are for local validation only; never publish them.
+synthetic/evaluation/
+
+# Rebuildable pipeline outputs.
+baseline/output/
+scenario/output/
+agents/output/
+
