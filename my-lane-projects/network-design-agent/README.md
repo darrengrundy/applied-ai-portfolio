@@ -1,4 +1,4 @@
-# Network Design — why does this order travel west before it goes north?
+# Network Design: why does this order travel west before it goes north?
 
 > A deterministic network model and interactive 3D demo that compares a synthetic Australian freight network's current routes with a direct option, on cost, distance and delivery service, with every number traced back to code.
 
@@ -20,7 +20,7 @@ Freight leaders often see orders take routes that look wrong on a map: stock lea
 
 A small pipeline generates a seeded synthetic network, rebuilds each order's observed route from its movement records, flags orders whose route history is broken, and compares the current routes with a direct option from the same Melbourne supply point. Only orders with a complete route history are compared, so both states use the same 871 orders.
 
-The result is one self-contained web page for supply chain leaders, SLT and the C suite:
+The result is one clear page for supply chain leaders, SLT and the C suite:
 
 | Part | What you see |
 |---|---|
@@ -36,7 +36,7 @@ The result is one self-contained web page for supply chain leaders, SLT and the 
 flowchart LR
   G[synthetic/generate.py - seeded network, orders, movements] --> B[baseline.py - rebuild routes, flag broken history]
   B --> S[scenario.py - price paths, check promise, compare same cohort]
-  S --> W[agent_workflow.py - rule-backed review roles]
+  S --> W[agent_workflow.py - review roles that follow structured rules]
   S --> D[build_demo.py - lane volumes + summary into template.html]
   D --> H[demo/index.html - Three.js 3D page]
 ```
@@ -66,7 +66,7 @@ network-design-agent/
 |-- src/
 |   |-- baseline.py          # observed routes and route integrity
 |   |-- scenario.py          # direct option and comparison
-|   |-- agent_workflow.py    # rule-backed review roles
+|   |-- agent_workflow.py    # review roles that follow structured rules
 |   `-- build_demo.py        # builds demo/index.html from template.html
 |-- demo/
 |   |-- template.html        # edit this, not index.html
