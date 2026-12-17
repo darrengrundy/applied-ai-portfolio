@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yard Turn</title>
+<meta property="og:title" content="Yard Turn">
+<meta property="og:description" content="Yard Turn is a side-by-side 3D replay of a truck yard at an equipment-hire branch, comparing the old way of working with the process after a kaizen, with red loading exclusion zones and green driver safety zones. Viewers play a week of truck visits, change levers such as operators, pre-staging and booking slots, and read the output of three agents: a night planner, a yard watch and a morning review.">
+<meta property="og:image" content="https://demos.mylaneai.com.au/yard-turn/preview.png">
+<meta property="og:url" content="https://demos.mylaneai.com.au/yard-turn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Yard Turn is a side-by-side 3D replay of a truck yard at an equipment-hire branch, comparing the old way of working with the process after a kaizen, with red loading exclusion zones and green driver safety zones. Viewers play a week of truck visits, change levers such as operators, pre-staging and booking slots, and read the output of three agents: a night planner, a yard watch and a morning review. It is a digital model of a yard, a step towards a digital twin, with a timeline, key figures, charts and a searchable safety guideline index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#16181D);--ink:light-dark(#16181D,#ECEAE4);--mute:light-dark(#5B616B,#A3A8B0);--line:light-dark(#E2DFD7,#2C2F36);--card:light-dark(#FFFFFF,#1E2127);--teal:light-dark(#0F6B66,#2FB3A8);--mark:#D9A21B;--a:light-dark(#C0582E,#E07A4F);--b:light-dark(#008C7F,#2FB3A8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-0.01em}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--mute)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+section{padding:40px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#16181D;color:#ECEAE4}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600}
+.bar svg{flex:none}
+.bar .ai{color:#8E949D;font-weight:500}
+.bar a{margin-left:auto;color:#ECEAE4;font-weight:500;font-size:14px}
+.hero{padding:6px 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px;align-items:end}
+.hero h1{font-size:clamp(30px,4.2vw,48px);max-width:16ch}
+.hero p{color:#C9CCD1;margin:0 0 6px;font-size:16px}
+.sample{display:inline-block;margin-top:2px;font-size:13px;color:#A3A8B0}
+</style>
+<header class="top">
+  <div class="w">
+    <div class="bar">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0F6B66"/><rect x="12.6" y="4" width="2.8" height="5" rx="1" fill="#D9A21B"/><rect x="12.6" y="11.5" width="2.8" height="5" rx="1" fill="#D9A21B"/><rect x="12.6" y="19" width="2.8" height="5" rx="1" fill="#D9A21B"/></svg>
+      <span>My Lane <span class="ai">AI</span></span>
+      <a href="https://mylaneai.com.au/">mylaneai.com.au</a>
+    </div>
+    <div class="hero">
+      <h1 id="headline">Same trucks, less time in the yard</h1>
+      <div><p>Yard Turn replays a day at an equipment-hire branch twice. As it was, drivers walk the plant yard to find their gear and queue at the office for a paper docket. After the kaizen, yard staff stage the gear at the bay the afternoon before and the docket is digital, so drivers wait in a green safety zone while a trained operator loads.</p>
+      <span class="sample">Made-up site, trucks and companies. Arrival waves, times on site and delays are fitted to a real 2022 yard study.</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.stage{background:#16181D;padding-bottom:18px}
+.view{position:relative;height:min(64vh,600px);min-height:380px;border-radius:14px;overflow:hidden;background:#20232A}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+.tag{position:absolute;top:12px;padding:8px 12px;border-radius:10px;background:rgba(22,24,29,.82);color:#ECEAE4;font-size:14px;line-height:1.35;pointer-events:none;max-width:46%}
+.tag b{display:block;font-size:15px}
+.tag i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tagA{left:12px}#tagB{left:calc(50% + 12px)}
+.tag .live{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#C9CCD1;margin-top:4px}
+.split{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#D9A21B;opacity:.9;pointer-events:none}
+.view.stacked #tagB{left:12px;top:calc(50% + 8px)}
+.view.stacked .tag{font-size:12px;padding:6px 9px;max-width:calc(100% - 24px);top:8px}
+.view.stacked .tag .d{display:none}
+.view.stacked .tag .live{font-size:11px}
+.view.stacked .split{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;color:#ECEAE4}
+.ctl button{background:#23262D;border-color:#353943;color:#ECEAE4}
+.ctl button.on{background:#0F6B66;border-color:#0F6B66}
+.ctl .clock{font-family:"IBM Plex Mono",monospace;font-size:22px;min-width:5ch}
+.ctl input[type=range]{flex:1 1 260px;accent-color:#D9A21B;height:44px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-width:52px;padding:0 10px}
+#card{position:absolute;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:#F7F6F2;color:#16181D;border-radius:12px;padding:14px 16px;display:none;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#card h3{font-size:17px;margin-bottom:4px}
+#card .x{position:absolute;top:6px;right:6px;min-height:36px;padding:0 10px;background:transparent;border:0;color:#16181D}
+#card .stg{display:flex;height:12px;border-radius:4px;overflow:hidden;margin:8px 0 6px;gap:2px}
+#card ul{margin:6px 0 0;padding-left:18px}
+.hint{color:#A3A8B0;font-size:13px;margin-top:8px}
+.ban{position:absolute;bottom:12px;max-width:calc(50% - 24px);padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.35;color:#fff;pointer-events:none;display:none}
+.ban b{display:block;font-size:12px;opacity:.85}
+#banA{left:12px}#banB{left:calc(50% + 12px)}
+.view.stacked .ban{max-width:calc(100% - 24px);font-size:12px}
+.view.stacked #banA{bottom:calc(50% + 8px)}.view.stacked #banB{left:12px}
+</style>
+<section class="stage" aria-label="3D replay">
+  <div class="w">
+    <div class="view" id="view">
+      <canvas id="cv" aria-label="Two 3D yards side by side, replaying the same trucks"></canvas>
+      <div class="split"></div>
+      <div class="tag" id="tagA"><b><i style="background:#E07A4F"></i>As it was</b><span class="d">Drivers walk the yard, paper docket</span><div class="live" id="liveA"></div></div>
+      <div class="tag" id="tagB"><b><i style="background:#2FB3A8"></i>After the kaizen</b><span class="d">Gear staged at the bay, digital docket</span><div class="live" id="liveB"></div></div>
+      <div class="ban" id="banA" aria-live="polite"></div><div class="ban" id="banB" aria-live="polite"></div>
+      <div id="card" role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="ctl">
+      <button id="play" class="on" aria-label="Pause">Pause</button>
+      <span class="clock" id="clock">05:00</span>
+      <input type="range" id="scrub" min="17400" max="66600" step="60" value="18000" aria-label="Time of day">
+      <div class="seg" id="days" role="group" aria-label="Day"></div>
+      <div class="seg" id="speeds" role="group" aria-label="Replay speed"></div>
+    </div>
+    <p class="hint">Drag to orbit, scroll or pinch to zoom, both yards move together. Click a truck for its visit. Orange figures are drivers and yellow-green are trained operators. A red ring means a driver inside an exclusion zone; green means a driver in a safety zone. Bay zones turn red while plant is moving.</p>
+  </div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.k h3{font-size:15px;font-weight:600;margin-bottom:10px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.track{height:14px;border-radius:4px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.fill{height:100%;border-radius:4px}
+.row .num{text-align:right}
+.big{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1;margin:4px 0 2px}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.lead>div{border-top:3px solid var(--teal);padding-top:10px}
+</style>
+<section>
+  <div class="w">
+    <h2>The week at a glance</h2>
+    <p>Five days, the same <span class="num" id="nTrucks"></span> truck visits through both ways of working. Figures update when you change the levers below.</p>
+    <div class="lead" id="lead"></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:14px}
+.lv .k p{font-size:14px;color:var(--mute);margin:6px 0 0}
+.lv input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--teal) 12%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 35%,var(--line))}
+</style>
+<section style="background:color-mix(in srgb,var(--line) 35%,var(--bg))">
+  <div class="w">
+    <h2>Try the kaizen levers</h2>
+    <p>The after-the-kaizen yard reruns with your settings. The as-it-was yard stays the same, so you are always comparing against the same trucks.</p>
+    <div class="presets" id="presets"></div>
+    <div class="lv">
+      <div class="k"><h3>Yard staff on the first shift</h3><div class="seg" id="staff"></div><p>Trained operators fetch, load, unload and put away gear, so drivers stay out of exclusion zones.</p></div>
+      <div class="k"><h3>Pickups staged the afternoon before: <span class="num" id="psv"></span></h3><input type="range" id="ps" min="0" max="100" step="10" aria-label="Share of pickups staged the afternoon before"><p>Needs tomorrow's loads to be visible to the yard tonight.</p></div>
+      <div class="k"><h3>Peak bookings</h3><div class="seg" id="slots"></div><p>Offer about a third of the 5 am and noon bookings a slot an hour later. Carriers can decline.</p></div>
+      <div class="k"><h3>Docket</h3><div class="seg" id="doc"></div><p>Paper means a walk to the office counter and back.</p></div>
+      <div class="k"><h3>Fuel for staged gear</h3><div class="seg" id="fuel"></div><p>A fuel cell behind the office lets yard staff fuel gear before the truck arrives.</p></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:12px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.ch h3{font-size:16px;margin-bottom:4px}
+.ch svg{display:block;width:100%;height:260px;overflow:visible}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:4px 0 6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.tbl{margin-top:8px}
+.tbl summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+</style>
+<section>
+  <div class="w">
+    <h2 id="chartHead">Where the time goes</h2>
+    <div class="charts">
+      <div class="ch"><h3>Time on site per truck, whole week (minutes)</h3><div class="lg"><span><i style="background:var(--a)"></i>As it was</span><span><i style="background:var(--b)"></i>After the kaizen</span></div><svg id="hist" role="img" aria-label="Histogram of truck turn times"></svg><div class="tip" id="tipH"></div><details class="tbl"><summary>Show as a table</summary><div class="scroll" id="histT"></div></details></div>
+      <div class="ch"><h3>Trucks on site through the day, <span id="dayName"></span></h3><div class="lg"><span><i style="background:var(--a)"></i>As it was</span><span><i style="background:var(--b)"></i>After the kaizen</span></div><svg id="line" role="img" aria-label="Trucks on site through the day"></svg><div class="tip" id="tipL"></div><details class="tbl"><summary>Show as a table</summary><div class="scroll" id="lineT"></div></details></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{margin-top:14px;display:grid;gap:14px}
+.sb{display:flex;height:44px;gap:2px;border-radius:6px;overflow:hidden}
+.sb div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;line-height:1.1;text-align:center;padding:0 4px;overflow:hidden}
+.sl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<section style="background:color-mix(in srgb,var(--line) 35%,var(--bg))">
+  <div class="w">
+    <h2>One pickup, timed on the day: 41 minutes to 19</h2>
+    <p>The kaizen team timed a single pickup step by step. Finding the gear and the office round trip were 18 of the 41 minutes, and both add walking and delay. Finding the gear takes the driver into the plant yard exclusion zone.</p>
+    <div class="steps" id="steps"></div>
+    <div class="keys" id="stepKeys"></div>
+  </div>
+</section>
+
+<style>
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0 8px}
+.ag .k p{font-size:14px;color:var(--mute);margin:6px 0 0}
+.ag .k .when{font-size:13px;color:var(--teal);font-weight:600}
+.out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
+.out h3{font-size:clamp(19px,2.2vw,24px);margin-bottom:6px}
+.out h4{font-size:15px;margin:16px 0 4px}
+.out p{font-size:15px}
+.meta{font-size:13px;color:var(--mute);margin-bottom:10px}
+.cite{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;margin:0 2px;border-radius:999px;border:1px solid color-mix(in srgb,#d2302c 45%,var(--line));background:color-mix(in srgb,#d2302c 9%,var(--card));font:500 12px "IBM Plex Mono",monospace;cursor:pointer;color:var(--ink)}
+.cite.g{border-color:color-mix(in srgb,#2e8b57 45%,var(--line));background:color-mix(in srgb,#2e8b57 10%,var(--card))}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.opt{font-size:14px;margin:10px 0}
+.opt.best{font-weight:600}
+.opt .num{text-align:right}
+.mv{font-size:14px;display:grid;grid-template-columns:5.5em 3.6em 1em 3.6em minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px solid var(--line)}
+.draft{font-size:14px;background:color-mix(in srgb,var(--line) 40%,var(--card));border-radius:10px;padding:12px;margin-top:8px}
+.plist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pr{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.pr:last-child{border-bottom:0}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--mark) 22%,transparent);white-space:nowrap}
+.state{font-weight:600;margin:10px 0}
+.feed{display:grid;gap:10px;margin-top:10px}
+.al{border-left:4px solid var(--mark);padding:8px 12px;background:color-mix(in srgb,var(--line) 30%,var(--card));border-radius:0;font-size:14px}
+.al.future{opacity:.45}
+.al b{display:block}
+.al .t{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.lv2{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:4px 10px;font-size:14px}
+.lv2 span:nth-child(even){text-align:right}
+.guide{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.guide input{flex:1 1 260px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.hits{display:grid;gap:8px;margin-top:12px}
+.hit{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+.hit.flash{outline:3px solid var(--mark)}
+</style>
+<section id="agents">
+  <div class="w">
+    <h2>The agents: plan the night before, watch the day, review the morning after</h2>
+    <p>Three agents cover the yard day, each with a person who owns the decision. They call tools over the bookings, the asset register, this yard model and a search index of the LUEZ guidelines. The safety rules are checked in code; the agents propose, explain and cite.</p>
+    <div class="ag">
+      <div class="k"><div class="when">Night planner · 3 pm</div><h3>Builds tomorrow's staging plan</h3><p>Reads bookings and asset status, tests operator and slot options in the model, flags gear to check or fuel. The yard lead approves.</p></div>
+      <div class="k"><div class="when">Yard watch · all day</div><h3>Flags drift, drafts the fix</h3><p>Code detectors watch gate and bay events. The agent words each alert, cites the rule and drafts carrier messages for a person to send.</p></div>
+      <div class="k"><div class="when">Morning review · 6 am</div><h3>Writes the SIM pack</h3><p>Groups yesterday's long visits by cause, reports exclusion zone minutes and gives three actions with owners.</p></div>
+    </div>
+    <p class="small" id="agentNote"></p>
+
+    <div class="out">
+      <div class="meta" id="pWhen"></div>
+      <h3 id="pTitle"></h3>
+      <p id="pSum"></p>
+      <div class="two">
+        <div id="pSecs"></div>
+        <div>
+          <h4>What the model predicts for Friday</h4>
+          <div class="small">Average minutes on site for each option the planner tested</div>
+          <div id="pOpts"></div>
+          <h4>Later slots to offer</h4>
+          <div id="pMoves"></div>
+          <h4>Draft message to a carrier</h4>
+          <div class="draft" id="pDraft"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="copyDraft">Copy draft</button></div>
+        </div>
+      </div>
+      <h4>Staging list for <span id="planDay"></span></h4>
+      <div class="state" id="planState"></div>
+      <button id="approve" class="on"></button>
+      <div class="plist" id="plist" style="margin-top:12px"></div>
+    </div>
+
+    <div class="two">
+      <div class="out">
+        <div class="meta">Yard watch · Friday, synced to the replay clock</div>
+        <h3>Alerts after the kaizen</h3>
+        <div class="feed" id="feed"></div>
+        <h4>The same detectors as it was</h4>
+        <p id="aSum"></p>
+      </div>
+      <div class="out">
+        <div class="meta" id="rWhen"></div>
+        <h3 id="rTitle"></h3>
+        <div class="lv2" id="rKpis"></div>
+        <h4>Trucks that ran long</h4>
+        <div id="rLong"></div>
+        <h4>Actions</h4>
+        <div id="rAct"></div>
+        <h4>Safety</h4>
+        <p id="rSafe"></p>
+      </div>
+    </div>
+
+    <div class="out" id="guideBox">
+      <h3>Ask the LUEZ guidelines</h3>
+      <p>The agents retrieve and cite clauses from the Loading, Unloading Exclusion Zones (LUEZ) Guidelines. This box searches the same index they use: each clause summarised in plain words, with its section.</p>
+      <div class="guide"><input id="gq" placeholder="for example: can the driver go back in to chain the load?" aria-label="Search the guidelines"><button id="gGo">Search</button></div>
+      <div class="hits" id="hits"></div>
+      <p class="small" style="margin-top:14px">Source: Loading, Unloading Exclusion Zones (LUEZ) Guidelines, Version 1.0, approved November 2010. Published by Safety Assist, an industry program of the Transport Workers Union (Victoria/Tasmania Branch) and the Victorian Transport Association, funded through the WorkSafe Victoria Prevention Fund, and developed by the Industry LUEZ Steering Committee. Clause summaries are paraphrased, not quoted, and the full document is not reproduced here. Ids such as EZ-8v are this demo's shorthand for the rows of the guidelines' exclusion zone, safety zone, communication and warning device tables. This demo is not endorsed by Safety Assist.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.src ul{padding-left:18px;margin:0}
+.src li{margin-bottom:6px}
+textarea{width:100%;min-height:140px;font:14px/1.4 "IBM Plex Mono",monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+.mstr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:10px}
+.mstr div{padding:12px 14px;background:color-mix(in srgb,var(--line) 45%,var(--card));display:grid;gap:2px;font-size:14px}
+.mstr div.on{background:var(--teal);color:#fff}
+.mstr em{font-style:normal;font-size:13px;opacity:.8}
+details.own summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{background:#16181D;color:#A3A8B0;padding:22px 0;font-size:13px}
+footer a{color:#ECEAE4}
+</style>
+<section>
+  <div class="w">
+    <h2>How the model is built</h2>
+    <div class="src">
+      <div>
+        <h3 style="font-size:17px;margin-bottom:8px">What it reproduces</h3>
+        <div class="scroll"><table id="calib"><thead><tr><th>Measure</th><th>2022 study</th><th>Model, as it was</th></tr></thead><tbody></tbody></table></div>
+        <p class="small" style="margin-top:8px">The study logged 244 visits over five days in June 2022. The model draws a fresh, seeded week from the same patterns.</p>
+      </div>
+      <div>
+        <h3 style="font-size:17px;margin-bottom:8px">What is modelled</h3>
+        <ul>
+          <li>Two arrival waves, at the 5 am start and at noon, with the same hourly shape as the study.</li>
+          <li>Six loading bays. Trucks wait at the gate when all are full.</li>
+          <li>One office counter for paper dockets, one fuel bowser.</li>
+          <li>Load and restrain time by vehicle type, from tilt trays to floats.</li>
+          <li>The delays written in the study's remarks column: gear at the wash bay, flat batteries, load changes, refuelling, driver breaks.</li>
+          <li>The same random draws for both yards, so every difference comes from the process.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mst" aria-label="Digital model, shadow or twin">
+      <h3 style="font-size:19px;margin:26px 0 6px">Model, shadow or twin?</h3>
+      <p>Yard Turn is a digital model today: it runs offline on made-up data. It becomes a shadow when live gate, docket and asset events flow into it, and a twin when approved staging plans and slot offers flow back out to the yard and carriers, with a person approving each one.</p>
+      <div class="mstr">
+        <div class="on"><b>Digital model</b><span>No live data. Test changes offline.</span><em>Yard Turn today</em></div>
+        <div><b>Digital shadow</b><span>Live data flows in, one way.</span><em>Next: gate and docket events</em></div>
+        <div><b>Digital twin</b><span>Data flows both ways, with human approval.</span><em>Then: approved plans flow back</em></div>
+      </div>
+      <p class="small" style="margin-top:8px">Terms from <a href="https://ctl.mit.edu/podcasts/what-digital-twin-digital-models-shadows-and-twins-explained">What Is a Digital Twin? Digital Models, Shadows, and Twins Explained</a>, MIT Center for Transportation and Logistics, Supply Chain Frontiers podcast, episode 48, December 2026.</p>
+    </div>
+    <details class="own" style="margin-top:22px">
+      <summary>Paste your own yard log</summary>
+      <p>One visit per line: <span class="num">time_in,time_out,job</span>, for example <span class="num">05:22,06:10,Pickup</span>. Your data stays in this browser tab.</p>
+      <textarea id="own" aria-label="Your yard log as CSV"></textarea>
+      <div style="display:flex;gap:10px;margin-top:10px"><button id="ownGo">Summarise my log</button></div>
+      <div id="ownOut" style="margin-top:12px"></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="w">Yard Turn is a My Lane AI demo. Site, trucks and companies are made up. Safety zones and clause citations follow the LUEZ Guidelines (Safety Assist, Version 1.0, November 2010). Built in response to the yard-variability discussion around CrateOS's open-source Warehouse Twin; no code from that project is used here. <a href="https://mylaneai.com.au/">mylaneai.com.au</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/*SIM*/
+</script>
+<script>
+{
+const S = window.YardSim, SEED = 7;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm = t => { t = Math.max(0, Math.round(t / 60)); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const mins = s => (s / 60).toFixed(0) + ' min';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+let opt = Object.assign({}, S.DEFAULTS, { smooth: true });
+let approved = true;
+let week, dayIdx = 4, T = 5 * 3600 + 2400, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, speed = 300;
+
+function run() { week = S.runWeek(SEED, Object.assign({}, opt, { preStaged: approved ? opt.preStaged : 0 })); }
+const allV = k => week.flatMap(d => d[k].visits);
+const allJ = k => week.flatMap(d => d[k].staffJobs);
+
+// ---------- key figures ----------
+function figures() {
+  const a = S.stats(allV('A'), allJ('A')), b = S.stats(allV('B'), allJ('B'));
+  $('nTrucks').textContent = a.n;
+  const pct = Math.round((1 - b.mean / a.mean) * 100);
+  $('headline').textContent = pct > 0 ? `Same trucks, ${pct}% less time in the yard` : pct < 0 ? `Same trucks, ${-pct}% more time in the yard` : 'Same trucks, no time saved in the yard';
+  $('lead').innerHTML = [
+    [`${(a.mean - b.mean).toFixed(0)} min`, `less per truck visit on average, ${a.mean.toFixed(0)} down to ${b.mean.toFixed(0)} minutes`],
+    [`${Math.round(a.exclusionMin / 60)} h → ${Math.round(b.exclusionMin / 60)} h`, 'of drivers on foot in exclusion zones each week'],
+    [`${Math.round(a.truckHours - b.truckHours)} h`, `of truck time handed back to carriers each week, from ${Math.round(a.truckHours)} hours on site`],
+    [`${b.staffHours.toFixed(0)} h`, 'of yard staff work each week to make it happen']
+  ].map(([n, t]) => `<div><div class="big">${esc(n)}</div><div>${esc(t)}</div></div>`).join('');
+  const rows = [
+    ['Average time on site', a.mean, b.mean, v => v.toFixed(1) + ' min'],
+    ['9 in 10 trucks out within', a.p90, b.p90, v => v.toFixed(0) + ' min'],
+    ['Pickups, average', a.pickup, b.pickup, v => v.toFixed(1) + ' min'],
+    ['Deliveries, average', a.delivery, b.delivery, v => v.toFixed(1) + ' min'],
+    ['Trucks held at the gate', a.held, b.held, v => v.toFixed(0)],
+    ['Longest visit', a.max, b.max, v => v.toFixed(0) + ' min']
+  ];
+  $('kpis').innerHTML = rows.map(([l, x, y, f]) => {
+    const m = Math.max(x, y, 1e-9);
+    return `<div class="k"><h3>${esc(l)}</h3>
+      <div class="row"><span>As it was</span><div class="track"><div class="fill" style="width:${(x / m * 100).toFixed(1)}%;background:var(--a)"></div></div><span class="num">${esc(f(x))}</span></div>
+      <div class="row"><span>After</span><div class="track"><div class="fill" style="width:${(y / m * 100).toFixed(1)}%;background:var(--b)"></div></div><span class="num">${esc(f(y))}</span></div></div>`;
+  }).join('');
+  let v;
+  if (!approved || opt.preStaged === 0) v = opt.yardStaff < 2 ? `Without tonight's plan, one yard hand becomes the queue: pickups average ${b.pickup.toFixed(0)} minutes and ${b.held} trucks wait at the gate. Drivers stay out of exclusion zones, but ${b.mean > a.mean ? 'trucks spend longer on site than before' : 'carriers get back far less time'}.` : `Without tonight's plan, yard staff fetch everything on demand. Drivers stay safe, and pickups still average ${b.pickup.toFixed(0)} minutes.`;
+  else if (!opt.digital) v = `Paper dockets put drivers back on foot for ${Math.round(b.footMin / 60)} hours a week and add the office queue back in.`;
+  else v = `With ${opt.preStaged}% of pickups staged${opt.smooth ? ', ' : ' and '}${opt.yardStaff} yard staff${opt.smooth ? ' and later slots offered at the peaks' : ''}, average time on site falls from ${a.mean.toFixed(0)} to ${b.mean.toFixed(0)} minutes and no driver walks among moving plant.`;
+  $('verdict').textContent = v;
+  calib(a);
+}
+
+function calib(a) {
+  const rows = [['Visits in five days', '244', a.n], ['Average time on site', '34 min', a.mean.toFixed(0) + ' min'], ['Median time on site', '29 min', a.p50.toFixed(0) + ' min'], ['9 in 10 out within', '52 min', a.p90.toFixed(0) + ' min'], ['Pickups, average', '38.5 min', a.pickup.toFixed(1) + ' min'], ['Deliveries, average', '29.1 min', a.delivery.toFixed(1) + ' min']];
+  $('calib').tBodies[0].innerHTML = rows.map(r => `<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[2])}</td></tr>`).join('');
+}
+
+// ---------- charts ----------
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+function axisText(svg, x, y, t, anchor) { const e = el('text', { x, y, 'text-anchor': anchor || 'middle', 'font-size': 12, fill: css('--mute'), 'font-family': 'IBM Plex Mono, monospace' }, svg); e.textContent = t; return e; }
+
+function histData() {
+  const bins = []; for (let i = 0; i < 16; i++) bins.push([i * 5, 0, 0]);
+  const put = (v, j) => { const i = Math.min(15, Math.floor(v.turn / 300)); bins[i][j]++; };
+  allV('A').forEach(v => put(v, 1)); allV('B').forEach(v => put(v, 2));
+  return bins;
+}
+function drawHist() {
+  const svg = $('hist'), W = svg.clientWidth || 500, H = 260, L = 34, R = 8, Tp = 10, B = 30;
+  svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const d = histData(), max = Math.max(...d.flatMap(x => [x[1], x[2]]));
+  const top = Math.ceil(max / 10) * 10, y = v => Tp + (H - Tp - B) * (1 - v / top);
+  for (let g = 0; g <= top; g += top / 4) { el('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: css('--line') }, svg); axisText(svg, L - 6, y(g) + 4, g, 'end'); }
+  const bw = (W - L - R) / d.length, w = Math.max(2, (bw - 6) / 2);
+  const tip = $('tipH');
+  d.forEach((b, i) => {
+    const x0 = L + i * bw + 2;
+    [[1, '--a'], [2, '--b']].forEach(([j, c], k) => {
+      if (b[j]) el('rect', { x: x0 + k * (w + 2), y: y(b[j]), width: w, height: Math.max(0, y(0) - y(b[j])), rx: Math.min(4, w / 2), fill: css(c) }, svg);
+    });
+    const hit = el('rect', { x: L + i * bw, y: Tp, width: bw, height: H - Tp - B, fill: 'transparent' }, svg);
+    hit.addEventListener('pointerenter', e => { tip.style.display = 'block'; tip.textContent = `${i === 15 ? '75+' : b[0] + '–' + (b[0] + 5)} min: ${b[1]} as it was, ${b[2]} after`; });
+    hit.addEventListener('pointermove', e => { const r = svg.parentNode.getBoundingClientRect(); tip.style.left = Math.min(e.clientX - r.left + 10, r.width - 230) + 'px'; tip.style.top = (e.clientY - r.top - 34) + 'px'; });
+    hit.addEventListener('pointerleave', () => tip.style.display = 'none');
+    if (i % 3 === 0) axisText(svg, L + i * bw + bw / 2, H - 10, i === 15 ? '75+' : b[0]);
+  });
+  $('histT').innerHTML = `<table><thead><tr><th>Minutes</th><th>As it was</th><th>After</th></tr></thead><tbody>${d.map((b, i) => `<tr><td>${i === 15 ? '75+' : b[0] + '–' + (b[0] + 5)}</td><td class="num">${b[1]}</td><td class="num">${b[2]}</td></tr>`).join('')}</tbody></table>`;
+}
+function onSite(vs) { const out = []; for (let t = 5 * 3600; t <= 18 * 3600; t += 600) out.push([t, vs.filter(v => v.arrive <= t && v.leave > t).length]); return out; }
+function drawLine() {
+  const svg = $('line'), W = svg.clientWidth || 500, H = 260, L = 34, R = 10, Tp = 10, B = 30;
+  svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const a = onSite(week[dayIdx].A.visits), b = onSite(week[dayIdx].B.visits);
+  const top = Math.max(4, Math.ceil(Math.max(...a.map(p => p[1]), ...b.map(p => p[1])) / 4) * 4);
+  const x = t => L + (W - L - R) * (t - 5 * 3600) / (13 * 3600), y = v => Tp + (H - Tp - B) * (1 - v / top);
+  for (let g = 0; g <= top; g += top / 4) { el('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: css('--line') }, svg); axisText(svg, L - 6, y(g) + 4, g, 'end'); }
+  for (let h = 5; h <= 18; h += 2) axisText(svg, x(h * 3600), H - 10, String(h).padStart(2, '0'));
+  [[a, '--a'], [b, '--b']].forEach(([s, c]) => el('path', { d: s.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: css(c), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg));
+  const cross = el('line', { y1: Tp, y2: H - B, stroke: css('--mute'), 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
+  const dots = [el('circle', { r: 4.5, fill: css('--a'), stroke: css('--card'), 'stroke-width': 2, visibility: 'hidden' }, svg), el('circle', { r: 4.5, fill: css('--b'), stroke: css('--card'), 'stroke-width': 2, visibility: 'hidden' }, svg)];
+  const tip = $('tipL');
+  const hit = el('rect', { x: L, y: Tp, width: W - L - R, height: H - Tp - B, fill: 'transparent' }, svg);
+  hit.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(a.length - 1, Math.round((px - L) / (W - L - R) * (a.length - 1))));
+    const cx = x(a[i][0]); cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
+    dots[0].setAttribute('cx', cx); dots[0].setAttribute('cy', y(a[i][1])); dots[1].setAttribute('cx', cx); dots[1].setAttribute('cy', y(b[i][1]));
+    dots.forEach(d => d.setAttribute('visibility', 'visible'));
+    const pr = svg.parentNode.getBoundingClientRect();
+    tip.style.display = 'block'; tip.textContent = `${hhmm(a[i][0])}: ${a[i][1]} trucks as it was, ${b[i][1]} after`;
+    tip.style.left = Math.min(e.clientX - pr.left + 10, pr.width - 240) + 'px'; tip.style.top = (e.clientY - pr.top - 34) + 'px';
+  });
+  hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+  $('dayName').textContent = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'][dayIdx];
+  $('lineT').innerHTML = `<table><thead><tr><th>Time</th><th>As it was</th><th>After</th></tr></thead><tbody>${a.filter((p, i) => i % 3 === 0).map((p, i) => `<tr><td>${hhmm(p[0])}</td><td class="num">${p[1]}</td><td class="num">${b[i * 3][1]}</td></tr>`).join('')}</tbody></table>`;
+}
+const chartsRO = new ResizeObserver(() => { drawHist(); drawLine(); });
+chartsRO.observe($('hist')); chartsRO.observe($('line'));
+
+// ---------- time study steps ----------
+const STEPKEY = { 'Enter site': '#5B616B', 'Drive to bay': '#7A8089', 'Find the gear on foot': '#C0582E', 'Drive gear to the bay': '#D9822F', 'Load and restrain': '#0F6B66', 'Office round trip on foot': '#9A3F1F', 'Drive to exit gate': '#3D5A80' };
+function steps() {
+  const A = [['Enter site', 20], ['Drive to bay', 135], ['Find the gear on foot', 480], ['Drive gear to the bay', 205], ['Load and restrain', 870], ['Office round trip on foot', 630], ['Drive to exit gate', 120]];
+  const B = [['Enter site', 20], ['Drive to bay', 135], ['Load and restrain', 870], ['Drive to exit gate', 120]];
+  const tot = s => s.reduce((a, x) => a + x[1], 0), M = tot(A);
+  const bar = (label, s) => `<div><div class="sl"><span>${esc(label)}</span><span class="num">${(tot(s) / 60).toFixed(0)} min</span></div><div class="sb" style="width:${(tot(s) / M * 100).toFixed(1)}%">${s.map(([n, t]) => `<div title="${esc(n)}: ${(t / 60).toFixed(1)} min" style="flex:${t};background:${STEPKEY[n]}">${t >= 400 ? esc(n) : ''}</div>`).join('')}</div></div>`;
+  $('steps').innerHTML = bar('As it was', A) + bar('After the kaizen', B);
+  $('stepKeys').innerHTML = Object.entries(STEPKEY).map(([n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
+}
+
+// ---------- staging plan ----------
+const slotName = s => 'Row ' + 'ABCD'[s >> 4] + '-' + String((s & 15) + 1).padStart(2, '0');
+function plan() {
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  $('planDay').textContent = days[dayIdx];
+  const staged = week[dayIdx].B.visits.filter(v => v.job === 'Pickup');
+  const known = Math.round(staged.length * opt.preStaged / 100);
+  // the plan lists the bookings known the night before (same rule the sim uses)
+  const list = staged.filter(v => v.staged || !approved).slice(0, approved ? 999 : known);
+  $('planState').textContent = approved ? `Approved: ${list.length} of ${staged.length} pickups staged for ${days[dayIdx]}.` : `Draft, not approved: the yard fetches everything on demand.`;
+  $('approve').textContent = approved ? 'Withdraw approval' : 'Approve tonight\'s plan';
+  $('approve').classList.toggle('on', !approved);
+  const rows = (approved ? list : staged.slice(0, known)).slice(0, 10);
+  $('plist').innerHTML = rows.map(v => `<div class="pr"><span class="num">${hhmm(v.arrive)}</span><span><b>${esc(v.asset)}</b> from ${esc(slotName(v.slot))} to the bay staging lane<br><span class="small">${esc(v.id)} · ${esc(v.vehicle)} · ${esc(v.carrier)}</span></span><span>${v.check ? '<span class="pill">Check before staging</span>' : v.fuel ? '<span class="pill">Fuel tonight</span>' : ''}</span></div>`).join('') + (list.length > 10 ? `<div class="pr"><span></span><span class="small">and ${list.length - 10} more</span><span></span></div>` : '') || '<div class="pr"><span></span><span>No pickups staged.</span><span></span></div>';
+}
+
+// ---------- levers ----------
+function seg(id, items, get, set) {
+  const box = $(id);
+  box.innerHTML = items.map(([v, l]) => `<button data-v="${v}">${esc(l)}</button>`).join('');
+  const sync = () => box.querySelectorAll('button').forEach(b => { const on = String(get()) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); sync(); });
+  sync(); return sync;
+}
+const syncs = [];
+function changed() { run(); figures(); drawHist(); drawLine(); plan(); scenes.forEach(s => s.build(week[dayIdx][s.mode])); }
+syncs.push(seg('staff', [[1, '1'], [2, '2'], [3, '3']], () => opt.yardStaff, v => { opt.yardStaff = +v; changed(); }));
+syncs.push(seg('doc', [['true', 'Digital'], ['false', 'Paper']], () => opt.digital, v => { opt.digital = v === 'true'; changed(); }));
+syncs.push(seg('slots', [['true', 'Offer later slots'], ['false', 'Keep bookings']], () => opt.smooth, v => { opt.smooth = v === 'true'; changed(); }));
+syncs.push(seg('fuel', [['true', 'Fuel cell'], ['false', 'Bowser only']], () => opt.fuelCell, v => { opt.fuelCell = v === 'true'; changed(); }));
+const ps = $('ps');
+function syncPs() { ps.value = opt.preStaged; $('psv').textContent = opt.preStaged + '%'; }
+ps.addEventListener('input', () => { opt.preStaged = +ps.value; syncPs(); changed(); });
+syncPs();
+const PRESETS = [
+  ['Kaizen with the agents\' plan', { yardStaff: 2, preStaged: 80, digital: true, fuelCell: true, smooth: true }, true],
+  ['Kaizen, bookings unchanged', { yardStaff: 2, preStaged: 80, digital: true, fuelCell: true, smooth: false }, true],
+  ['One yard hand, no plan', { yardStaff: 1, preStaged: 80, digital: true, fuelCell: true, smooth: false }, false],
+  ['Plan, but paper dockets', { yardStaff: 2, preStaged: 80, digital: false, fuelCell: true, smooth: true }, true]
+];
+$('presets').innerHTML = PRESETS.map((p, i) => `<button data-i="${i}">${esc(p[0])}</button>`).join('');
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PRESETS[+b.dataset.i]; opt = Object.assign({}, S.DEFAULTS, p[1]); approved = p[2]; syncPs(); syncs.forEach(f => f()); changed(); });
+$('approve').addEventListener('click', () => { approved = !approved; changed(); });
+
+// ---------- 3D ----------
+const view = $('view'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.setScissorTest(true);
+const camera = new THREE.PerspectiveCamera(38, 1, 1, 1200);
+camera.position.set(12, 92, 98);
+const controls = new THREE.OrbitControls(camera, cv);
+controls.target.set(0, 0, -2); controls.enableDamping = true; controls.maxPolarAngle = 1.35; controls.minDistance = 30; controls.maxDistance = 320; controls.update();
+
+const M = c => new THREE.MeshLambertMaterial({ color: c });
+const MAT = {
+  ground: M(0xb4afa5), road: M(0x4a4d54), yard: M(0x9d988e), office: M(0xe9e6df), roof: M(0x0f6b66), fence: M(0x8b9097),
+  white: M(0xf4f2ec), mark: M(0xd9a21b), teal: M(0x0f6b66), tray: M(0x7d828a), wheel: M(0x26282d), glass: M(0x2b3440),
+  driver: M(0xff7a1a), staff: M(0xc6df2c), lz: new THREE.MeshBasicMaterial({ color: 0xd2302c, transparent: true, opacity: 0.14, depthWrite: false }), lzEdge: M(0xd2302c), safe: M(0x2e8b57), safeFloor: M(0x3fae6a), cone: M(0xf06a1d), skin: M(0xe0b48f), bowser: M(0xc0392b), wash: M(0x5f8fb0), stage: M(0x4f9e95)
+};
+const CARRIER = { 'Own fleet': 0x0f6b66, 'Contractor A': 0x3d5a80, 'Contractor B': 0x6b6f78, 'Customer': 0x8a5a3c };
+const ASSET = { 'Boom lift': 0xe0802f, 'Scissor lift': 0xe2b33c, 'Forklift': 0xc9472f, 'Excavator': 0xd9a21b, 'Telehandler': 0x4f8a5b, 'Roller': 0xb8b3a8, 'Light tower': 0x8d929a, 'Generator': 0x4a6a8a };
+const box = (w, h, d, m, x, y, z, p) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x || 0, y || 0, z || 0); if (p) p.add(o); return o; };
+
+const BAYX = i => -35 + i * 13, BAYZ = 22, PADZ = 33, PADX = 3.6;
+const slotXZ = s => [-40 + (s & 15) * 5.6, -38 + (s >> 4) * 9];
+const OFFICE = [-60, -8], BOWSER = [-52, -24], HUT = [-50, 8], STAGEZ = 10;
+
+function label(text, x, z, p, sz) {
+  const c = document.createElement('canvas'), g0 = c.getContext('2d'); g0.font = '600 52px Inter, sans-serif';
+  const w = Math.ceil(g0.measureText(text).width + 48); c.width = w; c.height = 112;
+  const g = c.getContext('2d'); g.font = '600 52px Inter, sans-serif';
+  g.fillStyle = 'rgba(22,24,29,0.86)'; g.beginPath(); g.roundRect ? g.roundRect(0, 14, w, 84, 20) : g.rect(0, 14, w, 84); g.fill();
+  g.fillStyle = '#ECEAE4'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, 58);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false }));
+  const k = (sz || 1) * 6.6; s.scale.set(k * w / 112, k, 1); s.position.set(x, 9, z); s.renderOrder = 10; p.add(s); return s;
+}
+function makeAsset(type) {
+  const g = new THREE.Group(), m = M(ASSET[type] || 0x999999);
+  box(2.4, 0.9, 3.2, m, 0, 0.6, 0, g);
+  if (type === 'Boom lift') { const arm = box(0.5, 0.5, 5, m, 0, 2.2, -0.4, g); arm.rotation.x = 0.55; box(1.2, 0.8, 1, MAT.tray, 0, 3.6, -2.3, g); }
+  else if (type === 'Scissor lift') { box(2.2, 1.4, 3, MAT.tray, 0, 1.8, 0, g); box(2.4, 0.4, 3.2, m, 0, 2.7, 0, g); }
+  else if (type === 'Forklift') { box(0.3, 3.2, 0.3, MAT.tray, -0.7, 2.1, -1.7, g); box(0.3, 3.2, 0.3, MAT.tray, 0.7, 2.1, -1.7, g); box(1.6, 1.2, 1.4, MAT.glass, 0, 1.6, 0.4, g); }
+  else if (type === 'Excavator') { box(2, 1.2, 2, m, 0, 1.6, 0.3, g); const a = box(0.5, 0.5, 4, m, 0, 2.4, -2, g); a.rotation.x = -0.35; }
+  else if (type === 'Telehandler') { const a = box(0.6, 0.6, 5, m, 0.5, 1.8, -0.8, g); a.rotation.x = 0.25; box(1, 1.3, 1.2, MAT.glass, -0.6, 1.6, 0.6, g); }
+  else if (type === 'Roller') { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 2.4, 16), MAT.tray); r.rotation.z = Math.PI / 2; r.position.set(0, 0.8, -1.4); g.add(r); }
+  else if (type === 'Light tower') { box(0.25, 5, 0.25, MAT.tray, 0, 3.4, 0, g); box(1.8, 0.6, 0.4, MAT.white, 0, 6, 0, g); }
+  else { box(2, 1, 2.6, m, 0, 1.4, 0, g); }
+  return g;
+}
+function makeTruck(v) {
+  const g = new THREE.Group(), len = v.vehicle === 'Float' ? 11 : v.vehicle === 'Ute or van' ? 4.6 : 8;
+  // forward is +x
+  box(2.4, 2.4, 2.5, M(CARRIER[v.carrier] || 0x0f6b66), len / 2 - 1.2, 1.9, 0, g);
+  box(0.1, 1, 2.1, MAT.glass, len / 2 + 0.01, 2.4, 0, g);
+  box(len - 2.4, 0.4, 2.5, MAT.tray, -1.2, 1.1, 0, g);
+  for (const xx of [len / 2 - 1.2, -len / 2 + 1.5, -len / 2 + 2.8]) for (const zz of [-1.1, 1.1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 10), MAT.wheel); w.rotation.x = Math.PI / 2; w.position.set(xx, 0.55, zz); g.add(w); }
+  const anchor = new THREE.Object3D(); anchor.position.set(-1.4, 1.3, 0); g.add(anchor);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(len / 2 + 1, len / 2 + 1.8, 32), new THREE.MeshBasicMaterial({ color: 0xd9a21b, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.12; ring.visible = false; g.add(ring);
+  g.userData = { anchor, ring, v };
+  g.traverse(o => { if (o.isMesh) o.userData.truck = g; });
+  return g;
+}
+function makePerson(mat) {
+  const g = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 20), new THREE.MeshBasicMaterial({ color: mat.color, transparent: true, opacity: 0.5, depthWrite: false })); disc.rotation.x = -Math.PI / 2; disc.position.y = 0.1; g.add(disc);
+  g.userData.halo = c => disc.material.color.setHex(c);
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 2.6, 10), mat); b.position.y = 1.4; g.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 10), MAT.skin); h.position.y = 3.1; g.add(h);
+  g.scale.setScalar(1.25); return g;
+}
+function buildBase(scene, mode) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6f6a60, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(-60, 120, 60); scene.add(sun);
+  const gnd = box(220, 0.2, 140, MAT.ground, 0, -0.1, -2, scene);
+  box(220, 0.22, 12, MAT.road, 0, -0.08, 41.5, scene);
+  for (let x = -100; x < 100; x += 8) box(3.5, 0.25, 0.3, MAT.white, x, -0.05, 41.5, scene);
+  box(90, 0.21, 46, MAT.yard, 2, -0.09, -24, scene);
+  // fence between the plant yard and the bays, with a gap for people
+  for (const [x0, x1] of [[-44, -30], [-26, 48]]) box(x1 - x0, 1.6, 0.25, MAT.fence, (x0 + x1) / 2, 0.8, 3, scene);
+  // bays: a red loading exclusion zone (LUEZ) for each, and a green driver safety zone beside it
+  const zones = [];
+  for (let i = 0; i < 6; i++) {
+    const x = BAYX(i);
+    const fill = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 17), MAT.lz.clone()); fill.rotation.x = -Math.PI / 2; fill.position.set(x, 0.05, 21.5); scene.add(fill);
+    for (const dx of [-5.2, 5.2]) box(0.35, 0.26, 17, MAT.lzEdge, x + dx, -0.03, 21.5, scene);
+    box(10.75, 0.26, 0.35, MAT.lzEdge, x, -0.03, 13, scene); box(10.75, 0.26, 0.35, MAT.lzEdge, x, -0.03, 30, scene);
+    const cones = [];
+    for (const [cx, cz] of [[-5.2, 13], [5.2, 13], [-5.2, 30], [5.2, 30], [-5.2, 21.5], [5.2, 21.5]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 10), MAT.cone); c.position.set(x + cx, 0.65, cz); c.visible = false; scene.add(c); cones.push(c); }
+    // safety zone shelter: floor, three walls, roof, facing the bay so the operator can see the driver
+    const sx = x + PADX, sg = new THREE.Group(); sg.position.set(sx, 0, PADZ); scene.add(sg);
+    box(3.2, 0.12, 2.6, MAT.safeFloor, 0, 0.06, 0, sg); box(3.2, 2.6, 0.15, MAT.safe, 0, 1.3, 1.25, sg);
+    box(0.15, 2.6, 2.6, MAT.safe, 1.55, 1.3, 0, sg); box(0.15, 2.6, 2.6, MAT.safe, -1.55, 1.3, 0, sg); box(3.5, 0.15, 2.9, MAT.safe, 0, 2.7, 0, sg);
+    zones.push({ fill, cones });
+  }
+  scene.userData.zones = zones;
+  // plant yard: permanent exclusion zone, red border
+  box(91, 0.26, 0.5, MAT.lzEdge, 2, -0.02, -47, scene); box(0.5, 0.26, 46, MAT.lzEdge, -43.5, -0.02, -24, scene); box(0.5, 0.26, 46, MAT.lzEdge, 47.5, -0.02, -24, scene);
+  // gates
+  for (const gx of [-50, 52]) { box(0.6, 3, 0.6, MAT.mark, gx, 1.5, 36, scene); box(0.3, 0.3, 8, MAT.white, gx, 3, 40, scene); }
+  // office, bowser, wash bay
+  box(12, 4, 8, MAT.office, OFFICE[0] - 2, 2, OFFICE[1] - 3, scene); box(13, 0.6, 9, MAT.roof, OFFICE[0] - 2, 4.3, OFFICE[1] - 3, scene);
+  box(1.6, 2.2, 1.2, MAT.bowser, BOWSER[0], 1.1, BOWSER[1] - 2, scene);
+  box(12, 0.4, 10, MAT.wash, 58, 5, -26, scene); for (const [x, z] of [[53, -30.5], [63, -30.5], [53, -21.5], [63, -21.5]]) box(0.4, 5, 0.4, MAT.fence, x, 2.5, z, scene);
+  // decor assets in the plant yard
+  const types = Object.keys(ASSET); let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let s = 0; s < 64; s++) { if (rnd() < 0.22) continue; const a = makeAsset(types[Math.floor(rnd() * types.length)]); const [x, z] = slotXZ(s); a.position.set(x, 0, z); a.scale.setScalar(0.85); scene.add(a); }
+  label('Plant yard: exclusion zone', 22, -4, scene, 0.75); label('Loading exclusion zones', -14, 26, scene, 0.6); label('Driver safety zones', 30, 37, scene, 0.6); label('Gate in', -50, 47, scene, 0.7); label('Exit', 52, 47, scene, 0.6);
+  label('Office', OFFICE[0] - 2, OFFICE[1] - 9, scene, 0.7); label('Fuel', BOWSER[0], BOWSER[1] - 6, scene, 0.6); label('Wash bay', 58, -34, scene, 0.7);
+  if (mode === 'B') {
+    box(80, 0.25, 3.6, MAT.stage, -2.5, -0.02, STAGEZ - 1, scene);
+    label('Staging lane', 44, STAGEZ - 1, scene, 0.6);
+    box(5, 3, 4, MAT.office, HUT[0], 1.5, HUT[1] - 2, scene); box(5.6, 0.5, 4.6, MAT.mark, HUT[0], 3.2, HUT[1] - 2, scene); label('Yard staff', HUT[0], HUT[1] - 8, scene, 0.6);
+  }
+}
+
+// geometry helpers
+function along(pts, f) {
+  f = Math.max(0, Math.min(1, f));
+  let tot = 0; const L = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
+  let r = f * tot;
+  for (let i = 1; i < pts.length; i++) { if (r <= L[i - 1] || i === pts.length - 1) { const k = L[i - 1] ? Math.min(1, r / L[i - 1]) : 1; const a = pts[i - 1], b = pts[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(-(b[1] - a[1]), b[0] - a[0])]; } r -= L[i - 1]; }
+  const p = pts[pts.length - 1]; return [p[0], p[1], 0];
+}
+const frac = (s, T) => (T - s.t0) / Math.max(1, s.t1 - s.t0);
+
+function Yard(mode) {
+  const scene = new THREE.Scene();
+  buildBase(scene, mode);
+  const dyn = new THREE.Group(); scene.add(dyn);
+  const Y = { mode, scene, list: [], staff: [], trucks: [] };
+  Y.build = function (day) {
+    while (dyn.children.length) dyn.remove(dyn.children[0]);
+    Y.day = day; Y.list = []; Y.trucks = []; let stg = -1;
+    day.visits.forEach((v, i) => {
+      const truck = makeTruck(v), asset = makeAsset(v.asset), driver = makePerson(MAT.driver);
+      truck.visible = asset.visible = driver.visible = false;
+      dyn.add(truck); dyn.add(asset); dyn.add(driver);
+      Y.list.push({ v, truck, asset, driver, stageIdx: (stg = v.staged ? stg + 1 : stg) % 16, jobs: day.staffJobs.filter(j => j.id === v.id) });
+      Y.trucks.push(truck);
+    });
+    Y.staff = day.staffJobs.map(j => { const p = makePerson(MAT.staff); p.visible = false; dyn.add(p); return { j, p }; });
+    const al = [];
+    day.visits.forEach(v => v.segs.forEach(s => {
+      if (s.a === 'walkYard') al.push([s.t0 + 30, 'breach', `${v.id} driver walked into the plant yard exclusion zone`]);
+      if (s.a === 'queue' && s.t1 - s.t0 >= 300) al.push([s.t0 + 300, 'gate', `${v.id} has waited 5 min at the gate, all bays busy`]);
+      if (s.a === 'safeZone' && s.operatorStart - s.t0 >= 600) al.push([s.t0 + 600, 'wait', `${v.id} driver has waited 10 min in the bay ${v.bay + 1} safety zone for an operator`]);
+      if (s.a === 'wait' && /wash bay/.test(s.why || '')) al.push([s.t0, 'ready', `${v.id} ${v.asset.toLowerCase()} still at the wash bay`]);
+      if (s.a === 'wait' && /Load changed/.test(s.why || '')) al.push([s.t0, 'ready', `${v.id} load changed at the last minute`]);
+    }));
+    Y.alerts = al.sort((a, b) => a[0] - b[0]);
+  };
+  const tmp = new THREE.Vector3();
+  Y.update = function (T) {
+    let onSite = 0, gate = 0, foot = 0, staffOn = 0, safe = 0; const live = [0, 0, 0, 0, 0, 0];
+    const queued = Y.list.filter(o => o.v.segs[0] && o.v.segs[0].a === 'queue' && T >= o.v.segs[0].t0 && T < o.v.segs[0].t1).sort((a, b) => a.v.arrive - b.v.arrive);
+    for (const o of Y.list) {
+      const v = o.v, tr = o.truck, as = o.asset, dr = o.driver;
+      if (T < v.arrive || T >= v.leave) {
+        tr.visible = dr.visible = false; if (selected === tr) closeCard();
+        if (mode === 'B' && v.staged && T < v.arrive && T > 4.5 * 3600) { as.position.set(-40 + o.stageIdx * 5, 0, STAGEZ - 1); as.rotation.y = 0; as.scale.setScalar(0.8); as.visible = true; } else as.visible = false;
+        continue;
+      }
+      tr.visible = true; onSite++;
+      let s = null; for (const x of v.segs) { if (x.t0 <= T) s = x; else break; }
+      const bx = BAYX(v.bay), [sx, sz] = slotXZ(v.slot);
+      const segAct = s ? s.a : 'gate';
+      // truck
+      let tp;
+      if (segAct === 'queue') { const q = queued.indexOf(o); tp = [-60 - Math.max(0, q) * 12, 39, 0]; gate++; }
+      else if (segAct === 'gate') tp = [-50, 39, 0];
+      else if (segAct === 'toBay') tp = along([[-50, 39], [bx, 39], [bx, BAYZ]], frac(s, T));
+      else if (segAct === 'toExit') tp = along([[bx, BAYZ], [bx, 39], [52, 39], [100, 39]], frac(s, T));
+      else tp = [bx, BAYZ, Math.PI / 2];
+      tr.position.set(tp[0], 0, tp[1]); tr.rotation.y = tp[2];
+      // which segment types have happened
+      const done = a => v.segs.some(x => x.a === a && x.t1 <= T);
+      const inSeg = a => s && s.a === a;
+      tr.updateMatrixWorld(); tr.userData.anchor.getWorldPosition(tmp);
+      const onTray = () => { as.position.copy(tmp); as.rotation.y = tr.rotation.y + Math.PI / 2; as.scale.setScalar(0.78); as.visible = true; };
+      const atGround = (x, z) => { as.position.set(x, 0, z); as.rotation.y = 0; as.scale.setScalar(0.85); as.visible = true; };
+      const lerpTo = (x, z, f, up) => { const k = up ? f : 1 - f; as.position.set(x + (tmp.x - x) * k, tmp.y * k, z + (tmp.z - z) * k); as.scale.setScalar(0.8); as.visible = true; };
+      dr.visible = false;
+      const job = k => o.jobs.find(x => x.kind === k);
+      const jf = j => (T - j.t0) / Math.max(1, j.t1 - j.t0);
+      if (mode === 'A') {
+        if (v.job === 'Pickup') {
+          if (done('load')) onTray();
+          else if (inSeg('load')) lerpTo(bx + 4, BAYZ - 7, frac(s, T), true);
+          else if (inSeg('driveAsset')) { const p = along([[sx, sz + 3], [-28, 3], [bx + 4, STAGEZ], [bx + 4, BAYZ - 7]], frac(s, T)); atGround(p[0], p[1]); as.rotation.y = p[2] + Math.PI / 2; }
+          else if (inSeg('fuel') || (inSeg('wait') && /bowser/.test(s.why || ''))) atGround(BOWSER[0] + 3, BOWSER[1]);
+          else if (done('driveAsset')) atGround(bx + 4, BAYZ - 7);
+          else as.visible = false;
+        } else {
+          if (!done('unload') && !inSeg('unload')) onTray();
+          else if (inSeg('unload')) lerpTo(bx + 4, BAYZ - 7, frac(s, T), false);
+          else if (inSeg('driveAsset')) { const p = along([[bx + 4, BAYZ - 7], [bx + 4, STAGEZ], [-28, 3], [sx, sz + 3]], frac(s, T)); atGround(p[0], p[1]); }
+          else as.visible = false;
+        }
+      } else {
+        if (v.job === 'Pickup') {
+          const pl = job('plantLoad'), fj = job('fetch');
+          if (pl && T >= pl.t1) onTray();
+          else if (pl && T >= pl.t0) lerpTo(bx + 4, BAYZ - 7, jf(pl), true);
+          else if (v.staged) atGround(bx + 4, BAYZ - 7);
+          else if (fj && T >= fj.t0) { const f = jf(fj); if (f < 0.4) as.visible = false; else if (f < 0.85) { const p = along([[sx, sz + 3], [-28, 3], [bx + 4, STAGEZ], [bx + 4, BAYZ - 7]], (f - 0.4) / 0.45); atGround(p[0], p[1]); } else atGround(bx + 4, BAYZ - 7); }
+          else as.visible = false;
+        } else {
+          const pu = job('plantUnload'), pa = job('putaway');
+          if (!pu || T < pu.t0) onTray();
+          else if (T < pu.t1) lerpTo(bx + 4, BAYZ - 7, jf(pu), false);
+          else if (pa && T >= pa.t0) { const f = jf(pa); if (f < 0.2) atGround(bx + 4, BAYZ - 7); else if (f < 0.8) { const p = along([[bx + 4, BAYZ - 7], [bx + 4, STAGEZ], [-28, 3], [sx, sz + 3]], (f - 0.2) / 0.6); atGround(p[0], p[1]); } else as.visible = false; }
+          else atGround(bx + 4, BAYZ - 7);
+        }
+      }
+      // exclusion zone at this bay is live while plant moves there
+      if (mode === 'A' && s && (s.a === 'load' || s.a === 'unload' || (s.a === 'driveAsset' && (frac(s, T) > 0.75 || s.out && frac(s, T) < 0.25)))) live[v.bay] = 1;
+      // driver
+      if (s && s.foot) {
+        let p; const f = frac(s, T);
+        if (s.a === 'walkYard') p = along([[bx + 2, BAYZ + 3], [bx + 2, 12], [-28, 3], [sx, sz + 3]], f);
+        else if (s.a === 'driveAsset') p = [as.position.x + 1.6, as.position.z];
+        else if (s.a === 'walkBack') p = along([[sx, sz + 3], [-28, 3], [bx + 2, 12], [bx + 2, BAYZ + 3]], f);
+        else if (s.a === 'walkOffice') p = along([[bx + 2, BAYZ + 3], [bx + 2, 12], [-28, 3], [OFFICE[0] + 6, OFFICE[1]]], f);
+        else if (s.a === 'walkTruck') p = along([[OFFICE[0] + 6, OFFICE[1]], [-28, 3], [bx + 2, 12], [bx + 2, BAYZ + 3]], f);
+        else if (s.a === 'fuel' || /bowser/.test(s.why || '')) p = [BOWSER[0] + 1.5, BOWSER[1] + 2];
+        else p = [sx + 1.5, sz + 3];
+        dr.position.set(p[0], 0, p[1]); dr.userData.halo(s.exclusion ? 0xd2302c : 0xff7a1a); dr.visible = true; if (s.exclusion) foot++;
+      } else if (s && s.a === 'driveAsset') { dr.position.set(as.position.x + 1.6, 0, as.position.z); dr.userData.halo(0xff7a1a); dr.visible = true; } else if (s && s.a === 'safeZone') { dr.position.set(bx + PADX, 0, PADZ); dr.userData.halo(0x2e8b57); dr.visible = true; safe++; }
+      else if (s && s.a === 'restrain') { dr.position.set(bx + 1.9, 0, BAYZ + 1); dr.userData.halo(0xff7a1a); dr.visible = true; }
+    }
+    for (const o of Y.staff) {
+      const j = o.j, p = o.p;
+      if (T < j.t0 || T >= j.t1) { p.visible = false; continue; }
+      const f = (T - j.t0) / (j.t1 - j.t0), bx = BAYX(j.bay), [sx, sz] = slotXZ(j.slot);
+      let q;
+      if (j.kind === 'plantLoad' || j.kind === 'plantUnload') { q = [bx + 4 + 1.6, BAYZ - 6]; live[j.bay] = 1; }
+      else if (j.kind === 'fetch') q = f < 0.4 ? along([HUT, [-28, 3], [sx, sz + 3]], f / 0.4) : f < 0.85 ? along([[sx + 1.6, sz + 3], [-26, 3], [bx + 5.6, STAGEZ], [bx + 5.6, BAYZ - 7]], (f - 0.4) / 0.45) : along([[bx + 5.6, BAYZ - 7], [bx + 5.6, STAGEZ], HUT], (f - 0.85) / 0.15);
+      else if (j.kind === 'fuel') q = [BOWSER[0] + 1.5, BOWSER[1] + 2];
+      else q = f < 0.2 ? along([HUT, [bx + 5.6, STAGEZ], [bx + 5.6, BAYZ - 7]], f / 0.2) : f < 0.8 ? along([[bx + 5.6, BAYZ - 7], [bx + 5.6, STAGEZ], [-26, 3], [sx + 1.6, sz + 3]], (f - 0.2) / 0.6) : along([[sx, sz + 3], [-28, 3], HUT], (f - 0.8) / 0.2);
+      p.position.set(q[0], 0, q[1]); p.visible = true; staffOn++;
+    }
+    const pulse = 0.3 + 0.16 * Math.sin(performance.now() / 260);
+    scene.userData.zones.forEach((z, i) => { z.fill.material.opacity = live[i] ? pulse : 0.1; z.cones.forEach(c => c.visible = !!live[i]); });
+    let ban = null, nb = 0; for (const a of Y.alerts) { if (a[0] > T) break; if (a[1] === 'breach') nb++; if (T - a[0] < 420) ban = a; }
+    return { onSite, gate, foot, staffOn, safe, live: live.reduce((a, b) => a + b, 0), ban, nb };
+  };
+  return Y;
+}
+const scenes = [Yard('A'), Yard('B')];
+
+// layout and render
+let stacked = false;
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  stacked = w < 700; view.classList.toggle('stacked', stacked);
+  renderer.setSize(w, h, false);
+}
+new ResizeObserver(resize).observe(view);
+function rects() { const w = view.clientWidth, h = view.clientHeight; return stacked ? [[0, h / 2, w, h / 2], [0, 0, w, h / 2]] : [[0, 0, w / 2, h], [w / 2, 0, w / 2, h]]; }
+
+// Redraw whenever the tab is showing. (An on-screen check froze the view inside the artifact panel.)
+let visible = !document.hidden;
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+let last = performance.now();
+const clock = $('clock'), scrub = $('scrub');
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (visible && playing) { T += dt * speed; if (T > 18.5 * 3600) T = 5 * 3600; scrub.value = T; }
+  clock.textContent = hhmm(T);
+  if (visible) {
+    controls.update();
+    const r = rects(), stats = [];
+    scenes.forEach((y, i) => {
+      stats.push(y.update(T));
+      const [x, yy, w, h] = r[i];
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setViewport(x, yy, w, h); renderer.setScissor(x, yy, w, h);
+      const bg = new THREE.Color(0x20232a); renderer.setClearColor(bg);
+      renderer.render(y.scene, camera);
+    });
+    const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+    $('liveA').textContent = `${pl(stats[0].onSite, 'truck', 'trucks')} · ${stats[0].gate} at gate · ${pl(stats[0].foot, 'driver', 'drivers')} in exclusion zones`;
+    $('liveB').textContent = `${pl(stats[1].onSite, 'truck', 'trucks')} · ${stats[1].gate} at gate · ${stats[1].foot} in exclusion zones · ${stats[1].safe} in safety zones`;
+    if (selected) cardLive();
+    [['banA', stats[0]], ['banB', stats[1]]].forEach(([id, st]) => { const b = $(id), a = st.ban; if (!a) { b.style.display = 'none'; return; } b.style.display = 'block'; b.style.background = a[1] === 'breach' ? '#B3261E' : a[1] === 'wait' ? '#1F6E46' : '#8A5A00'; b.innerHTML = `<b>Yard watch ${hhmm(a[0])}${a[1] === 'breach' ? ' · LUEZ breach, ' + st.nb + ' today' : ''}</b>${esc(a[2])}`; });
+    if (Math.floor(T / 60) !== lastFeed) { lastFeed = Math.floor(T / 60); feed(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// controls
+const playBtn = $('play');
+function setPlay(p) { playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play'); playBtn.classList.toggle('on', p); }
+playBtn.addEventListener('click', () => setPlay(!playing));
+scrub.addEventListener('input', () => { T = +scrub.value; });
+seg('days', S.DAYS.map((d, i) => [i, d]), () => dayIdx, v => { dayIdx = +v; scenes.forEach(s => s.build(week[dayIdx][s.mode])); drawLine(); plan(); closeCard(); });
+seg('speeds', [[120, '2 min/s'], [300, '5 min/s'], [900, '15 min/s']], () => speed, v => { speed = +v; });
+
+// truck card
+let selected = null, selMode = null, down = null;
+const card = $('card');
+function closeCard() { if (selected) selected.userData.ring.visible = false; selected = null; card.style.display = 'none'; }
+const ACT = { queue: ['Held at gate', '#9A3F1F'], gate: ['Gate', '#5B616B'], toBay: ['Drive in', '#7A8089'], walkYard: ['Find gear on foot', '#C0582E'], driveAsset: ['Move gear', '#D9822F'], walkBack: ['Walk back', '#C0582E'], load: ['Load and restrain', '#0F6B66'], unload: ['Unload', '#0F6B66'], walkOffice: ['Walk to office', '#9A3F1F'], officeQ: ['Office queue', '#9A3F1F'], office: ['Office counter', '#9A3F1F'], walkTruck: ['Walk back', '#9A3F1F'], docket: ['Digital docket', '#3D5A80'], safeZone: ['In safety zone', '#2E8B57'], restrain: ['Restrain or release load', '#0F6B66'], waitStaff: ['Yard staff fetch', '#8BAA2A'], wait: ['Delay', '#B5512A'], fuel: ['Refuel', '#B5512A'], toExit: ['Drive out', '#3D5A80'] };
+function cardLive() {
+  const v = selected.userData.v;
+  let s = null; for (const x of v.segs) if (x.t0 <= T) s = x;
+  const now = T >= v.leave ? 'Left the site' : s && s.t1 > T ? (s.why || ACT[s.a][0]) : 'At the bay';
+  const el2 = card.querySelector('.now'); if (el2) el2.textContent = 'Now: ' + now;
+}
+function openCard(tr, mode) {
+  closeCard(); selected = tr; selMode = mode; tr.userData.ring.visible = true;
+  const v = tr.userData.v, tot = v.leave - v.arrive;
+  card.innerHTML = `<button class="x" aria-label="Close">✕</button><h3>${esc(v.id)} · ${esc(v.job)}</h3>
+    <div class="small" style="color:#5B616B">${mode === 'A' ? 'As it was' : 'After the kaizen'} · ${esc(v.vehicle)} · ${esc(v.carrier)}</div>
+    <div style="margin-top:6px">${esc(v.asset)}, yard ${esc(slotName(v.slot))}, bay ${v.bay + 1}</div>
+    <div class="num" style="margin-top:4px">In ${hhmm(v.arrive)} · out ${hhmm(v.leave)} · ${mins(tot)}</div>
+    <div class="stg">${v.segs.map(s => `<div title="${esc(ACT[s.a][0])}: ${mins(s.t1 - s.t0)}" style="flex:${s.t1 - s.t0};background:${ACT[s.a][1]}"></div>`).join('')}</div>
+    <div class="small" style="color:#5B616B">${[...new Set(v.segs.map(s => s.a))].map(a => `<span style="white-space:nowrap"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${ACT[a][1]};margin-right:4px"></span>${esc(ACT[a][0])}</span>`).join(' · ')}</div>
+    ${v.exposure ? `<div style="margin-top:6px"><b>${mins(v.exposure)}</b> on foot in exclusion zones</div>` : ''}
+    ${v.notes.length ? `<ul>${[...new Set(v.notes)].map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    <div class="now" style="margin-top:6px;font-weight:600"></div>`;
+  card.style.display = 'block';
+  card.querySelector('.x').addEventListener('click', closeCard);
+  cardLive();
+}
+const ray = new THREE.Raycaster();
+cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, w = r.width, h = r.height;
+  let i, nx, ny;
+  if (!stacked) { i = px < w / 2 ? 0 : 1; nx = ((px - i * w / 2) / (w / 2)) * 2 - 1; ny = -(py / h) * 2 + 1; camera.aspect = (w / 2) / h; }
+  else { i = py < h / 2 ? 0 : 1; nx = (px / w) * 2 - 1; ny = -((py - i * h / 2) / (h / 2)) * 2 + 1; camera.aspect = w / (h / 2); }
+  camera.updateProjectionMatrix();
+  ray.setFromCamera({ x: nx, y: ny }, camera);
+  const hits = ray.intersectObjects(scenes[i].trucks.filter(t => t.visible), true);
+  if (hits.length) { let o = hits[0].object; while (o && !o.userData.anchor) o = o.parent; if (o) openCard(o, scenes[i].mode); }
+  else closeCard();
+});
+
+// paste your own log
+$('ownGo').addEventListener('click', () => {
+  const out = $('ownOut'), lines = $('own').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const tm = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s.trim()); return m ? +m[1] * 60 + +m[2] : NaN; };
+  const rows = lines.map(l => l.split(',')).map(p => ({ a: tm(p[0] || ''), b: tm(p[1] || ''), j: (p[2] || '').trim().toLowerCase() })).filter(r => r.a >= 0 && r.b > r.a);
+  if (!rows.length) { out.textContent = 'No rows read. Use time_in,time_out,job, for example 05:22,06:10,Pickup.'; return; }
+  const d = rows.map(r => r.b - r.a).sort((x, y) => x - y), mean = d.reduce((s, x) => s + x, 0) / d.length;
+  const hrs = {}; rows.forEach(r => { const h = Math.floor(r.a / 60); hrs[h] = (hrs[h] || 0) + 1; });
+  const mx = Math.max(...Object.values(hrs));
+  const jm = j => { const x = rows.filter(r => r.j.startsWith(j)); return x.length ? (x.reduce((s, r) => s + r.b - r.a, 0) / x.length).toFixed(1) + ' min (' + x.length + ')' : 'none'; };
+  out.innerHTML = `<p><b>${rows.length}</b> visits. Average time on site <b class="num">${mean.toFixed(1)} min</b>, median <span class="num">${d[Math.floor(d.length / 2)]} min</span>, 9 in 10 out within <span class="num">${d[Math.floor(0.9 * (d.length - 1))]} min</span>. Pickups ${esc(jm('p'))}, deliveries ${esc(jm('d'))}.</p>` +
+    Object.keys(hrs).sort((a, b) => a - b).map(h => `<div class="row"><span class="num">${String(h).padStart(2, '0')}:00</span><div class="track"><div class="fill" style="width:${(hrs[h] / mx * 100).toFixed(0)}%;background:var(--teal)"></div></div><span class="num">${hrs[h]}</span></div>`).join('');
+});
+
+// ---------- agents ----------
+const AG = /*AGENTS*/;
+const CL = /*CLAUSES*/;
+const clById = Object.fromEntries(CL.map(c => [c.id, c]));
+const cites = t => esc(t).replace(/\[([0-9A-Z][\w.\-]*(?:,\s*[0-9A-Z][\w.\-]*)*)\]/g, (m, ids) => ids.split(/,\s*/).map(id => `<button class="cite${id.startsWith('SZ') ? ' g' : ''}" data-c="${id}" title="${esc((clById[id] || {}).title || '')}">${id}</button>`).join(''));
+function renderAgents() {
+  const P = AG.planner, W = AG.watch, R = AG.review;
+  $('agentNote').textContent = 'The agents\' text below is drafted by Claude from real tool calls against this model for Friday with two operators. Their code runs live with an API key.';
+  $('pWhen').textContent = 'Night planner · ' + P.when; $('pTitle').textContent = P.title; $('pSum').textContent = P.summary;
+  $('pSecs').innerHTML = P.sections.map(x => `<h4>${esc(x.h)}</h4><p>${cites(x.p)}</p>`).join('');
+  const mx = Math.max(...P.options.map(o => o[2]));
+  $('pOpts').innerHTML = P.options.map((o, i) => `<div class="opt${i === 3 ? ' best' : ''}"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(o[0])}</span><span class="num">${o[1].toFixed(1)} min</span></div><div class="track" style="margin:4px 0"><div class="fill" style="width:${(o[1] / mx * 100).toFixed(0)}%;background:var(--b)"></div></div><div class="small">9 in 10 out within ${o[2].toFixed(0)} min · ${o[3]} held at the gate · ${o[4]} operator waits</div></div>`).join('');
+  $('pMoves').innerHTML = P.moves.map(m => `<div class="mv"><span class="num">${esc(m[0])}</span><span class="num">${esc(m[1])}</span><span>→</span><span class="num">${esc(m[2])}</span><span>${esc(m[3])}</span></div>`).join('');
+  $('pDraft').textContent = P.draft;
+  $('aSum').innerHTML = cites(W.Asummary);
+  $('rWhen').textContent = 'Morning review · ' + R.when; $('rTitle').textContent = R.title;
+  $('rKpis').innerHTML = R.kpis.map(k => `<span>${esc(k[0])}<br><span class="small">as it was: ${esc(k[2])}</span></span><span class="num"><b>${esc(k[1])}</b></span>`).join('');
+  $('rLong').innerHTML = R.long.map(l => `<div class="mv" style="grid-template-columns:5.5em 4em minmax(0,1fr)"><span class="num">${esc(l[0])}</span><span class="num">${esc(l[1])}</span><span>${esc(l[2])}</span></div>`).join('');
+  $('rAct').innerHTML = R.actions.map(a => `<p><b>${esc(a[0])}:</b> ${esc(a[1])}</p>`).join('');
+  $('rSafe').innerHTML = cites(R.safety);
+}
+function feed() {
+  const W = AG.watch.B, fri = dayIdx === 4;
+  $('feed').innerHTML = W.map(a => `<div class="al${fri && T < a.t ? ' future' : ''}"><span class="t">${hhmm(a.t)}</span><b>${esc(a.title)}</b>${cites(a.p)}</div>`).join('') + (fri ? '' : '<p class="small">Switch the replay to Friday to follow these alerts on the clock.</p>');
+}
+let lastFeed = -1;
+// guideline search: BM25 over the clause summaries, the same index the agents use
+const tok = s => s.toLowerCase().match(/[a-z0-9]+/g) || [];
+const CT = CL.map(c => tok(c.title + ' ' + c.text + ' ' + (c.tags || ''))), AVG = CT.reduce((a, t) => a + t.length, 0) / CT.length, DF = {};
+CT.forEach(t => new Set(t).forEach(w => DF[w] = (DF[w] || 0) + 1));
+function search(q, k) {
+  const qs = tok(q);
+  return CT.map((t, i) => [qs.reduce((s, w) => { if (!DF[w]) return s; const f = t.filter(x => x === w).length, idf = Math.log(1 + (CL.length - DF[w] + 0.5) / (DF[w] + 0.5)); return s + idf * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * t.length / AVG)); }, 0), i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, k || 4).map(x => CL[x[1]]);
+}
+function showHits(list, flash) {
+  $('hits').innerHTML = list.length ? list.map(c => `<div class="hit${c.id === flash ? ' flash' : ''}"><span class="cite${c.id.startsWith('SZ') ? ' g' : ''}" style="cursor:default">${esc(c.id)}</span> <b>${esc(c.title)}</b> <span class="small">${esc(c.sec)}</span><div>${esc(c.text)}</div></div>`).join('') : '<p>No matching clause. Try words like safety zone, operator, stationary or barrier.</p>';
+}
+$('gGo').addEventListener('click', () => showHits(search($('gq').value)));
+$('gq').addEventListener('keydown', e => { if (e.key === 'Enter') showHits(search($('gq').value)); });
+document.addEventListener('click', e => { const b = e.target.closest('button.cite'); if (!b) return; const c = clById[b.dataset.c]; if (!c) return; $('gq').value = c.title; showHits([c, ...search(c.tags || c.title, 4).filter(x => x.id !== c.id).slice(0, 2)], c.id); $('guideBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('copyDraft').addEventListener('click', async () => { try { await navigator.clipboard.writeText(AG.planner.draft); $('copyDraft').textContent = 'Copied'; } catch (e) { $('copyDraft').textContent = 'Copy not allowed here'; } setTimeout(() => $('copyDraft').textContent = 'Copy draft', 1600); });
+
+// boot
+run(); figures(); steps(); plan(); renderAgents(); feed(); showHits(search('driver safety zone operator view', 3));
+scenes.forEach(s => s.build(week[dayIdx][s.mode]));
+resize(); setPlay(playing);
+requestAnimationFrame(frame);
+window.__yard = { get T() { return T; }, set T(v) { T = v; }, setPlay, scenes, week: () => week };
+}
+</script>
+</body>
+</html>

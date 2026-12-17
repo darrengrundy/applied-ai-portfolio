@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A public-facing portfolio of applied AI engineering work — course assignments and independent prototypes — not a single application. There is no repo-wide build, test, or lint step; each project under `learning-projects/` or `my-lane-projects/` is a small, independent Python program with its own `requirements.txt` and README. Work currently happens on the `docs/portfolio-foundation` branch (not yet merged to `main`).
+A public-facing portfolio of applied AI engineering work — course assignments and independent prototypes — not a single application. There is no repo-wide build, test, or lint step; each project under `learning-projects/` or `my-lane-projects/` is a small, independent Python program with its own `requirements.txt` and README. Create project branches from the current `origin/main` and open pull requests against `main`; `docs/portfolio-foundation` was merged and removed. Independent My Lane projects live under `my-lane-projects/`.
 
 ## Setup and running a project
 
@@ -20,7 +20,9 @@ az login
 
 Fill in the real values in `.env` (never commit it — see Security below), then run the script(s) under `src/`, e.g. `python src/chat_app.py`.
 
-Authentication is Microsoft Entra ID throughout, not API keys: scripts use `azure.identity.DefaultAzureCredential` (directly with `AIProjectClient`, or via `get_bearer_token_provider(..., "https://ai.azure.com/.default")` when calling the OpenAI SDK against an Azure OpenAI-compatible endpoint). Every script validates required `.env` settings up front with a `require_setting(name)` helper that raises a clear error rather than failing deep in an API call — reuse that helper rather than reading `os.environ` directly when adding a new project.
+Azure learning projects use Microsoft Entra ID rather than API keys: scripts use `azure.identity.DefaultAzureCredential` (directly with `AIProjectClient`, or via `get_bearer_token_provider(..., "https://ai.azure.com/.default")` when calling the OpenAI SDK against an Azure OpenAI-compatible endpoint). Every script validates required `.env` settings up front with a `require_setting(name)` helper that raises a clear error rather than failing deep in an API call — reuse that helper rather than reading `os.environ` directly when adding a new project.
+
+Independent projects follow their own README authentication requirements. Yard Turn uses the Anthropic SDK and `ANTHROPIC_API_KEY`, with an upfront `require_setting` check; do not convert it to Entra ID.
 
 ## Repository structure and conventions
 

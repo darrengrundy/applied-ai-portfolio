@@ -1,0 +1,282 @@
+[
+ {
+  "id": "4-P1",
+  "sec": "4 Principles",
+  "title": "Segregate plant and people",
+  "text": "Forklifts and other loading equipment must be kept apart from drivers and other pedestrians.",
+  "tags": "separation segregate pedestrian driver forklift plant equipment"
+ },
+ {
+  "id": "4-P2",
+  "sec": "4 Principles",
+  "title": "Operator has authority",
+  "text": "The person operating the loading equipment has authority over the area where loading or unloading is happening.",
+  "tags": "authority operator control area"
+ },
+ {
+  "id": "4-P3",
+  "sec": "4 Principles",
+  "title": "Line of sight or stop",
+  "text": "If the driver drops out of the operator's direct line of sight, loading stops and only resumes once line of sight is back.",
+  "tags": "line of sight stop resume driver visible"
+ },
+ {
+  "id": "4.2-1",
+  "sec": "4.2 System control",
+  "title": "Exclusion zones for equipment only",
+  "text": "Mark out pedestrian exclusion zones that only the loading equipment uses, demarcated to suit the loading environment.",
+  "tags": "exclusion zone designated demarcated equipment only"
+ },
+ {
+  "id": "4.2-2",
+  "sec": "4.2 System control",
+  "title": "Driver safety zones",
+  "text": "Provide driver safety zones out of the line of fire, where the operator can keep the driver in view and the driver can watch the loading.",
+  "tags": "driver safety zone line of fire surveillance watch loading"
+ },
+ {
+  "id": "4.2-3",
+  "sec": "4.2 System control",
+  "title": "Operator to driver communication",
+  "text": "Use a clear way for operator and driver to communicate, such as hand signals or two-way radio, matched to the site.",
+  "tags": "communication hand signals radio operator driver"
+ },
+ {
+  "id": "4.2-4",
+  "sec": "4.2 System control",
+  "title": "Loading in progress warnings",
+  "text": "Warn other operators, drivers and pedestrians when loading is in progress.",
+  "tags": "warning loading in progress pedestrians drivers"
+ },
+ {
+  "id": "EZ-1",
+  "sec": "Exclusion zone",
+  "title": "Pre-task check",
+  "text": "Inspect the area before the task. If adequate controls are not in place, loading does not go ahead.",
+  "tags": "pre task inspection risk assessment controls proceed"
+ },
+ {
+  "id": "EZ-2",
+  "sec": "Exclusion zone",
+  "title": "Size and housekeeping",
+  "text": "The zone must fit all the loading activity and equipment, and be kept clear of debris and clutter.",
+  "tags": "size area clutter debris housekeeping"
+ },
+ {
+  "id": "EZ-3",
+  "sec": "Exclusion zone",
+  "title": "All movement inside the zone",
+  "text": "Every equipment and load movement, including turning circles, height and reversing, stays inside the marked zone.",
+  "tags": "turning circle reversing height movement contained"
+ },
+ {
+  "id": "EZ-4",
+  "sec": "Exclusion zone",
+  "title": "Red means no go",
+  "text": "Red is the standard colour for the no-go zone during loading and unloading.",
+  "tags": "colour red no go marking"
+ },
+ {
+  "id": "EZ-5",
+  "sec": "Exclusion zone",
+  "title": "Permanent or temporary",
+  "text": "Permanent zones have fixed controls. Temporary zones keep the same controls and are removed after the job.",
+  "tags": "permanent temporary controls"
+ },
+ {
+  "id": "EZ-6",
+  "sec": "Exclusion zone",
+  "title": "Entry needs operator approval",
+  "text": "The operator controls the zone. People enter or leave only with the operator's prior approval, under clear zone rules.",
+  "tags": "access exit entry approval operator rules go back in re-enter"
+ },
+ {
+  "id": "EZ-7",
+  "sec": "Exclusion zone",
+  "title": "Physical barriers work best",
+  "text": "Fences, barriers, bollards, gates, chains or tape are the most effective way to mark an exclusion zone.",
+  "tags": "barriers fence bollard gate chain tape delineation"
+ },
+ {
+  "id": "EZ-8i",
+  "sec": "Exclusion zone rules",
+  "title": "Only the operator inside",
+  "text": "Nobody except the loading operator is inside the zone while loading or unloading.",
+  "tags": "only operator inside zone during loading nobody"
+ },
+ {
+  "id": "EZ-8ii",
+  "sec": "Exclusion zone rules",
+  "title": "Everyone else in the safety zone",
+  "text": "Other people stay in the safety zone, or in another area agreed with the operator such as the office or lunch room.",
+  "tags": "stay safety zone office lunch room agreed area"
+ },
+ {
+  "id": "EZ-8iii",
+  "sec": "Exclusion zone rules",
+  "title": "No entry without authorisation",
+  "text": "No one enters the zone without the operator's prior authorisation.",
+  "tags": "no entry authorisation permission"
+ },
+ {
+  "id": "EZ-8iv",
+  "sec": "Exclusion zone rules",
+  "title": "Load clear of people before entry",
+  "text": "Before anyone enters, the load is placed where it cannot contact them.",
+  "tags": "load position clear contact before entry"
+ },
+ {
+  "id": "EZ-8v",
+  "sec": "Exclusion zone rules",
+  "title": "Plant stationary before entry",
+  "text": "Before anyone enters or leaves, the load and machinery must be stationary.",
+  "tags": "stationary machinery stopped before entry restrain chains chain chain the load go back in re-enter"
+ },
+ {
+  "id": "EZ-8vi",
+  "sec": "Exclusion zone rules",
+  "title": "No plant and people moving together",
+  "text": "Machinery and people never move at the same time inside the zone.",
+  "tags": "simultaneous movement plant people same time"
+ },
+ {
+  "id": "SZ-1",
+  "sec": "Safety zone",
+  "title": "What a safety zone is",
+  "text": "A safety zone is an area with no interaction between equipment and people.",
+  "tags": "safety zone definition no interaction"
+ },
+ {
+  "id": "SZ-2",
+  "sec": "Safety zone",
+  "title": "Green means safe",
+  "text": "Green is the standard colour for the safety zone during loading and unloading.",
+  "tags": "colour green safe zone"
+ },
+ {
+  "id": "SZ-3",
+  "sec": "Safety zone",
+  "title": "Physical barriers",
+  "text": "Physical barriers are the most effective way to establish a safety zone.",
+  "tags": "barriers fence safety zone"
+ },
+ {
+  "id": "SZ-4",
+  "sec": "Safety zone",
+  "title": "Room for everyone",
+  "text": "It must hold the most people who could need to be there at once, and stay free of clutter.",
+  "tags": "size capacity people clutter"
+ },
+ {
+  "id": "SZ-5",
+  "sec": "Safety zone",
+  "title": "Within the operator's view",
+  "text": "Place the safety zone so the operator can keep visual contact while operating.",
+  "tags": "location visual contact operator view"
+ },
+ {
+  "id": "SZ-6",
+  "sec": "Safety zone",
+  "title": "Weather protection",
+  "text": "It should protect against rain, wind and sun.",
+  "tags": "weather rain wind sun shelter cover"
+ },
+ {
+  "id": "SZ-7",
+  "sec": "Safety zone",
+  "title": "Fit for purpose",
+  "text": "Make it usable so people stay in it, with things like seating, cover and wind protection.",
+  "tags": "seating cover comfort compliance"
+ },
+ {
+  "id": "SZ-8",
+  "sec": "Safety zone",
+  "title": "Eye contact and leaving",
+  "text": "Eye contact with the operator is kept at all times. Leaving needs the operator's approval. If someone leaves without it, loading stops until they are back or located.",
+  "tags": "eye contact leave approval stop loading cease"
+ },
+ {
+  "id": "SZ-9",
+  "sec": "Safety zone",
+  "title": "Temporary safety zones",
+  "text": "At irregular sites, the driver and operator agree a temporary safety zone with the same controls before loading starts.",
+  "tags": "temporary adhoc site agree before loading"
+ },
+ {
+  "id": "CM-1",
+  "sec": "Communication",
+  "title": "Authority made clear",
+  "text": "The operator's authority is made clear to everyone through signage, training, procedures, site rules and inductions.",
+  "tags": "authority signage induction site rules"
+ },
+ {
+  "id": "CM-2",
+  "sec": "Communication",
+  "title": "Agree the job first",
+  "text": "Operator and driver agree how the load will be handled before starting.",
+  "tags": "agree scope before start load plan"
+ },
+ {
+  "id": "CM-3",
+  "sec": "Communication",
+  "title": "Pictures over words",
+  "text": "Materials suit the reader's literacy; pictures and sketches are preferred.",
+  "tags": "literacy pictures signs"
+ },
+ {
+  "id": "CM-4",
+  "sec": "Communication",
+  "title": "Standard signals",
+  "text": "Set simple signals before starting: clear, proceed, stop, slow down, move in a direction.",
+  "tags": "hand signals stop proceed slow"
+ },
+ {
+  "id": "CM-5",
+  "sec": "Communication",
+  "title": "Trained and competent",
+  "text": "Anyone exposed to loading activity is trained and assessed competent first.",
+  "tags": "training competent induction operator"
+ },
+ {
+  "id": "CM-6",
+  "sec": "Communication",
+  "title": "Operator leadership",
+  "text": "The operator leads the loading process through their actions, not only managers.",
+  "tags": "leadership operator"
+ },
+ {
+  "id": "CM-7",
+  "sec": "Communication",
+  "title": "Monitoring",
+  "text": "Audits, safety walks and hazard inspections check the rules are followed.",
+  "tags": "monitoring audit inspection safety walk"
+ },
+ {
+  "id": "CM-8",
+  "sec": "Communication",
+  "title": "Non-compliance stops work",
+  "text": "Any breach is reported and addressed, and loading does not continue while it stands.",
+  "tags": "breach non compliance report stop"
+ },
+ {
+  "id": "CM-9",
+  "sec": "Communication",
+  "title": "Feedback and improvement",
+  "text": "Use incident reports, hazard forms, Take 5s and toolbox talks to improve the system.",
+  "tags": "feedback continuous improvement toolbox take 5 incident"
+ },
+ {
+  "id": "CM-10",
+  "sec": "Communication",
+  "title": "Emergencies",
+  "text": "In an emergency, make plant and load safe, stop all loading and follow site emergency procedures.",
+  "tags": "emergency stop procedure"
+ },
+ {
+  "id": "WD-1",
+  "sec": "Warning devices",
+  "title": "Warning devices",
+  "text": "Signs, cones, strobe lights, gates, alarms and horns mark loading risk; size them to the area, weather and hours, and mark risk in red.",
+  "tags": "warning devices cones strobe signage red night weather"
+ }
+]

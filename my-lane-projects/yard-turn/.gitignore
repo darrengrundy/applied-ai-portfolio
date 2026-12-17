@@ -1,0 +1,5 @@
+.env
+__pycache__/
+agents/luez.txt
+agents/recorded/*_live.json
+*.pdf
