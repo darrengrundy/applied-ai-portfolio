@@ -1,9 +1,9 @@
 {
- "note": "Drafted by Claude from the offline tool results in planner_tools.json, watch_tools.json and review_tools.json (Friday, seed 7). Run yard_agents.py with an API key to record live model output.",
+ "note": "Drafted by Claude from the offline tool traces in planner_tools.json, watch_tools.json and review_tools.json (Friday, seed 7), reconciled with the corrected model on feat/yard-turn. Run yard_agents.py with an API key to record live model output.",
  "planner": {
   "when": "Thursday 15:00",
   "title": "Friday: stage 29 pickups, two operators, offer later slots to 8 bookings",
-  "summary": "Friday has 52 bookings, with a 5 am wave and a heavy noon wave. With two operators the model still holds one truck at the gate around 12:40. Offering later slots to eight peak bookings clears that, and a third operator does not.",
+  "summary": "Friday has 52 bookings, with a 5 am wave and a heavy noon wave. With two operators the model still holds two trucks at the gate around 12:40. Offering later slots to eight peak bookings clears that. A third operator still leaves one truck held.",
   "sections": [
    {
     "h": "Stage tonight",
@@ -19,7 +19,7 @@
    },
    {
     "h": "Operators",
-    "p": "Roster two operators on the first shift. In the model, one operator gives a 21.8 minute average, five trucks held at the gate and 26 drivers waiting in a safety zone for an operator. Two operators bring that to 15.8 minutes with one truck held. Three operators gain half a minute and still hold one truck, because the noon peak is a bay problem, not an operator problem."
+    "p": "Roster two operators on the first shift. In the model, one operator gives a 21.8 minute average, seven trucks held at the gate and 26 drivers waiting in a safety zone for an operator. Two operators bring that to 15.9 minutes with two trucks held. Three operators gain 0.6 minutes and still hold one truck, because the noon peak is a bay problem, not an operator problem."
    },
    {
     "h": "Offer later slots",
@@ -55,8 +55,8 @@
    ],
    [
     "FRI-030",
-    "12:23",
-    "13:23",
+    "12:24",
+    "13:24",
     "Own fleet"
    ],
    [
@@ -67,8 +67,8 @@
    ],
    [
     "FRI-035",
-    "12:37",
-    "13:37",
+    "12:38",
+    "13:38",
     "Contractor B"
    ],
    [
@@ -88,15 +88,15 @@
    [
     "One operator",
     21.8,
-    39.4,
-    5,
+    39.1,
+    7,
     26
    ],
    [
     "Two operators",
-    15.8,
-    23.0,
-    1,
+    15.9,
+    21.9,
+    2,
     10
    ],
    [
@@ -114,19 +114,10 @@
     7
    ]
   ],
-  "draft": "Hi, for your Friday pickup booked at 12:37 (FRI-035, forklift), we can have it staged and ready at 13:37 with no wait at the gate. Can you take the later slot? If not, keep your booking and we'll still have it ready. Thanks, Yard team"
+  "draft": "Hi, for your Friday pickup booked at 12:38 (FRI-035, forklift), would a 13:38 slot suit? It's after the noon rush, so we expect it to be staged and ready with little or no wait at the gate. If not, keep your booking and we'll still have it ready. Thanks, Yard team"
  },
  "watch": {
   "B": [
-   {
-    "t": 27674,
-    "kind": "operator_wait",
-    "title": "Driver waiting for an operator at bay 2",
-    "p": "FRI-015's driver has waited 10 minutes in the bay 2 safety zone. Both operators are busy. Ask the next free operator to take bay 2 before any put-away. The driver stays in the safety zone until the operator clears them [SZ-8].",
-    "cite": [
-     "SZ-8"
-    ]
-   },
    {
     "t": 45378,
     "kind": "asset_not_ready",
@@ -169,7 +160,7 @@
    [
     "Driver minutes in exclusion zones",
     "0",
-    "783"
+    "341"
    ],
    [
     "Waits for an operator",
@@ -191,7 +182,7 @@
    [
     "FRI-015",
     "27 min",
-    "Driver waited 11 min in the safety zone for an operator"
+    "Boom lift on a float; about 4.5 min waiting for an operator, then a long restraint"
    ],
    [
     "FRI-049",
@@ -216,7 +207,7 @@
    ],
    [
     "Yard lead",
-    "When a driver is waiting in a safety zone, the next free operator takes that bay before any put-away (FRI-015, 7 waits)."
+    "When a driver is waiting in a safety zone, the next free operator takes that bay before any put-away (7 waits on Friday, the longest about 4.5 min at FRI-015)."
    ],
    [
     "Allocations",

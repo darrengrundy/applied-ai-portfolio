@@ -45,7 +45,9 @@ def audit():
         ids = re.findall(r'FRI-\d{3}', text)
         actual = [s['id'] for s in status if any(flag in f for f in s['flags'])]
         check('planner prose: ' + heading, ids, actual, 'planner_tools get_asset_status')
-    check('planner prose: third operator gain', 0.5, round(options[1]['kpis']['mean'] - options[2]['kpis']['mean'], 1), 'planner_tools run_twin')
+    ops = next(s['p'] for s in narrative['planner']['sections'] if s['h'] == 'Operators')
+    gain = re.search(r'Three operators gain (\d+(?:\.\d+)?) minutes', ops)
+    check('planner prose: third operator gain', float(gain[1]) if gain else None, round(options[1]['kpis']['mean'] - options[2]['kpis']['mean'], 1), 'planner_tools run_twin')
     draft = narrative['planner']['draft']
     draft_id = re.search(r'FRI-\d{3}', draft)[0]
     draft_times = re.findall(r'\d{2}:\d{2}', draft)
@@ -83,7 +85,9 @@ def audit():
               [actual['id'], round(actual['turn_min'])], 'review_tools get_events gate_out')
     start = next(e['t'] for e in events if e['id'] == 'FRI-015' and e['type'] == 'safeZone_start')
     operator = next(e['t'] for e in events if e['id'] == 'FRI-015' and e['type'] == 'operator_start')
-    check('review.long FRI-015 actual operator wait', 11, round((operator - start) / 60, 1), 'review_tools get_events operator_start - safeZone_start')
+    claim = next(r[2] for r in narrative['review']['long'] if r[0] == 'FRI-015')
+    wait = re.search(r'(\d+(?:\.\d+)?) min waiting for an operator', claim)
+    check('review.long FRI-015 actual operator wait', float(wait[1]) if wait else None, round((operator - start) / 60, 1), 'review_tools get_events operator_start - safeZone_start')
     return rows
 
 

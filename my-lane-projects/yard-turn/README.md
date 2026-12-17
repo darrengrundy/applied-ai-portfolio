@@ -8,7 +8,7 @@
 
 **Context:** Independent project.
 
-**Publication is pending narrative reconciliation:** the review fixes changed some results, and the frozen agent text deliberately remains untouched. See [REVIEW.md](REVIEW.md) and [agents/recorded/narrative-audit.md](agents/recorded/narrative-audit.md). This is not a completed live agent recording.
+**Narrative reconciled; live model run pending:** the supplied agent text now matches the corrected offline tool traces. See [REVIEW.md](REVIEW.md) and [agents/recorded/narrative-audit.md](agents/recorded/narrative-audit.md). This is not a completed live agent recording.
 
 ## Problem
 
@@ -120,11 +120,11 @@ python agents/audit_recording.py
 
 Node tests cover 144 combinations of day, seed, mode, staff and staging, plus forced fuel contention, bay retention, unchanged common draws and exposure accounting. Python tests cover schemas, invalid and safety-override inputs, missing credentials, multiple tool calls, complete JSON results, failures and incomplete responses. The recorded traces reproduce deterministically.
 
-The narrative audit currently exits **1**: 14 mismatches in 82 checks are documented in `agents/recorded/narrative-audit.md`. A replaying tool trace does not prove the written draft is accurate. No live Anthropic call was made during this review. Browser checks and remaining limitations are recorded in `REVIEW.md`.
+The narrative audit passes with **81 checks and 0 mismatches** (exit 0); the ledger is in `agents/recorded/narrative-audit.md`. A replaying tool trace does not prove the written draft is accurate. No live Anthropic call was made during this review. Browser checks and remaining limitations are recorded in `REVIEW.md`.
 
 ## Known limitations
 
-- Frozen agent drafts contain known numeric and alert mismatches; reconcile them before publication.
+- Agent drafts are reconciled against offline tool traces; a reviewed live model recording is still pending before publication.
 - Live SDK/model access and the proposed public URL remain unverified by this review.
 - The model does not model real bookings, inventory conflicts, shifts or the full guideline requirements.
 - Different assumptions about bay clearance and pedestrian routes will change results.
@@ -136,7 +136,7 @@ Common random inputs make process comparisons reproducible, but resource reserva
 
 ## Next steps
 
-- Reconcile the frozen narrative against the corrected traces and record a live model run.
+- Record and review a live model run; the offline narrative reconciliation is complete.
 - Obtain a yard lead's review of staging, bay clearance and pedestrian-route assumptions.
 - Publish the approved static build at the intended route, then verify it there.
 

@@ -1,8 +1,8 @@
 # Yard Turn pre-publication review
 
-Reviewed 17 December 2026. Branch: `feat/yard-turn`, based on `origin/main`. The supplied naming patch was applied before review changes. Visual styling and the agent narrative supplied by that patch are preserved.
+Reviewed 17 December 2026. Branch: `feat/yard-turn`, based on `origin/main`. The supplied naming patch was applied before review changes. Visual styling is preserved. The agent narrative was subsequently replaced with the supplied reconciliation against the corrected traces.
 
-**Release decision: keep this PR in draft.** Code fixes and deterministic replay checks pass, but the frozen narrative is not numerically faithful to the corrected results. A live Anthropic run is also pending. No site deployment was performed.
+**Release decision: keep this PR in draft.** Code fixes, deterministic replay checks and narrative reconciliation pass. A live Anthropic run is still pending. No site deployment was performed.
 
 ## Findings and fixes
 
@@ -11,7 +11,7 @@ Reviewed 17 December 2026. Branch: `feat/yard-turn`, based on `origin/main`. The
 | High | Unstaged fuel fetches added fuel time without reserving the bowser; staged bowser jobs reserved no staff. | Reserve staff and the selected pump, account for contention and include the reserved staff time in job logs. |
 | High | A delivery bay could be reassigned while its returned asset still awaited put-away. | Keep the bay allocated until both the truck and put-away are clear. The driver can leave independently. Holding the bay through the full put-away is conservative. |
 | High | `foot` conflated driving plant, office walks and fuel stops with exposure in the permanent plant yard. | Explicit exposure stages; separate `footMin` and `exclusionMin`; use the same exposure flags for the check, KPI and replay. Friday A changes from 783 to 341 exposure minutes. |
-| High | The 10-minute operator alert used the entire safety-zone interval, including loading. | Record operator start separately and alert only on actual pre-operator wait. FRI-015 waited about 4.4 minutes, not 10 or 11. |
+| High | The 10-minute operator alert used the entire safety-zone interval, including loading. | Record operator start separately and alert only on actual pre-operator wait. FRI-015 waited about 4.5 minutes, not 10 or 11. |
 | High | Live mode silently became offline when the API key was absent. | Explicit `--offline`; `require_setting` rejects missing, blank or example `ANTHROPIC_API_KEY` before live calls. |
 | Medium | `detect.mode` was required by Python but absent from schema `required`; no input bounds or unknown-field rejection. | Derive required fields from signatures, reject additional fields, validate types/ranges/enums before dispatch. |
 | Medium | Tool failures aborted the loop; JSON results were sliced at 20,000 characters, possibly mid-document. | Return failures with matching `tool_use_id` and `is_error`; preserve complete JSON, multiple-call ordering and conversation history. Bound Node subprocesses and SDK request/retry time. |
@@ -24,28 +24,15 @@ Reviewed 17 December 2026. Branch: `feat/yard-turn`, based on `origin/main`. The
 | Low | A zero CLI seed was replaced by seed 7, and empty-day percentile/max values were undefined. | Use nullish defaults, validate day/seed/settings and return finite zero KPIs for empty days. |
 | Low | Portfolio guidance still referred to a deleted branch and universal Entra authentication. | Use current `origin/main`/PRs against `main`; document the Anthropic exception and project status. |
 
-## Frozen narrative: unresolved publication blockers
+## Narrative reconciled; live model run pending
 
-The text is unchanged after the supplied naming patch. `agents/audit_recording.py` emits the full ledger in [narrative-audit.md](agents/recorded/narrative-audit.md): **82 checks, 14 mismatches**. This is an intentionally failing publication check, distinct from successful trace-reproduction tests.
+The supplied reconciled narrative and audit replace the earlier draft. `agents/audit_recording.py` now parses the third-operator improvement and FRI-015 operator-wait claims from the text instead of hard-coding their expected values. The full ledger in [narrative-audit.md](agents/recorded/narrative-audit.md) passes: **81 checks, 0 mismatches**, exit 0.
 
-| Claim | Frozen draft | Corrected evidence |
-|---|---|---|
-| One operator: p90 / held trucks | 39.4 min / 5 | 39.1 min / 7 |
-| Two operators, unchanged bookings: mean / p90 / held | 15.8 min / 23.0 min / 1 | 15.9 min / 21.9 min / 2 |
-| Three-operator improvement over two | Half a minute | 0.6 min using displayed means |
-| FRI-030 booking / later slot | 12:23 / 13:23 | 12:24 / 13:24 |
-| FRI-035 booking / later slot, also in carrier draft | 12:37 / 13:37 | 12:38 / 13:38 |
-| FRI-015 operator alert at second 27674 | Has waited 10 min; both operators busy | No 10-minute operator-wait alert; operator started earlier |
-| FRI-015 long-visit explanation | 11 min waiting for an operator | About 4.4 min actual wait; the rest of the safety-zone interval is loading |
-| Friday A exclusion exposure | 783 min | 341 min under explicit stage exposure |
+The reconciliation corrects the staffing KPIs, FRI-030 and FRI-035 booking/offer times, carrier draft, Friday A exposure and FRI-015 wait explanation. The false 10-minute operator-wait alert is removed. Tool traces and simulator behaviour are unchanged.
 
-Repeated prose in the summary/operator sections inherits the same staffing discrepancies. The two later-slot time discrepancies already existed before the resource fixes. The original planner trace also contained four replacement characters in its tilt-tray vehicle label; explicit UTF-8 regeneration corrects those labels.
+The 32 A detector alerts are not the same metric as 52 visits with exposure in `luezCheck`: delivery drivers walk back too. `plantYardEntries` counts exposed visits, not all zone crossings. The 5 am/noon waves are input parameters; “9 in 10” denotes the percentile. Planning/meeting times, the proposed 4 pm cutoff and the one-hour offers are scenario choices, not measured results. Clause ids are references, not quantities. The audit does not understand arbitrary prose or prove causal explanations.
 
-Checks that still agree: 52 visits, 32 pickups, 29 staged and 3 fetched; every check/fuel unit id; eight slot offers split two early/six noon; the smoothed two-operator mean 15.5 and p90 21.6, no >60-second gate holds, seven >30-second operator waits; A mean 38.3, p90 53.7 and ten held trucks; the six long-visit ids and rounded durations; the two remaining B alerts and bay numbers; the A detector's 32 pickup-walk alerts and nine gate-wait alerts.
-
-The 32 A detector alerts are not the same metric as 52 visits with exposure in `luezCheck`: delivery drivers walk back too. `plantYardEntries` counts exposed visits, not all zone crossings. The 5 am/noon waves are input parameters; “9 in 10” denotes the percentile. Planning/meeting times, the proposed 4 pm cutoff and the one-hour offers are scenario choices, not measured results. Clause ids are references, not quantities. These cases were reviewed separately from numeric KPIs. The script does not understand arbitrary prose or prove causal explanations.
-
-Before publishing, reconcile the narrative and carrier draft, then record and review a live model run. Its promise of readiness/no gate wait is conditional on the model assumptions and accepted offers; no tool applies bookings or verifies a real unit swap.
+**Remaining blocker:** record and review a live Anthropic model run before publication. Keep the PR in draft. Readiness/no gate wait remains conditional on model assumptions and accepted offers; no tool applies bookings or verifies a real unit swap.
 
 ## Simulator assumptions and safety boundary
 
@@ -61,7 +48,7 @@ The tool dispatcher accepts only known read-only tools and bounded scenario inpu
 - At 320px and 375px, the stacked yard view, controls, narrative and source sections had no detected horizontal overflow. Dark-mode background/foreground resolved to `#16181D`/`#ECEAE4`.
 - Paused offscreen rendering was verified by an unchanged replay time and changing zone-pulse material opacity. Controls, paper-docket/bowser options and clause search were exercised.
 - No page-script errors were observed. One unrelated browser-extension warning was excluded. This is Chromium verification; Safari/Firefox and real touch-device performance remain untested.
-- Visual styling is unchanged by the review. Non-agent exposure displays and a study-description sentence were adjusted to use the corrected metric definition. No agent text was rewritten.
+- Visual styling is unchanged by the review. Non-agent exposure displays and a study-description sentence were adjusted to use the corrected metric definition. The later narrative changes are the supplied reconciliation; no additional agent text was rewritten.
 
 ## Static deployment
 
@@ -91,4 +78,4 @@ python agents/yard_agents.py all --day 4 --offline
 python agents/audit_recording.py
 ```
 
-Node and Python regression suites pass. Repeating the offline command leaves tool JSON unchanged. The narrative audit exits 1 for the documented discrepancies. No real Anthropic API calls were made. The live route, production deployment and operational calibration remain pending.
+Node and Python regression suites pass. Repeating the offline command leaves tool JSON unchanged. The narrative audit passes with 81 checks and 0 mismatches (exit 0). No real Anthropic API calls were made. The live route, production deployment and operational calibration remain pending.
