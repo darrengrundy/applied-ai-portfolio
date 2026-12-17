@@ -26,7 +26,7 @@ Independent applied-AI concepts and prototypes focused on operational decision s
 - [DIFOT Lens - freight service and cost visualisation](my-lane-projects/difot-lens/) - working demo on synthetic data, published
 - [Where's My Stuff? - last-mile exception agents for Australia](my-lane-projects/last-mile-exception-agent-au/) - working demo on a synthetic day, published
 - [Network Design](my-lane-projects/network-design-agent/) - synthetic Australian freight network, interactive 3D comparison, published
-- [Yard Turn](my-lane-projects/yard-turn/) - seeded 3D yard model and agent tools; offline drafts, narrative reconciled; live model run pending
+- [Yard Turn](my-lane-projects/yard-turn/) - seeded 3D yard model and agent tools; published; agent text drafted by Claude from recorded tool calls (audited, 81/0); live model run pending
 - Distribution LEAN Waste Multi-Agent System - in development
 - Additional projects will be added as their source code is recovered and prepared
 

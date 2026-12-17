@@ -2,7 +2,7 @@
 
 Reviewed 17 December 2026. Branch: `feat/yard-turn`, based on `origin/main`. The supplied naming patch was applied before review changes. Visual styling is preserved. The agent narrative was subsequently replaced with the supplied reconciliation against the corrected traces.
 
-**Release decision: keep this PR in draft.** Code fixes, deterministic replay checks and narrative reconciliation pass. A live Anthropic run is still pending. No site deployment was performed.
+**Release decision:** Published - agent text drafted by Claude from recorded tool calls (audited, 81/0); live model run pending.
 
 ## Findings and fixes
 
@@ -32,7 +32,7 @@ The reconciliation corrects the staffing KPIs, FRI-030 and FRI-035 booking/offer
 
 The 32 A detector alerts are not the same metric as 52 visits with exposure in `luezCheck`: delivery drivers walk back too. `plantYardEntries` counts exposed visits, not all zone crossings. The 5 am/noon waves are input parameters; “9 in 10” denotes the percentile. Planning/meeting times, the proposed 4 pm cutoff and the one-hour offers are scenario choices, not measured results. Clause ids are references, not quantities. The audit does not understand arbitrary prose or prove causal explanations.
 
-**Remaining blocker:** record and review a live Anthropic model run before publication. Keep the PR in draft. Readiness/no gate wait remains conditional on model assumptions and accepted offers; no tool applies bookings or verifies a real unit swap.
+**Approved publication:** publish now with the drafted-agent-text label. Record and review a live Anthropic model run as a later update; it is not a publication blocker. Readiness/no gate wait remains conditional on model assumptions and accepted offers; no tool applies bookings or verifies a real unit swap.
 
 ## Simulator assumptions and safety boundary
 
@@ -54,7 +54,7 @@ The tool dispatcher accepts only known read-only tools and bounded scenario inpu
 
 Both external scripts pin matching versions: Three.js r128 from cdnjs and OrbitControls from `three@0.128.0` on jsDelivr. They loaded successfully in the browser. The built page embeds the simulator, summaries and frozen narratives; it performs no JSON fetch and has no root-relative application asset paths. It works below a nested route. CDN blocking/network loss still prevents the 3D replay; modern CSS and WebGL support are required.
 
-The build is about 109 KB; the largest raw JSON is the review event trace, below 100 KB. Those traces are not loaded by the static page. These sizes are well below [GitHub Pages' published site limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Publish only the approved static build at `yard-turn/index.html` in the Pages source. This PR does not change `gh-pages`, the custom domain or the live deployment.
+The build is about 109 KB; the largest raw JSON is the review event trace, below 100 KB. Those traces are not loaded by the static page. These sizes are well below [GitHub Pages' published site limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Publish only the approved static build at `yard-turn/index.html` in the Pages source. The approved built page and preview are published separately on `gh-pages`, with a matching root-page listing. The custom-domain `CNAME` is preserved.
 
 ## Identity, provenance and paraphrase review
 
@@ -78,4 +78,4 @@ python agents/yard_agents.py all --day 4 --offline
 python agents/audit_recording.py
 ```
 
-Node and Python regression suites pass. Repeating the offline command leaves tool JSON unchanged. The narrative audit passes with 81 checks and 0 mismatches (exit 0). No real Anthropic API calls were made. The live route, production deployment and operational calibration remain pending.
+Node and Python regression suites pass. Repeating the offline command leaves tool JSON unchanged. The narrative audit passes with 81 checks and 0 mismatches (exit 0). No real Anthropic API calls were made. Publication of the audited offline draft is approved; operational calibration and live model validation remain future work.

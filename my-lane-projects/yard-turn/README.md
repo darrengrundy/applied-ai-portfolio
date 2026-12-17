@@ -4,7 +4,7 @@
 
 ## Project status
 
-**Status:** Demo complete - agent text drafted from offline tool traces; live model run pending.
+**Status:** Published - agent text drafted by Claude from recorded tool calls (audited, 81/0); live model run pending.
 
 **Context:** Independent project.
 
@@ -98,7 +98,7 @@ Live recordings are Git-ignored. Review their text and tool data before delibera
 
 Friday, seed 7, with two operators and later slots: 52 visits, 15.5 minutes mean time on site, 21.6 minutes at the 90th percentile and no truck held at the gate for more than 60 seconds. These are model outputs, not observed savings.
 
-The intended deployment is `https://demos.mylaneai.com.au/yard-turn/`; this review does not publish it. For GitHub Pages, place the built `index.html` at `yard-turn/index.html` in the publishing source. No Python server or JSON endpoint is required in production: simulator code, clause summaries and agent drafts are embedded. The only external assets are the pinned Three.js scripts and Google Fonts. Font failure falls back to system fonts; blocked script CDNs prevent the replay.
+The published demo is [Yard Turn](https://demos.mylaneai.com.au/yard-turn/), labelled as agent text drafted by Claude from recorded tool calls. For GitHub Pages, place the built `index.html` at `yard-turn/index.html` in the publishing source. No Python server or JSON endpoint is required in production: simulator code, clause summaries and agent drafts are embedded. The only external assets are the pinned Three.js scripts and Google Fonts. Font failure falls back to system fonts; blocked script CDNs prevent the replay.
 
 ## Design decisions
 
@@ -124,8 +124,8 @@ The narrative audit passes with **81 checks and 0 mismatches** (exit 0); the led
 
 ## Known limitations
 
-- Agent drafts are reconciled against offline tool traces; a reviewed live model recording is still pending before publication.
-- Live SDK/model access and the proposed public URL remain unverified by this review.
+- Agent drafts are reconciled against offline tool traces; a reviewed live model recording is a later update.
+- Live SDK/model access remains unverified; a live model run is a later update.
 - The model does not model real bookings, inventory conflicts, shifts or the full guideline requirements.
 - Different assumptions about bay clearance and pedestrian routes will change results.
 - Six bays and a small synthetic week are a demonstration, not a calibrated production capacity forecast.
@@ -138,7 +138,7 @@ Common random inputs make process comparisons reproducible, but resource reserva
 
 - Record and review a live model run; the offline narrative reconciliation is complete.
 - Obtain a yard lead's review of staging, bay clearance and pedestrian-route assumptions.
-- Publish the approved static build at the intended route, then verify it there.
+- Keep the published static build and audited offline narrative in sync.
 
 ## Security and responsible AI
 
