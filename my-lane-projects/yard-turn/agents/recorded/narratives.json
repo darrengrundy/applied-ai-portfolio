@@ -1,0 +1,228 @@
+{
+ "note": "Drafted by Claude from the offline tool results in planner_tools.json, watch_tools.json and review_tools.json (Friday, seed 7). Run yard_agents.py with an API key to record live model output.",
+ "planner": {
+  "when": "Thursday 15:00",
+  "title": "Friday: stage 29 pickups, two operators, offer later slots to 8 bookings",
+  "summary": "Friday has 52 bookings, with a 5 am wave and a heavy noon wave. With two operators the model still holds one truck at the gate around 12:40. Offering later slots to eight peak bookings clears that, and a third operator does not.",
+  "sections": [
+   {
+    "h": "Stage tonight",
+    "p": "29 of the 32 pickups are booked and known, so stage those on the lane tonight. The other three come in tomorrow and the operators fetch them on demand."
+   },
+   {
+    "h": "Check before staging",
+    "p": "FRI-011 scissor lift, FRI-015 boom lift, FRI-032 light tower and FRI-035 forklift are flagged for the wash bay or a battery check. If any is not ready by 4 pm, tell me and I will swap it for another unit."
+   },
+   {
+    "h": "Fuel tonight from the fuel cell",
+    "p": "FRI-001 roller, FRI-028 telehandler, FRI-040 boom lift, FRI-050 telehandler, FRI-052 scissor lift."
+   },
+   {
+    "h": "Operators",
+    "p": "Roster two operators on the first shift. In the model, one operator gives a 21.8 minute average, five trucks held at the gate and 26 drivers waiting in a safety zone for an operator. Two operators bring that to 15.8 minutes with one truck held. Three operators gain half a minute and still hold one truck, because the noon peak is a bay problem, not an operator problem."
+   },
+   {
+    "h": "Offer later slots",
+    "p": "Offer eight bookings a slot one hour later: two in the 5 am wave and six between 12:20 and 13:00. With those moves the model shows no trucks held at the gate, a 15.5 minute average and nine in ten trucks out within 21.6 minutes. Carriers can decline; the plan still works with two operators."
+   },
+   {
+    "h": "Safety rules this plan relies on",
+    "p": "Drivers wait in the green safety zone at their bay, in the operator's view, while plant moves [4.2-2, SZ-5]. Only the operator is inside the exclusion zone during loading [EZ-8i]. A driver goes back in to restrain the load only when the machine is stationary and the operator clears them [EZ-8v, EZ-6]."
+   },
+   {
+    "h": "Your decision",
+    "p": "Approve the staging list, confirm two operators, and send the slot offers. Drafts for each carrier are ready for you to send."
+   }
+  ],
+  "moves": [
+   [
+    "FRI-001",
+    "05:14",
+    "06:14",
+    "Own fleet"
+   ],
+   [
+    "FRI-005",
+    "05:40",
+    "06:40",
+    "Own fleet"
+   ],
+   [
+    "FRI-029",
+    "12:20",
+    "13:20",
+    "Contractor A"
+   ],
+   [
+    "FRI-030",
+    "12:23",
+    "13:23",
+    "Own fleet"
+   ],
+   [
+    "FRI-034",
+    "12:36",
+    "13:36",
+    "Own fleet"
+   ],
+   [
+    "FRI-035",
+    "12:37",
+    "13:37",
+    "Contractor B"
+   ],
+   [
+    "FRI-036",
+    "12:38",
+    "13:38",
+    "Own fleet"
+   ],
+   [
+    "FRI-040",
+    "12:59",
+    "13:59",
+    "Contractor B"
+   ]
+  ],
+  "options": [
+   [
+    "One operator",
+    21.8,
+    39.4,
+    5,
+    26
+   ],
+   [
+    "Two operators",
+    15.8,
+    23.0,
+    1,
+    10
+   ],
+   [
+    "Three operators",
+    15.3,
+    21.6,
+    1,
+    2
+   ],
+   [
+    "Two operators and later slots",
+    15.5,
+    21.6,
+    0,
+    7
+   ]
+  ],
+  "draft": "Hi, for your Friday pickup booked at 12:37 (FRI-035, forklift), we can have it staged and ready at 13:37 with no wait at the gate. Can you take the later slot? If not, keep your booking and we'll still have it ready. Thanks, Yard team"
+ },
+ "watch": {
+  "B": [
+   {
+    "t": 27674,
+    "kind": "operator_wait",
+    "title": "Driver waiting for an operator at bay 2",
+    "p": "FRI-015's driver has waited 10 minutes in the bay 2 safety zone. Both operators are busy. Ask the next free operator to take bay 2 before any put-away. The driver stays in the safety zone until the operator clears them [SZ-8].",
+    "cite": [
+     "SZ-8"
+    ]
+   },
+   {
+    "t": 45378,
+    "kind": "asset_not_ready",
+    "title": "Light tower still at the wash bay",
+    "p": "FRI-032's light tower is still at the wash bay, though the plan flagged it last night. The truck waits at bay 2. Move it ahead of other wash jobs, and record why the check missed it for the morning review.",
+    "cite": []
+   },
+   {
+    "t": 59688,
+    "kind": "load_changed",
+    "title": "Load changed at bay 2",
+    "p": "FRI-049's load changed at the last minute. Before anyone re-enters the bay exclusion zone, agree the new load with the driver and wait until the machine is stationary [CM-2, EZ-8v].",
+    "cite": [
+     "CM-2",
+     "EZ-8v"
+    ]
+   }
+  ],
+  "Asummary": "As it was, the same detectors raise 32 exclusion zone breaches on Friday, one for every pickup driver who walks into the plant yard, plus 9 gate queue alerts at the 7:30 and noon peaks. Under the guidelines each breach should stop loading [SZ-8, CM-8]."
+ },
+ "review": {
+  "when": "Monday 06:00, for the SIM meeting",
+  "title": "Friday review: 52 trucks, no driver in an exclusion zone, none held at the gate",
+  "kpis": [
+   [
+    "Average time on site",
+    "15.5 min",
+    "38.3 min"
+   ],
+   [
+    "9 in 10 out within",
+    "21.6 min",
+    "53.7 min"
+   ],
+   [
+    "Held at the gate",
+    "0",
+    "10"
+   ],
+   [
+    "Driver minutes in exclusion zones",
+    "0",
+    "783"
+   ],
+   [
+    "Waits for an operator",
+    "7",
+    "n/a, drivers loaded their own gear"
+   ]
+  ],
+  "long": [
+   [
+    "FRI-037",
+    "29 min",
+    "Roller not known the night before; operator fetched it at the noon peak"
+   ],
+   [
+    "FRI-022",
+    "29 min",
+    "Excavator on a float; long load and restrain"
+   ],
+   [
+    "FRI-015",
+    "27 min",
+    "Driver waited 11 min in the safety zone for an operator"
+   ],
+   [
+    "FRI-049",
+    "26 min",
+    "Load changed at the last minute"
+   ],
+   [
+    "FRI-032",
+    "25 min",
+    "Light tower still at the wash bay, though flagged the night before"
+   ],
+   [
+    "FRI-007",
+    "23 min",
+    "Boom lift on a float; long load and restrain"
+   ]
+  ],
+  "actions": [
+   [
+    "Yard lead",
+    "Confirm every check-flagged unit by 4 pm and swap any that are not ready, so a flag never reaches the bay (FRI-032)."
+   ],
+   [
+    "Yard lead",
+    "When a driver is waiting in a safety zone, the next free operator takes that bay before any put-away (FRI-015, 7 waits)."
+   ],
+   [
+    "Allocations",
+    "Lock load changes by the afternoon cut-off, or book the change as a new job (FRI-049)."
+   ]
+  ],
+  "safety": "No driver entered an exclusion zone. Keep the weekly safety walk to confirm the zones hold up on the ground [CM-7]; any breach stops loading until it is addressed [CM-8]."
+ }
+}

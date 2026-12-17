@@ -14,4 +14,5 @@ Focus areas include transport safety, Chain of Responsibility compliance, supply
 | [Where's My Stuff? - last-mile exception agents for Australia](last-mile-exception-agent-au/) | Working demo - Claude multi-agent run on a 50k-parcel synthetic day, 97.4% fully correct; animated replay |
 | [DIFOT Lens - freight service and cost visualisation](difot-lens/) | Working demo - deterministic metrics + deck.gl map, synthetic data; agent layer designed |
 | [Network Design: why does this order travel west before it goes north?](network-design-agent/) | Published demo ([live](https://demos.mylaneai.com.au/network-design/)); deterministic route model and synced 3D network views, synthetic data; 11 lanes to 5, modelled cost 30% lower across the same 871 orders |
+| [Yard Turn](yard-turn/) | Demo complete - offline agent drafts; live run and narrative reconciliation pending |
 | Distribution LEAN Waste Multi-Agent System | In development - not yet published |

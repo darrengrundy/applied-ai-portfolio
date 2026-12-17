@@ -1,0 +1,3300 @@
+[
+ {
+  "tool": "check_luez",
+  "input": {
+   "day": 4,
+   "mode": "A"
+  },
+  "output": {
+   "mode": "A",
+   "plant_yard_entries": 52,
+   "driver_minutes_in_exclusion_zones": 341,
+   "drivers_waiting_for_operator": 0,
+   "safety_zone_minutes": 0,
+   "first_breaches": [
+    {
+     "id": "FRI-001",
+     "t": "05:16",
+     "bay": 0,
+     "min": 15,
+     "rule": "Driver on foot in the plant yard exclusion zone",
+     "clauses": [
+      "EZ-8i",
+      "EZ-8vi",
+      "4-P1"
+     ]
+    },
+    {
+     "id": "FRI-002",
+     "t": "05:28",
+     "bay": 1,
+     "min": 1,
+     "rule": "Driver on foot in the plant yard exclusion zone",
+     "clauses": [
+      "EZ-8i",
+      "EZ-8vi",
+      "4-P1"
+     ]
+    },
+    {
+     "id": "FRI-003",
+     "t": "05:31",
+     "bay": 2,
+     "min": 17,
+     "rule": "Driver on foot in the plant yard exclusion zone",
+     "clauses": [
+      "EZ-8i",
+      "EZ-8vi",
+      "4-P1"
+     ]
+    },
+    {
+     "id": "FRI-004",
+     "t": "05:42",
+     "bay": 3,
+     "min": 2,
+     "rule": "Driver on foot in the plant yard exclusion zone",
+     "clauses": [
+      "EZ-8i",
+      "EZ-8vi",
+      "4-P1"
+     ]
+    },
+    {
+     "id": "FRI-005",
+     "t": "05:50",
+     "bay": 1,
+     "min": 3,
+     "rule": "Driver on foot in the plant yard exclusion zone",
+     "clauses": [
+      "EZ-8i",
+      "EZ-8vi",
+      "4-P1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "tool": "check_luez",
+  "input": {
+   "day": 4,
+   "mode": "B"
+  },
+  "output": {
+   "mode": "B",
+   "plant_yard_entries": 0,
+   "driver_minutes_in_exclusion_zones": 0,
+   "drivers_waiting_for_operator": 10,
+   "safety_zone_minutes": 211,
+   "first_breaches": []
+  }
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "mode": "A"
+  },
+  "output": {
+   "options": {
+    "mode": "A",
+    "yard_staff": 2,
+    "pre_staged": 80,
+    "offer_later_slots": false
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 38.3,
+    "p50": 34.2,
+    "p90": 53.7,
+    "max": 75.4,
+    "pickup": 43.7,
+    "delivery": 29.7,
+    "footMin": 615.9,
+    "exclusionMin": 340.6,
+    "truckHours": 33.2,
+    "held": 10,
+    "staffHours": 0
+   },
+   "peak_on_site": {
+    "time": "13:00",
+    "trucks": 10
+   },
+   "max_gate_queue": 4,
+   "drivers_waiting_for_operator": 0,
+   "driver_minutes_in_exclusion_zones": 341
+  }
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "yard_staff": 2,
+   "pre_staged": 80,
+   "offer_later_slots": true
+  },
+  "output": {
+   "options": {
+    "mode": "B",
+    "yard_staff": 2,
+    "pre_staged": 80,
+    "offer_later_slots": true
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 15.5,
+    "p50": 14.4,
+    "p90": 21.6,
+    "max": 29.2,
+    "pickup": 16.6,
+    "delivery": 13.7,
+    "footMin": 0,
+    "exclusionMin": 0,
+    "truckHours": 13.4,
+    "held": 0,
+    "staffHours": 5.6
+   },
+   "peak_on_site": {
+    "time": "07:25",
+    "trucks": 5
+   },
+   "max_gate_queue": 0,
+   "drivers_waiting_for_operator": 7,
+   "driver_minutes_in_exclusion_zones": 0,
+   "moved_bookings": [
+    {
+     "id": "FRI-001",
+     "from": "05:14",
+     "to": "06:14"
+    },
+    {
+     "id": "FRI-005",
+     "from": "05:40",
+     "to": "06:40"
+    },
+    {
+     "id": "FRI-029",
+     "from": "12:20",
+     "to": "13:20"
+    },
+    {
+     "id": "FRI-030",
+     "from": "12:24",
+     "to": "13:24"
+    },
+    {
+     "id": "FRI-034",
+     "from": "12:36",
+     "to": "13:36"
+    },
+    {
+     "id": "FRI-035",
+     "from": "12:38",
+     "to": "13:38"
+    },
+    {
+     "id": "FRI-036",
+     "from": "12:38",
+     "to": "13:38"
+    },
+    {
+     "id": "FRI-040",
+     "from": "12:59",
+     "to": "13:59"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "get_events",
+  "input": {
+   "day": 4,
+   "mode": "B"
+  },
+  "output": [
+   {
+    "t": 18938,
+    "type": "gate_in",
+    "id": "FRI-002",
+    "job": "Delivery"
+   },
+   {
+    "t": 19134,
+    "type": "restrain_start",
+    "id": "FRI-002",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 19272,
+    "type": "restrain_end",
+    "id": "FRI-002",
+    "bay": 0
+   },
+   {
+    "t": 19272,
+    "type": "operator_start",
+    "id": "FRI-002",
+    "bay": 0
+   },
+   {
+    "t": 19272,
+    "type": "safeZone_start",
+    "id": "FRI-002",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 19437,
+    "type": "safeZone_end",
+    "id": "FRI-002",
+    "bay": 0
+   },
+   {
+    "t": 19437,
+    "type": "docket_start",
+    "id": "FRI-002",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 19527,
+    "type": "docket_end",
+    "id": "FRI-002",
+    "bay": 0
+   },
+   {
+    "t": 19659,
+    "type": "gate_out",
+    "id": "FRI-002",
+    "turn_min": 12.0
+   },
+   {
+    "t": 19755,
+    "type": "gate_in",
+    "id": "FRI-003",
+    "job": "Pickup"
+   },
+   {
+    "t": 19785,
+    "type": "gate_in",
+    "id": "FRI-004",
+    "job": "Delivery"
+   },
+   {
+    "t": 19881,
+    "type": "waitStaff_start",
+    "id": "FRI-003",
+    "bay": 1,
+    "why": "Yard staff fetching the asset"
+   },
+   {
+    "t": 19930,
+    "type": "restrain_start",
+    "id": "FRI-004",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 20053,
+    "type": "restrain_end",
+    "id": "FRI-004",
+    "bay": 2
+   },
+   {
+    "t": 20053,
+    "type": "operator_start",
+    "id": "FRI-004",
+    "bay": 2
+   },
+   {
+    "t": 20053,
+    "type": "safeZone_start",
+    "id": "FRI-004",
+    "bay": 2,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 20200,
+    "type": "safeZone_end",
+    "id": "FRI-004",
+    "bay": 2
+   },
+   {
+    "t": 20200,
+    "type": "docket_start",
+    "id": "FRI-004",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 20290,
+    "type": "docket_end",
+    "id": "FRI-004",
+    "bay": 2
+   },
+   {
+    "t": 20395,
+    "type": "waitStaff_end",
+    "id": "FRI-003",
+    "bay": 1
+   },
+   {
+    "t": 20395,
+    "type": "operator_start",
+    "id": "FRI-003",
+    "bay": 1
+   },
+   {
+    "t": 20395,
+    "type": "safeZone_start",
+    "id": "FRI-003",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 20413,
+    "type": "gate_out",
+    "id": "FRI-004",
+    "turn_min": 10.5
+   },
+   {
+    "t": 20520,
+    "type": "safeZone_end",
+    "id": "FRI-003",
+    "bay": 1
+   },
+   {
+    "t": 20520,
+    "type": "restrain_start",
+    "id": "FRI-003",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 20707,
+    "type": "restrain_end",
+    "id": "FRI-003",
+    "bay": 1
+   },
+   {
+    "t": 20707,
+    "type": "docket_start",
+    "id": "FRI-003",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 20797,
+    "type": "docket_end",
+    "id": "FRI-003",
+    "bay": 1
+   },
+   {
+    "t": 20896,
+    "type": "gate_out",
+    "id": "FRI-003",
+    "turn_min": 19.0
+   },
+   {
+    "t": 22447,
+    "type": "gate_in",
+    "id": "FRI-001",
+    "job": "Pickup"
+   },
+   {
+    "t": 22578,
+    "type": "operator_start",
+    "id": "FRI-001",
+    "bay": 0
+   },
+   {
+    "t": 22578,
+    "type": "safeZone_start",
+    "id": "FRI-001",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 22831,
+    "type": "safeZone_end",
+    "id": "FRI-001",
+    "bay": 0
+   },
+   {
+    "t": 22831,
+    "type": "restrain_start",
+    "id": "FRI-001",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 23211,
+    "type": "restrain_end",
+    "id": "FRI-001",
+    "bay": 0
+   },
+   {
+    "t": 23211,
+    "type": "docket_start",
+    "id": "FRI-001",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 23301,
+    "type": "docket_end",
+    "id": "FRI-001",
+    "bay": 0
+   },
+   {
+    "t": 23384,
+    "type": "gate_in",
+    "id": "FRI-006",
+    "job": "Pickup"
+   },
+   {
+    "t": 23422,
+    "type": "gate_out",
+    "id": "FRI-001",
+    "turn_min": 16.2
+   },
+   {
+    "t": 23523,
+    "type": "operator_start",
+    "id": "FRI-006",
+    "bay": 0
+   },
+   {
+    "t": 23523,
+    "type": "safeZone_start",
+    "id": "FRI-006",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 23659,
+    "type": "safeZone_end",
+    "id": "FRI-006",
+    "bay": 0
+   },
+   {
+    "t": 23659,
+    "type": "restrain_start",
+    "id": "FRI-006",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 23864,
+    "type": "restrain_end",
+    "id": "FRI-006",
+    "bay": 0
+   },
+   {
+    "t": 23864,
+    "type": "docket_start",
+    "id": "FRI-006",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 23954,
+    "type": "docket_end",
+    "id": "FRI-006",
+    "bay": 0
+   },
+   {
+    "t": 23954,
+    "type": "wait_start",
+    "id": "FRI-006",
+    "bay": 0,
+    "why": "Driver break in the truck"
+   },
+   {
+    "t": 24025,
+    "type": "gate_in",
+    "id": "FRI-005",
+    "job": "Delivery"
+   },
+   {
+    "t": 24172,
+    "type": "restrain_start",
+    "id": "FRI-005",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 24274,
+    "type": "restrain_end",
+    "id": "FRI-005",
+    "bay": 1
+   },
+   {
+    "t": 24274,
+    "type": "operator_start",
+    "id": "FRI-005",
+    "bay": 1
+   },
+   {
+    "t": 24274,
+    "type": "safeZone_start",
+    "id": "FRI-005",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 24396,
+    "type": "safeZone_end",
+    "id": "FRI-005",
+    "bay": 1
+   },
+   {
+    "t": 24396,
+    "type": "docket_start",
+    "id": "FRI-005",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 24476,
+    "type": "wait_end",
+    "id": "FRI-006",
+    "bay": 0
+   },
+   {
+    "t": 24486,
+    "type": "docket_end",
+    "id": "FRI-005",
+    "bay": 1
+   },
+   {
+    "t": 24606,
+    "type": "gate_out",
+    "id": "FRI-006",
+    "turn_min": 20.4
+   },
+   {
+    "t": 24662,
+    "type": "gate_out",
+    "id": "FRI-005",
+    "turn_min": 10.6
+   },
+   {
+    "t": 24692,
+    "type": "gate_in",
+    "id": "FRI-007",
+    "job": "Pickup"
+   },
+   {
+    "t": 24832,
+    "type": "operator_start",
+    "id": "FRI-007",
+    "bay": 0
+   },
+   {
+    "t": 24832,
+    "type": "safeZone_start",
+    "id": "FRI-007",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 25054,
+    "type": "gate_in",
+    "id": "FRI-008",
+    "job": "Delivery"
+   },
+   {
+    "t": 25216,
+    "type": "restrain_start",
+    "id": "FRI-008",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 25247,
+    "type": "safeZone_end",
+    "id": "FRI-007",
+    "bay": 0
+   },
+   {
+    "t": 25247,
+    "type": "restrain_start",
+    "id": "FRI-007",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 25395,
+    "type": "restrain_end",
+    "id": "FRI-008",
+    "bay": 1
+   },
+   {
+    "t": 25395,
+    "type": "operator_start",
+    "id": "FRI-008",
+    "bay": 1
+   },
+   {
+    "t": 25395,
+    "type": "safeZone_start",
+    "id": "FRI-008",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 25611,
+    "type": "safeZone_end",
+    "id": "FRI-008",
+    "bay": 1
+   },
+   {
+    "t": 25611,
+    "type": "docket_start",
+    "id": "FRI-008",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 25701,
+    "type": "docket_end",
+    "id": "FRI-008",
+    "bay": 1
+   },
+   {
+    "t": 25770,
+    "type": "gate_in",
+    "id": "FRI-009",
+    "job": "Delivery"
+   },
+   {
+    "t": 25817,
+    "type": "gate_out",
+    "id": "FRI-008",
+    "turn_min": 12.7
+   },
+   {
+    "t": 25870,
+    "type": "restrain_end",
+    "id": "FRI-007",
+    "bay": 0
+   },
+   {
+    "t": 25870,
+    "type": "docket_start",
+    "id": "FRI-007",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 25960,
+    "type": "docket_end",
+    "id": "FRI-007",
+    "bay": 0
+   },
+   {
+    "t": 25961,
+    "type": "restrain_start",
+    "id": "FRI-009",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 26023,
+    "type": "gate_in",
+    "id": "FRI-010",
+    "job": "Pickup"
+   },
+   {
+    "t": 26072,
+    "type": "gate_out",
+    "id": "FRI-007",
+    "turn_min": 23.0
+   },
+   {
+    "t": 26119,
+    "type": "gate_in",
+    "id": "FRI-011",
+    "job": "Pickup"
+   },
+   {
+    "t": 26186,
+    "type": "operator_start",
+    "id": "FRI-010",
+    "bay": 0
+   },
+   {
+    "t": 26186,
+    "type": "safeZone_start",
+    "id": "FRI-010",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 26271,
+    "type": "operator_start",
+    "id": "FRI-011",
+    "bay": 3
+   },
+   {
+    "t": 26271,
+    "type": "safeZone_start",
+    "id": "FRI-011",
+    "bay": 3,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 26319,
+    "type": "restrain_end",
+    "id": "FRI-009",
+    "bay": 2
+   },
+   {
+    "t": 26319,
+    "type": "safeZone_start",
+    "id": "FRI-009",
+    "bay": 2,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 26362,
+    "type": "operator_start",
+    "id": "FRI-009",
+    "bay": 2
+   },
+   {
+    "t": 26362,
+    "type": "safeZone_end",
+    "id": "FRI-010",
+    "bay": 0
+   },
+   {
+    "t": 26362,
+    "type": "restrain_start",
+    "id": "FRI-010",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 26367,
+    "type": "gate_in",
+    "id": "FRI-012",
+    "job": "Delivery"
+   },
+   {
+    "t": 26502,
+    "type": "safeZone_end",
+    "id": "FRI-011",
+    "bay": 3
+   },
+   {
+    "t": 26502,
+    "type": "restrain_start",
+    "id": "FRI-011",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 26519,
+    "type": "gate_in",
+    "id": "FRI-013",
+    "job": "Delivery"
+   },
+   {
+    "t": 26537,
+    "type": "restrain_start",
+    "id": "FRI-012",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 26625,
+    "type": "restrain_end",
+    "id": "FRI-010",
+    "bay": 0
+   },
+   {
+    "t": 26625,
+    "type": "docket_start",
+    "id": "FRI-010",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 26669,
+    "type": "restrain_start",
+    "id": "FRI-013",
+    "bay": 4,
+    "why": null
+   },
+   {
+    "t": 26715,
+    "type": "docket_end",
+    "id": "FRI-010",
+    "bay": 0
+   },
+   {
+    "t": 26723,
+    "type": "gate_in",
+    "id": "FRI-014",
+    "job": "Pickup"
+   },
+   {
+    "t": 26731,
+    "type": "restrain_end",
+    "id": "FRI-012",
+    "bay": 1
+   },
+   {
+    "t": 26731,
+    "type": "operator_start",
+    "id": "FRI-012",
+    "bay": 1
+   },
+   {
+    "t": 26731,
+    "type": "safeZone_start",
+    "id": "FRI-012",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 26792,
+    "type": "safeZone_end",
+    "id": "FRI-009",
+    "bay": 2
+   },
+   {
+    "t": 26792,
+    "type": "docket_start",
+    "id": "FRI-009",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 26800,
+    "type": "restrain_end",
+    "id": "FRI-013",
+    "bay": 4
+   },
+   {
+    "t": 26800,
+    "type": "safeZone_start",
+    "id": "FRI-013",
+    "bay": 4,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 26802,
+    "type": "gate_out",
+    "id": "FRI-010",
+    "turn_min": 13.0
+   },
+   {
+    "t": 26847,
+    "type": "restrain_end",
+    "id": "FRI-011",
+    "bay": 3
+   },
+   {
+    "t": 26847,
+    "type": "docket_start",
+    "id": "FRI-011",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 26882,
+    "type": "docket_end",
+    "id": "FRI-009",
+    "bay": 2
+   },
+   {
+    "t": 26909,
+    "type": "gate_in",
+    "id": "FRI-015",
+    "job": "Pickup"
+   },
+   {
+    "t": 26916,
+    "type": "safeZone_start",
+    "id": "FRI-014",
+    "bay": 0,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 26937,
+    "type": "docket_end",
+    "id": "FRI-011",
+    "bay": 3
+   },
+   {
+    "t": 26963,
+    "type": "safeZone_end",
+    "id": "FRI-012",
+    "bay": 1
+   },
+   {
+    "t": 26963,
+    "type": "docket_start",
+    "id": "FRI-012",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 26963,
+    "type": "operator_start",
+    "id": "FRI-013",
+    "bay": 4
+   },
+   {
+    "t": 26971,
+    "type": "gate_out",
+    "id": "FRI-009",
+    "turn_min": 20.0
+   },
+   {
+    "t": 27049,
+    "type": "gate_out",
+    "id": "FRI-011",
+    "turn_min": 15.5
+   },
+   {
+    "t": 27053,
+    "type": "docket_end",
+    "id": "FRI-012",
+    "bay": 1
+   },
+   {
+    "t": 27074,
+    "type": "safeZone_start",
+    "id": "FRI-015",
+    "bay": 5,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 27120,
+    "type": "safeZone_end",
+    "id": "FRI-013",
+    "bay": 4
+   },
+   {
+    "t": 27120,
+    "type": "docket_start",
+    "id": "FRI-013",
+    "bay": 4,
+    "why": null
+   },
+   {
+    "t": 27120,
+    "type": "operator_start",
+    "id": "FRI-014",
+    "bay": 0
+   },
+   {
+    "t": 27176,
+    "type": "gate_out",
+    "id": "FRI-012",
+    "turn_min": 13.5
+   },
+   {
+    "t": 27210,
+    "type": "docket_end",
+    "id": "FRI-013",
+    "bay": 4
+   },
+   {
+    "t": 27284,
+    "type": "safeZone_end",
+    "id": "FRI-014",
+    "bay": 0
+   },
+   {
+    "t": 27284,
+    "type": "restrain_start",
+    "id": "FRI-014",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 27326,
+    "type": "gate_out",
+    "id": "FRI-013",
+    "turn_min": 13.4
+   },
+   {
+    "t": 27341,
+    "type": "operator_start",
+    "id": "FRI-015",
+    "bay": 5
+   },
+   {
+    "t": 27487,
+    "type": "gate_in",
+    "id": "FRI-016",
+    "job": "Delivery"
+   },
+   {
+    "t": 27530,
+    "type": "restrain_end",
+    "id": "FRI-014",
+    "bay": 0
+   },
+   {
+    "t": 27530,
+    "type": "docket_start",
+    "id": "FRI-014",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 27620,
+    "type": "docket_end",
+    "id": "FRI-014",
+    "bay": 0
+   },
+   {
+    "t": 27649,
+    "type": "restrain_start",
+    "id": "FRI-016",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 27729,
+    "type": "gate_out",
+    "id": "FRI-014",
+    "turn_min": 16.8
+   },
+   {
+    "t": 27734,
+    "type": "safeZone_end",
+    "id": "FRI-015",
+    "bay": 5
+   },
+   {
+    "t": 27734,
+    "type": "restrain_start",
+    "id": "FRI-015",
+    "bay": 5,
+    "why": null
+   },
+   {
+    "t": 27784,
+    "type": "restrain_end",
+    "id": "FRI-016",
+    "bay": 2
+   },
+   {
+    "t": 27784,
+    "type": "safeZone_start",
+    "id": "FRI-016",
+    "bay": 2,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 27957,
+    "type": "operator_start",
+    "id": "FRI-016",
+    "bay": 2
+   },
+   {
+    "t": 28120,
+    "type": "safeZone_end",
+    "id": "FRI-016",
+    "bay": 2
+   },
+   {
+    "t": 28120,
+    "type": "docket_start",
+    "id": "FRI-016",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 28210,
+    "type": "docket_end",
+    "id": "FRI-016",
+    "bay": 2
+   },
+   {
+    "t": 28290,
+    "type": "gate_out",
+    "id": "FRI-016",
+    "turn_min": 13.4
+   },
+   {
+    "t": 28324,
+    "type": "restrain_end",
+    "id": "FRI-015",
+    "bay": 5
+   },
+   {
+    "t": 28324,
+    "type": "docket_start",
+    "id": "FRI-015",
+    "bay": 5,
+    "why": null
+   },
+   {
+    "t": 28414,
+    "type": "docket_end",
+    "id": "FRI-015",
+    "bay": 5
+   },
+   {
+    "t": 28534,
+    "type": "gate_out",
+    "id": "FRI-015",
+    "turn_min": 27.1
+   },
+   {
+    "t": 29865,
+    "type": "gate_in",
+    "id": "FRI-017",
+    "job": "Delivery"
+   },
+   {
+    "t": 30026,
+    "type": "restrain_start",
+    "id": "FRI-017",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 30244,
+    "type": "restrain_end",
+    "id": "FRI-017",
+    "bay": 0
+   },
+   {
+    "t": 30244,
+    "type": "operator_start",
+    "id": "FRI-017",
+    "bay": 0
+   },
+   {
+    "t": 30244,
+    "type": "safeZone_start",
+    "id": "FRI-017",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 30506,
+    "type": "safeZone_end",
+    "id": "FRI-017",
+    "bay": 0
+   },
+   {
+    "t": 30506,
+    "type": "docket_start",
+    "id": "FRI-017",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 30596,
+    "type": "docket_end",
+    "id": "FRI-017",
+    "bay": 0
+   },
+   {
+    "t": 30727,
+    "type": "gate_out",
+    "id": "FRI-017",
+    "turn_min": 14.4
+   },
+   {
+    "t": 33585,
+    "type": "gate_in",
+    "id": "FRI-018",
+    "job": "Delivery"
+   },
+   {
+    "t": 33740,
+    "type": "restrain_start",
+    "id": "FRI-018",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 33894,
+    "type": "restrain_end",
+    "id": "FRI-018",
+    "bay": 0
+   },
+   {
+    "t": 33894,
+    "type": "operator_start",
+    "id": "FRI-018",
+    "bay": 0
+   },
+   {
+    "t": 33894,
+    "type": "safeZone_start",
+    "id": "FRI-018",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 34078,
+    "type": "safeZone_end",
+    "id": "FRI-018",
+    "bay": 0
+   },
+   {
+    "t": 34078,
+    "type": "docket_start",
+    "id": "FRI-018",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 34168,
+    "type": "docket_end",
+    "id": "FRI-018",
+    "bay": 0
+   },
+   {
+    "t": 34285,
+    "type": "gate_out",
+    "id": "FRI-018",
+    "turn_min": 11.7
+   },
+   {
+    "t": 34288,
+    "type": "gate_in",
+    "id": "FRI-019",
+    "job": "Pickup"
+   },
+   {
+    "t": 34417,
+    "type": "operator_start",
+    "id": "FRI-019",
+    "bay": 1
+   },
+   {
+    "t": 34417,
+    "type": "safeZone_start",
+    "id": "FRI-019",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 34556,
+    "type": "safeZone_end",
+    "id": "FRI-019",
+    "bay": 1
+   },
+   {
+    "t": 34556,
+    "type": "restrain_start",
+    "id": "FRI-019",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 34610,
+    "type": "gate_in",
+    "id": "FRI-020",
+    "job": "Pickup"
+   },
+   {
+    "t": 34737,
+    "type": "operator_start",
+    "id": "FRI-020",
+    "bay": 0
+   },
+   {
+    "t": 34737,
+    "type": "safeZone_start",
+    "id": "FRI-020",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 34764,
+    "type": "restrain_end",
+    "id": "FRI-019",
+    "bay": 1
+   },
+   {
+    "t": 34764,
+    "type": "docket_start",
+    "id": "FRI-019",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 34845,
+    "type": "safeZone_end",
+    "id": "FRI-020",
+    "bay": 0
+   },
+   {
+    "t": 34845,
+    "type": "restrain_start",
+    "id": "FRI-020",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 34854,
+    "type": "docket_end",
+    "id": "FRI-019",
+    "bay": 1
+   },
+   {
+    "t": 34965,
+    "type": "gate_out",
+    "id": "FRI-019",
+    "turn_min": 11.3
+   },
+   {
+    "t": 35006,
+    "type": "restrain_end",
+    "id": "FRI-020",
+    "bay": 0
+   },
+   {
+    "t": 35006,
+    "type": "docket_start",
+    "id": "FRI-020",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 35096,
+    "type": "docket_end",
+    "id": "FRI-020",
+    "bay": 0
+   },
+   {
+    "t": 35210,
+    "type": "gate_out",
+    "id": "FRI-020",
+    "turn_min": 10.0
+   },
+   {
+    "t": 36175,
+    "type": "gate_in",
+    "id": "FRI-021",
+    "job": "Delivery"
+   },
+   {
+    "t": 36328,
+    "type": "restrain_start",
+    "id": "FRI-021",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 36447,
+    "type": "restrain_end",
+    "id": "FRI-021",
+    "bay": 0
+   },
+   {
+    "t": 36447,
+    "type": "operator_start",
+    "id": "FRI-021",
+    "bay": 0
+   },
+   {
+    "t": 36447,
+    "type": "safeZone_start",
+    "id": "FRI-021",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 36590,
+    "type": "safeZone_end",
+    "id": "FRI-021",
+    "bay": 0
+   },
+   {
+    "t": 36590,
+    "type": "docket_start",
+    "id": "FRI-021",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 36680,
+    "type": "docket_end",
+    "id": "FRI-021",
+    "bay": 0
+   },
+   {
+    "t": 36775,
+    "type": "gate_out",
+    "id": "FRI-021",
+    "turn_min": 10.0
+   },
+   {
+    "t": 37435,
+    "type": "gate_in",
+    "id": "FRI-022",
+    "job": "Pickup"
+   },
+   {
+    "t": 37606,
+    "type": "operator_start",
+    "id": "FRI-022",
+    "bay": 0
+   },
+   {
+    "t": 37606,
+    "type": "safeZone_start",
+    "id": "FRI-022",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 37637,
+    "type": "gate_in",
+    "id": "FRI-023",
+    "job": "Pickup"
+   },
+   {
+    "t": 37825,
+    "type": "operator_start",
+    "id": "FRI-023",
+    "bay": 1
+   },
+   {
+    "t": 37825,
+    "type": "safeZone_start",
+    "id": "FRI-023",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 38052,
+    "type": "safeZone_end",
+    "id": "FRI-023",
+    "bay": 1
+   },
+   {
+    "t": 38052,
+    "type": "restrain_start",
+    "id": "FRI-023",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 38133,
+    "type": "safeZone_end",
+    "id": "FRI-022",
+    "bay": 0
+   },
+   {
+    "t": 38133,
+    "type": "restrain_start",
+    "id": "FRI-022",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 38327,
+    "type": "gate_in",
+    "id": "FRI-024",
+    "job": "Pickup"
+   },
+   {
+    "t": 38393,
+    "type": "restrain_end",
+    "id": "FRI-023",
+    "bay": 1
+   },
+   {
+    "t": 38393,
+    "type": "docket_start",
+    "id": "FRI-023",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 38483,
+    "type": "docket_end",
+    "id": "FRI-023",
+    "bay": 1
+   },
+   {
+    "t": 38493,
+    "type": "operator_start",
+    "id": "FRI-024",
+    "bay": 2
+   },
+   {
+    "t": 38493,
+    "type": "safeZone_start",
+    "id": "FRI-024",
+    "bay": 2,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 38602,
+    "type": "gate_out",
+    "id": "FRI-023",
+    "turn_min": 16.1
+   },
+   {
+    "t": 38740,
+    "type": "safeZone_end",
+    "id": "FRI-024",
+    "bay": 2
+   },
+   {
+    "t": 38740,
+    "type": "restrain_start",
+    "id": "FRI-024",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 38923,
+    "type": "restrain_end",
+    "id": "FRI-022",
+    "bay": 0
+   },
+   {
+    "t": 38923,
+    "type": "docket_start",
+    "id": "FRI-022",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 39013,
+    "type": "docket_end",
+    "id": "FRI-022",
+    "bay": 0
+   },
+   {
+    "t": 39111,
+    "type": "restrain_end",
+    "id": "FRI-024",
+    "bay": 2
+   },
+   {
+    "t": 39111,
+    "type": "docket_start",
+    "id": "FRI-024",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 39151,
+    "type": "gate_out",
+    "id": "FRI-022",
+    "turn_min": 28.6
+   },
+   {
+    "t": 39201,
+    "type": "docket_end",
+    "id": "FRI-024",
+    "bay": 2
+   },
+   {
+    "t": 39312,
+    "type": "gate_out",
+    "id": "FRI-024",
+    "turn_min": 16.4
+   },
+   {
+    "t": 40263,
+    "type": "gate_in",
+    "id": "FRI-025",
+    "job": "Pickup"
+   },
+   {
+    "t": 40409,
+    "type": "operator_start",
+    "id": "FRI-025",
+    "bay": 0
+   },
+   {
+    "t": 40409,
+    "type": "safeZone_start",
+    "id": "FRI-025",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 40564,
+    "type": "safeZone_end",
+    "id": "FRI-025",
+    "bay": 0
+   },
+   {
+    "t": 40564,
+    "type": "restrain_start",
+    "id": "FRI-025",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 40798,
+    "type": "restrain_end",
+    "id": "FRI-025",
+    "bay": 0
+   },
+   {
+    "t": 40798,
+    "type": "docket_start",
+    "id": "FRI-025",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 40888,
+    "type": "docket_end",
+    "id": "FRI-025",
+    "bay": 0
+   },
+   {
+    "t": 40993,
+    "type": "gate_out",
+    "id": "FRI-025",
+    "turn_min": 12.2
+   },
+   {
+    "t": 41696,
+    "type": "gate_in",
+    "id": "FRI-026",
+    "job": "Delivery"
+   },
+   {
+    "t": 41809,
+    "type": "restrain_start",
+    "id": "FRI-026",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 41931,
+    "type": "restrain_end",
+    "id": "FRI-026",
+    "bay": 0
+   },
+   {
+    "t": 41931,
+    "type": "operator_start",
+    "id": "FRI-026",
+    "bay": 0
+   },
+   {
+    "t": 41931,
+    "type": "safeZone_start",
+    "id": "FRI-026",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 42078,
+    "type": "safeZone_end",
+    "id": "FRI-026",
+    "bay": 0
+   },
+   {
+    "t": 42078,
+    "type": "docket_start",
+    "id": "FRI-026",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 42168,
+    "type": "docket_end",
+    "id": "FRI-026",
+    "bay": 0
+   },
+   {
+    "t": 42274,
+    "type": "gate_out",
+    "id": "FRI-026",
+    "turn_min": 9.6
+   },
+   {
+    "t": 42801,
+    "type": "gate_in",
+    "id": "FRI-027",
+    "job": "Pickup"
+   },
+   {
+    "t": 42970,
+    "type": "operator_start",
+    "id": "FRI-027",
+    "bay": 0
+   },
+   {
+    "t": 42970,
+    "type": "safeZone_start",
+    "id": "FRI-027",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 43076,
+    "type": "gate_in",
+    "id": "FRI-028",
+    "job": "Pickup"
+   },
+   {
+    "t": 43085,
+    "type": "safeZone_end",
+    "id": "FRI-027",
+    "bay": 0
+   },
+   {
+    "t": 43085,
+    "type": "restrain_start",
+    "id": "FRI-027",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 43205,
+    "type": "operator_start",
+    "id": "FRI-028",
+    "bay": 1
+   },
+   {
+    "t": 43205,
+    "type": "safeZone_start",
+    "id": "FRI-028",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 43259,
+    "type": "restrain_end",
+    "id": "FRI-027",
+    "bay": 0
+   },
+   {
+    "t": 43259,
+    "type": "docket_start",
+    "id": "FRI-027",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 43325,
+    "type": "safeZone_end",
+    "id": "FRI-028",
+    "bay": 1
+   },
+   {
+    "t": 43325,
+    "type": "restrain_start",
+    "id": "FRI-028",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 43349,
+    "type": "docket_end",
+    "id": "FRI-027",
+    "bay": 0
+   },
+   {
+    "t": 43457,
+    "type": "gate_out",
+    "id": "FRI-027",
+    "turn_min": 10.9
+   },
+   {
+    "t": 43505,
+    "type": "restrain_end",
+    "id": "FRI-028",
+    "bay": 1
+   },
+   {
+    "t": 43505,
+    "type": "docket_start",
+    "id": "FRI-028",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 43595,
+    "type": "docket_end",
+    "id": "FRI-028",
+    "bay": 1
+   },
+   {
+    "t": 43719,
+    "type": "gate_out",
+    "id": "FRI-028",
+    "turn_min": 10.7
+   },
+   {
+    "t": 44823,
+    "type": "gate_in",
+    "id": "FRI-031",
+    "job": "Pickup"
+   },
+   {
+    "t": 44977,
+    "type": "operator_start",
+    "id": "FRI-031",
+    "bay": 0
+   },
+   {
+    "t": 44977,
+    "type": "safeZone_start",
+    "id": "FRI-031",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 45232,
+    "type": "gate_in",
+    "id": "FRI-032",
+    "job": "Pickup"
+   },
+   {
+    "t": 45235,
+    "type": "safeZone_end",
+    "id": "FRI-031",
+    "bay": 0
+   },
+   {
+    "t": 45235,
+    "type": "restrain_start",
+    "id": "FRI-031",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 45283,
+    "type": "gate_in",
+    "id": "FRI-033",
+    "job": "Delivery"
+   },
+   {
+    "t": 45378,
+    "type": "wait_start",
+    "id": "FRI-032",
+    "bay": 1,
+    "why": "Asset still at the wash bay"
+   },
+   {
+    "t": 45455,
+    "type": "restrain_start",
+    "id": "FRI-033",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 45536,
+    "type": "gate_in",
+    "id": "FRI-037",
+    "job": "Pickup"
+   },
+   {
+    "t": 45622,
+    "type": "restrain_end",
+    "id": "FRI-031",
+    "bay": 0
+   },
+   {
+    "t": 45622,
+    "type": "docket_start",
+    "id": "FRI-031",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 45662,
+    "type": "restrain_end",
+    "id": "FRI-033",
+    "bay": 2
+   },
+   {
+    "t": 45662,
+    "type": "operator_start",
+    "id": "FRI-033",
+    "bay": 2
+   },
+   {
+    "t": 45662,
+    "type": "safeZone_start",
+    "id": "FRI-033",
+    "bay": 2,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 45712,
+    "type": "docket_end",
+    "id": "FRI-031",
+    "bay": 0
+   },
+   {
+    "t": 45725,
+    "type": "waitStaff_start",
+    "id": "FRI-037",
+    "bay": 3,
+    "why": "Yard staff fetching the asset"
+   },
+   {
+    "t": 45835,
+    "type": "gate_out",
+    "id": "FRI-031",
+    "turn_min": 16.9
+   },
+   {
+    "t": 45910,
+    "type": "safeZone_end",
+    "id": "FRI-033",
+    "bay": 2
+   },
+   {
+    "t": 45910,
+    "type": "docket_start",
+    "id": "FRI-033",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 46000,
+    "type": "docket_end",
+    "id": "FRI-033",
+    "bay": 2
+   },
+   {
+    "t": 46134,
+    "type": "gate_out",
+    "id": "FRI-033",
+    "turn_min": 14.2
+   },
+   {
+    "t": 46135,
+    "type": "waitStaff_end",
+    "id": "FRI-037",
+    "bay": 3
+   },
+   {
+    "t": 46135,
+    "type": "operator_start",
+    "id": "FRI-037",
+    "bay": 3
+   },
+   {
+    "t": 46135,
+    "type": "safeZone_start",
+    "id": "FRI-037",
+    "bay": 3,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 46181,
+    "type": "wait_end",
+    "id": "FRI-032",
+    "bay": 1
+   },
+   {
+    "t": 46181,
+    "type": "safeZone_start",
+    "id": "FRI-032",
+    "bay": 1,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 46204,
+    "type": "gate_in",
+    "id": "FRI-038",
+    "job": "Delivery"
+   },
+   {
+    "t": 46217,
+    "type": "operator_start",
+    "id": "FRI-032",
+    "bay": 1
+   },
+   {
+    "t": 46319,
+    "type": "safeZone_end",
+    "id": "FRI-032",
+    "bay": 1
+   },
+   {
+    "t": 46319,
+    "type": "restrain_start",
+    "id": "FRI-032",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 46358,
+    "type": "restrain_start",
+    "id": "FRI-038",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 46401,
+    "type": "gate_in",
+    "id": "FRI-039",
+    "job": "Pickup"
+   },
+   {
+    "t": 46446,
+    "type": "restrain_end",
+    "id": "FRI-038",
+    "bay": 0
+   },
+   {
+    "t": 46446,
+    "type": "operator_start",
+    "id": "FRI-038",
+    "bay": 0
+   },
+   {
+    "t": 46446,
+    "type": "safeZone_start",
+    "id": "FRI-038",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 46471,
+    "type": "restrain_end",
+    "id": "FRI-032",
+    "bay": 1
+   },
+   {
+    "t": 46471,
+    "type": "docket_start",
+    "id": "FRI-032",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 46511,
+    "type": "safeZone_end",
+    "id": "FRI-037",
+    "bay": 3
+   },
+   {
+    "t": 46511,
+    "type": "restrain_start",
+    "id": "FRI-037",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 46552,
+    "type": "safeZone_end",
+    "id": "FRI-038",
+    "bay": 0
+   },
+   {
+    "t": 46552,
+    "type": "docket_start",
+    "id": "FRI-038",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 46560,
+    "type": "operator_start",
+    "id": "FRI-039",
+    "bay": 2
+   },
+   {
+    "t": 46560,
+    "type": "safeZone_start",
+    "id": "FRI-039",
+    "bay": 2,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 46561,
+    "type": "docket_end",
+    "id": "FRI-032",
+    "bay": 1
+   },
+   {
+    "t": 46642,
+    "type": "docket_end",
+    "id": "FRI-038",
+    "bay": 0
+   },
+   {
+    "t": 46717,
+    "type": "gate_out",
+    "id": "FRI-032",
+    "turn_min": 24.8
+   },
+   {
+    "t": 46756,
+    "type": "gate_out",
+    "id": "FRI-038",
+    "turn_min": 9.2
+   },
+   {
+    "t": 46917,
+    "type": "safeZone_end",
+    "id": "FRI-039",
+    "bay": 2
+   },
+   {
+    "t": 46917,
+    "type": "restrain_start",
+    "id": "FRI-039",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 47075,
+    "type": "restrain_end",
+    "id": "FRI-037",
+    "bay": 3
+   },
+   {
+    "t": 47075,
+    "type": "docket_start",
+    "id": "FRI-037",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 47165,
+    "type": "docket_end",
+    "id": "FRI-037",
+    "bay": 3
+   },
+   {
+    "t": 47251,
+    "type": "gate_in",
+    "id": "FRI-041",
+    "job": "Pickup"
+   },
+   {
+    "t": 47287,
+    "type": "gate_out",
+    "id": "FRI-037",
+    "turn_min": 29.2
+   },
+   {
+    "t": 47411,
+    "type": "operator_start",
+    "id": "FRI-041",
+    "bay": 0
+   },
+   {
+    "t": 47411,
+    "type": "safeZone_start",
+    "id": "FRI-041",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 47454,
+    "type": "restrain_end",
+    "id": "FRI-039",
+    "bay": 2
+   },
+   {
+    "t": 47454,
+    "type": "docket_start",
+    "id": "FRI-039",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 47544,
+    "type": "docket_end",
+    "id": "FRI-039",
+    "bay": 2
+   },
+   {
+    "t": 47586,
+    "type": "safeZone_end",
+    "id": "FRI-041",
+    "bay": 0
+   },
+   {
+    "t": 47586,
+    "type": "restrain_start",
+    "id": "FRI-041",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 47695,
+    "type": "gate_out",
+    "id": "FRI-039",
+    "turn_min": 21.6
+   },
+   {
+    "t": 47848,
+    "type": "restrain_end",
+    "id": "FRI-041",
+    "bay": 0
+   },
+   {
+    "t": 47848,
+    "type": "docket_start",
+    "id": "FRI-041",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 47938,
+    "type": "docket_end",
+    "id": "FRI-041",
+    "bay": 0
+   },
+   {
+    "t": 48000,
+    "type": "gate_in",
+    "id": "FRI-029",
+    "job": "Delivery"
+   },
+   {
+    "t": 48081,
+    "type": "gate_out",
+    "id": "FRI-041",
+    "turn_min": 13.8
+   },
+   {
+    "t": 48141,
+    "type": "restrain_start",
+    "id": "FRI-029",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 48201,
+    "type": "gate_in",
+    "id": "FRI-042",
+    "job": "Pickup"
+   },
+   {
+    "t": 48239,
+    "type": "gate_in",
+    "id": "FRI-030",
+    "job": "Delivery"
+   },
+   {
+    "t": 48371,
+    "type": "operator_start",
+    "id": "FRI-042",
+    "bay": 1
+   },
+   {
+    "t": 48371,
+    "type": "safeZone_start",
+    "id": "FRI-042",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 48394,
+    "type": "restrain_start",
+    "id": "FRI-030",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 48401,
+    "type": "restrain_end",
+    "id": "FRI-029",
+    "bay": 0
+   },
+   {
+    "t": 48401,
+    "type": "operator_start",
+    "id": "FRI-029",
+    "bay": 0
+   },
+   {
+    "t": 48401,
+    "type": "safeZone_start",
+    "id": "FRI-029",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 48467,
+    "type": "restrain_end",
+    "id": "FRI-030",
+    "bay": 2
+   },
+   {
+    "t": 48467,
+    "type": "safeZone_start",
+    "id": "FRI-030",
+    "bay": 2,
+    "why": "In the safety zone, waiting for the operator"
+   },
+   {
+    "t": 48592,
+    "type": "operator_start",
+    "id": "FRI-030",
+    "bay": 2
+   },
+   {
+    "t": 48592,
+    "type": "safeZone_end",
+    "id": "FRI-042",
+    "bay": 1
+   },
+   {
+    "t": 48592,
+    "type": "restrain_start",
+    "id": "FRI-042",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 48679,
+    "type": "safeZone_end",
+    "id": "FRI-030",
+    "bay": 2
+   },
+   {
+    "t": 48679,
+    "type": "docket_start",
+    "id": "FRI-030",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 48714,
+    "type": "safeZone_end",
+    "id": "FRI-029",
+    "bay": 0
+   },
+   {
+    "t": 48714,
+    "type": "docket_start",
+    "id": "FRI-029",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 48769,
+    "type": "docket_end",
+    "id": "FRI-030",
+    "bay": 2
+   },
+   {
+    "t": 48804,
+    "type": "docket_end",
+    "id": "FRI-029",
+    "bay": 0
+   },
+   {
+    "t": 48888,
+    "type": "gate_out",
+    "id": "FRI-030",
+    "turn_min": 10.8
+   },
+   {
+    "t": 48902,
+    "type": "gate_out",
+    "id": "FRI-029",
+    "turn_min": 15.0
+   },
+   {
+    "t": 48923,
+    "type": "restrain_end",
+    "id": "FRI-042",
+    "bay": 1
+   },
+   {
+    "t": 48923,
+    "type": "docket_start",
+    "id": "FRI-042",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 48989,
+    "type": "gate_in",
+    "id": "FRI-034",
+    "job": "Pickup"
+   },
+   {
+    "t": 49013,
+    "type": "docket_end",
+    "id": "FRI-042",
+    "bay": 1
+   },
+   {
+    "t": 49058,
+    "type": "gate_in",
+    "id": "FRI-035",
+    "job": "Pickup"
+   },
+   {
+    "t": 49096,
+    "type": "gate_in",
+    "id": "FRI-036",
+    "job": "Pickup"
+   },
+   {
+    "t": 49151,
+    "type": "gate_out",
+    "id": "FRI-042",
+    "turn_min": 15.8
+   },
+   {
+    "t": 49155,
+    "type": "operator_start",
+    "id": "FRI-034",
+    "bay": 3
+   },
+   {
+    "t": 49155,
+    "type": "safeZone_start",
+    "id": "FRI-034",
+    "bay": 3,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 49231,
+    "type": "operator_start",
+    "id": "FRI-035",
+    "bay": 1
+   },
+   {
+    "t": 49231,
+    "type": "safeZone_start",
+    "id": "FRI-035",
+    "bay": 1,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 49234,
+    "type": "safeZone_end",
+    "id": "FRI-034",
+    "bay": 3
+   },
+   {
+    "t": 49234,
+    "type": "restrain_start",
+    "id": "FRI-034",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 49274,
+    "type": "operator_start",
+    "id": "FRI-036",
+    "bay": 4
+   },
+   {
+    "t": 49274,
+    "type": "safeZone_start",
+    "id": "FRI-036",
+    "bay": 4,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 49353,
+    "type": "restrain_end",
+    "id": "FRI-034",
+    "bay": 3
+   },
+   {
+    "t": 49353,
+    "type": "docket_start",
+    "id": "FRI-034",
+    "bay": 3,
+    "why": null
+   },
+   {
+    "t": 49367,
+    "type": "gate_in",
+    "id": "FRI-043",
+    "job": "Pickup"
+   },
+   {
+    "t": 49443,
+    "type": "docket_end",
+    "id": "FRI-034",
+    "bay": 3
+   },
+   {
+    "t": 49447,
+    "type": "safeZone_end",
+    "id": "FRI-035",
+    "bay": 1
+   },
+   {
+    "t": 49447,
+    "type": "restrain_start",
+    "id": "FRI-035",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 49488,
+    "type": "safeZone_end",
+    "id": "FRI-036",
+    "bay": 4
+   },
+   {
+    "t": 49488,
+    "type": "restrain_start",
+    "id": "FRI-036",
+    "bay": 4,
+    "why": null
+   },
+   {
+    "t": 49559,
+    "type": "gate_out",
+    "id": "FRI-034",
+    "turn_min": 9.5
+   },
+   {
+    "t": 49562,
+    "type": "operator_start",
+    "id": "FRI-043",
+    "bay": 0
+   },
+   {
+    "t": 49562,
+    "type": "safeZone_start",
+    "id": "FRI-043",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 49702,
+    "type": "safeZone_end",
+    "id": "FRI-043",
+    "bay": 0
+   },
+   {
+    "t": 49702,
+    "type": "restrain_start",
+    "id": "FRI-043",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 49772,
+    "type": "restrain_end",
+    "id": "FRI-035",
+    "bay": 1
+   },
+   {
+    "t": 49772,
+    "type": "docket_start",
+    "id": "FRI-035",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 49809,
+    "type": "restrain_end",
+    "id": "FRI-036",
+    "bay": 4
+   },
+   {
+    "t": 49809,
+    "type": "docket_start",
+    "id": "FRI-036",
+    "bay": 4,
+    "why": null
+   },
+   {
+    "t": 49862,
+    "type": "docket_end",
+    "id": "FRI-035",
+    "bay": 1
+   },
+   {
+    "t": 49899,
+    "type": "docket_end",
+    "id": "FRI-036",
+    "bay": 4
+   },
+   {
+    "t": 49911,
+    "type": "restrain_end",
+    "id": "FRI-043",
+    "bay": 0
+   },
+   {
+    "t": 49911,
+    "type": "docket_start",
+    "id": "FRI-043",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 49963,
+    "type": "gate_out",
+    "id": "FRI-035",
+    "turn_min": 15.1
+   },
+   {
+    "t": 50001,
+    "type": "docket_end",
+    "id": "FRI-043",
+    "bay": 0
+   },
+   {
+    "t": 50006,
+    "type": "gate_out",
+    "id": "FRI-036",
+    "turn_min": 15.2
+   },
+   {
+    "t": 50102,
+    "type": "gate_out",
+    "id": "FRI-043",
+    "turn_min": 12.2
+   },
+   {
+    "t": 50353,
+    "type": "gate_in",
+    "id": "FRI-040",
+    "job": "Pickup"
+   },
+   {
+    "t": 50481,
+    "type": "operator_start",
+    "id": "FRI-040",
+    "bay": 0
+   },
+   {
+    "t": 50481,
+    "type": "safeZone_start",
+    "id": "FRI-040",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 50559,
+    "type": "gate_in",
+    "id": "FRI-044",
+    "job": "Delivery"
+   },
+   {
+    "t": 50701,
+    "type": "restrain_start",
+    "id": "FRI-044",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 50733,
+    "type": "safeZone_end",
+    "id": "FRI-040",
+    "bay": 0
+   },
+   {
+    "t": 50733,
+    "type": "restrain_start",
+    "id": "FRI-040",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 50946,
+    "type": "restrain_end",
+    "id": "FRI-044",
+    "bay": 1
+   },
+   {
+    "t": 50946,
+    "type": "operator_start",
+    "id": "FRI-044",
+    "bay": 1
+   },
+   {
+    "t": 50946,
+    "type": "safeZone_start",
+    "id": "FRI-044",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 51109,
+    "type": "restrain_end",
+    "id": "FRI-040",
+    "bay": 0
+   },
+   {
+    "t": 51109,
+    "type": "docket_start",
+    "id": "FRI-040",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 51199,
+    "type": "docket_end",
+    "id": "FRI-040",
+    "bay": 0
+   },
+   {
+    "t": 51222,
+    "type": "gate_in",
+    "id": "FRI-045",
+    "job": "Delivery"
+   },
+   {
+    "t": 51241,
+    "type": "safeZone_end",
+    "id": "FRI-044",
+    "bay": 1
+   },
+   {
+    "t": 51241,
+    "type": "docket_start",
+    "id": "FRI-044",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 51313,
+    "type": "gate_out",
+    "id": "FRI-040",
+    "turn_min": 16.0
+   },
+   {
+    "t": 51331,
+    "type": "docket_end",
+    "id": "FRI-044",
+    "bay": 1
+   },
+   {
+    "t": 51402,
+    "type": "restrain_start",
+    "id": "FRI-045",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 51451,
+    "type": "gate_out",
+    "id": "FRI-044",
+    "turn_min": 14.9
+   },
+   {
+    "t": 51630,
+    "type": "restrain_end",
+    "id": "FRI-045",
+    "bay": 0
+   },
+   {
+    "t": 51630,
+    "type": "operator_start",
+    "id": "FRI-045",
+    "bay": 0
+   },
+   {
+    "t": 51630,
+    "type": "safeZone_start",
+    "id": "FRI-045",
+    "bay": 0,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 51802,
+    "type": "gate_in",
+    "id": "FRI-046",
+    "job": "Delivery"
+   },
+   {
+    "t": 51903,
+    "type": "safeZone_end",
+    "id": "FRI-045",
+    "bay": 0
+   },
+   {
+    "t": 51903,
+    "type": "docket_start",
+    "id": "FRI-045",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 51952,
+    "type": "restrain_start",
+    "id": "FRI-046",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 51993,
+    "type": "docket_end",
+    "id": "FRI-045",
+    "bay": 0
+   },
+   {
+    "t": 52109,
+    "type": "gate_out",
+    "id": "FRI-045",
+    "turn_min": 14.8
+   },
+   {
+    "t": 52291,
+    "type": "restrain_end",
+    "id": "FRI-046",
+    "bay": 1
+   },
+   {
+    "t": 52291,
+    "type": "operator_start",
+    "id": "FRI-046",
+    "bay": 1
+   },
+   {
+    "t": 52291,
+    "type": "safeZone_start",
+    "id": "FRI-046",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 52698,
+    "type": "safeZone_end",
+    "id": "FRI-046",
+    "bay": 1
+   },
+   {
+    "t": 52698,
+    "type": "docket_start",
+    "id": "FRI-046",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 52788,
+    "type": "docket_end",
+    "id": "FRI-046",
+    "bay": 1
+   },
+   {
+    "t": 52895,
+    "type": "gate_out",
+    "id": "FRI-046",
+    "turn_min": 18.2
+   },
+   {
+    "t": 56273,
+    "type": "gate_in",
+    "id": "FRI-047",
+    "job": "Pickup"
+   },
+   {
+    "t": 56414,
+    "type": "operator_start",
+    "id": "FRI-047",
+    "bay": 0
+   },
+   {
+    "t": 56414,
+    "type": "safeZone_start",
+    "id": "FRI-047",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 56573,
+    "type": "safeZone_end",
+    "id": "FRI-047",
+    "bay": 0
+   },
+   {
+    "t": 56573,
+    "type": "restrain_start",
+    "id": "FRI-047",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 56812,
+    "type": "restrain_end",
+    "id": "FRI-047",
+    "bay": 0
+   },
+   {
+    "t": 56812,
+    "type": "docket_start",
+    "id": "FRI-047",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 56902,
+    "type": "docket_end",
+    "id": "FRI-047",
+    "bay": 0
+   },
+   {
+    "t": 56999,
+    "type": "gate_out",
+    "id": "FRI-047",
+    "turn_min": 12.1
+   },
+   {
+    "t": 58543,
+    "type": "gate_in",
+    "id": "FRI-048",
+    "job": "Pickup"
+   },
+   {
+    "t": 58678,
+    "type": "waitStaff_start",
+    "id": "FRI-048",
+    "bay": 0,
+    "why": "Yard staff fetching the asset"
+   },
+   {
+    "t": 58920,
+    "type": "waitStaff_end",
+    "id": "FRI-048",
+    "bay": 0
+   },
+   {
+    "t": 58920,
+    "type": "operator_start",
+    "id": "FRI-048",
+    "bay": 0
+   },
+   {
+    "t": 58920,
+    "type": "safeZone_start",
+    "id": "FRI-048",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 59137,
+    "type": "safeZone_end",
+    "id": "FRI-048",
+    "bay": 0
+   },
+   {
+    "t": 59137,
+    "type": "restrain_start",
+    "id": "FRI-048",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 59382,
+    "type": "gate_in",
+    "id": "FRI-049",
+    "job": "Delivery"
+   },
+   {
+    "t": 59462,
+    "type": "restrain_end",
+    "id": "FRI-048",
+    "bay": 0
+   },
+   {
+    "t": 59462,
+    "type": "docket_start",
+    "id": "FRI-048",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 59501,
+    "type": "gate_in",
+    "id": "FRI-050",
+    "job": "Pickup"
+   },
+   {
+    "t": 59507,
+    "type": "restrain_start",
+    "id": "FRI-049",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 59552,
+    "type": "docket_end",
+    "id": "FRI-048",
+    "bay": 0
+   },
+   {
+    "t": 59589,
+    "type": "restrain_end",
+    "id": "FRI-049",
+    "bay": 1
+   },
+   {
+    "t": 59589,
+    "type": "operator_start",
+    "id": "FRI-049",
+    "bay": 1
+   },
+   {
+    "t": 59589,
+    "type": "safeZone_start",
+    "id": "FRI-049",
+    "bay": 1,
+    "why": "In the safety zone while the operator unloads"
+   },
+   {
+    "t": 59632,
+    "type": "operator_start",
+    "id": "FRI-050",
+    "bay": 2
+   },
+   {
+    "t": 59632,
+    "type": "safeZone_start",
+    "id": "FRI-050",
+    "bay": 2,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 59679,
+    "type": "gate_out",
+    "id": "FRI-048",
+    "turn_min": 18.9
+   },
+   {
+    "t": 59688,
+    "type": "safeZone_end",
+    "id": "FRI-049",
+    "bay": 1
+   },
+   {
+    "t": 59688,
+    "type": "wait_start",
+    "id": "FRI-049",
+    "bay": 1,
+    "why": "Load changed at the last minute"
+   },
+   {
+    "t": 59934,
+    "type": "safeZone_end",
+    "id": "FRI-050",
+    "bay": 2
+   },
+   {
+    "t": 59934,
+    "type": "restrain_start",
+    "id": "FRI-050",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 60387,
+    "type": "restrain_end",
+    "id": "FRI-050",
+    "bay": 2
+   },
+   {
+    "t": 60387,
+    "type": "docket_start",
+    "id": "FRI-050",
+    "bay": 2,
+    "why": null
+   },
+   {
+    "t": 60477,
+    "type": "docket_end",
+    "id": "FRI-050",
+    "bay": 2
+   },
+   {
+    "t": 60587,
+    "type": "gate_out",
+    "id": "FRI-050",
+    "turn_min": 18.1
+   },
+   {
+    "t": 60712,
+    "type": "wait_end",
+    "id": "FRI-049",
+    "bay": 1
+   },
+   {
+    "t": 60712,
+    "type": "docket_start",
+    "id": "FRI-049",
+    "bay": 1,
+    "why": null
+   },
+   {
+    "t": 60802,
+    "type": "docket_end",
+    "id": "FRI-049",
+    "bay": 1
+   },
+   {
+    "t": 60922,
+    "type": "gate_out",
+    "id": "FRI-049",
+    "turn_min": 25.7
+   },
+   {
+    "t": 62452,
+    "type": "gate_in",
+    "id": "FRI-051",
+    "job": "Pickup"
+   },
+   {
+    "t": 62588,
+    "type": "operator_start",
+    "id": "FRI-051",
+    "bay": 0
+   },
+   {
+    "t": 62588,
+    "type": "safeZone_start",
+    "id": "FRI-051",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 62737,
+    "type": "safeZone_end",
+    "id": "FRI-051",
+    "bay": 0
+   },
+   {
+    "t": 62737,
+    "type": "restrain_start",
+    "id": "FRI-051",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 62961,
+    "type": "restrain_end",
+    "id": "FRI-051",
+    "bay": 0
+   },
+   {
+    "t": 62961,
+    "type": "docket_start",
+    "id": "FRI-051",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 63051,
+    "type": "docket_end",
+    "id": "FRI-051",
+    "bay": 0
+   },
+   {
+    "t": 63164,
+    "type": "gate_out",
+    "id": "FRI-051",
+    "turn_min": 11.9
+   },
+   {
+    "t": 64533,
+    "type": "gate_in",
+    "id": "FRI-052",
+    "job": "Pickup"
+   },
+   {
+    "t": 64663,
+    "type": "operator_start",
+    "id": "FRI-052",
+    "bay": 0
+   },
+   {
+    "t": 64663,
+    "type": "safeZone_start",
+    "id": "FRI-052",
+    "bay": 0,
+    "why": "In the safety zone while the operator loads"
+   },
+   {
+    "t": 64830,
+    "type": "safeZone_end",
+    "id": "FRI-052",
+    "bay": 0
+   },
+   {
+    "t": 64830,
+    "type": "restrain_start",
+    "id": "FRI-052",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 65080,
+    "type": "restrain_end",
+    "id": "FRI-052",
+    "bay": 0
+   },
+   {
+    "t": 65080,
+    "type": "docket_start",
+    "id": "FRI-052",
+    "bay": 0,
+    "why": null
+   },
+   {
+    "t": 65170,
+    "type": "docket_end",
+    "id": "FRI-052",
+    "bay": 0
+   },
+   {
+    "t": 65296,
+    "type": "gate_out",
+    "id": "FRI-052",
+    "turn_min": 12.7
+   }
+  ]
+ },
+ {
+  "tool": "search_luez",
+  "input": {
+   "query": "monitoring audit non-compliance feedback"
+  },
+  "output": [
+   {
+    "id": "CM-7",
+    "sec": "Communication",
+    "title": "Monitoring",
+    "text": "Audits, safety walks and hazard inspections check the rules are followed.",
+    "tags": "monitoring audit inspection safety walk",
+    "score": 8.82
+   },
+   {
+    "id": "CM-8",
+    "sec": "Communication",
+    "title": "Non-compliance stops work",
+    "text": "Any breach is reported and addressed, and loading does not continue while it stands.",
+    "tags": "breach non compliance report stop",
+    "score": 8.6
+   },
+   {
+    "id": "CM-9",
+    "sec": "Communication",
+    "title": "Feedback and improvement",
+    "text": "Use incident reports, hazard forms, Take 5s and toolbox talks to improve the system.",
+    "tags": "feedback continuous improvement toolbox take 5 incident",
+    "score": 4.61
+   },
+   {
+    "id": "SZ-7",
+    "sec": "Safety zone",
+    "title": "Fit for purpose",
+    "text": "Make it usable so people stay in it, with things like seating, cover and wind protection.",
+    "tags": "seating cover comfort compliance",
+    "score": 2.9
+   }
+  ]
+ }
+]

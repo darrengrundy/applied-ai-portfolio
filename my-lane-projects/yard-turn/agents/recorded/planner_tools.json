@@ -1,0 +1,967 @@
+[
+ {
+  "tool": "get_bookings",
+  "input": {
+   "day": 4
+  },
+  "output": [
+   {
+    "id": "FRI-001",
+    "booked": "05:14",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Roller",
+    "carrier": "Own fleet",
+    "yard_slot": "Row B-12"
+   },
+   {
+    "id": "FRI-002",
+    "booked": "05:16",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Light tower",
+    "carrier": "Customer",
+    "yard_slot": "Row A-06"
+   },
+   {
+    "id": "FRI-003",
+    "booked": "05:29",
+    "job": "Pickup",
+    "vehicle": "Crane truck",
+    "asset": "Excavator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row B-09"
+   },
+   {
+    "id": "FRI-004",
+    "booked": "05:30",
+    "job": "Delivery",
+    "vehicle": "Crane truck",
+    "asset": "Forklift",
+    "carrier": "Customer",
+    "yard_slot": "Row A-12"
+   },
+   {
+    "id": "FRI-005",
+    "booked": "05:40",
+    "job": "Delivery",
+    "vehicle": "Twin steer",
+    "asset": "Roller",
+    "carrier": "Own fleet",
+    "yard_slot": "Row D-03"
+   },
+   {
+    "id": "FRI-006",
+    "booked": "06:30",
+    "job": "Pickup",
+    "vehicle": "Crane truck",
+    "asset": "Telehandler",
+    "carrier": "Own fleet",
+    "yard_slot": "Row D-08"
+   },
+   {
+    "id": "FRI-007",
+    "booked": "06:52",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Boom lift",
+    "carrier": "Customer",
+    "yard_slot": "Row B-10"
+   },
+   {
+    "id": "FRI-008",
+    "booked": "06:58",
+    "job": "Delivery",
+    "vehicle": "Float",
+    "asset": "Scissor lift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row D-01"
+   },
+   {
+    "id": "FRI-009",
+    "booked": "07:10",
+    "job": "Delivery",
+    "vehicle": "Float",
+    "asset": "Scissor lift",
+    "carrier": "Customer",
+    "yard_slot": "Row D-03"
+   },
+   {
+    "id": "FRI-010",
+    "booked": "07:14",
+    "job": "Pickup",
+    "vehicle": "Twin steer",
+    "asset": "Scissor lift",
+    "carrier": "Customer",
+    "yard_slot": "Row D-14"
+   },
+   {
+    "id": "FRI-011",
+    "booked": "07:15",
+    "job": "Pickup",
+    "vehicle": "Twin steer",
+    "asset": "Scissor lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row C-09"
+   },
+   {
+    "id": "FRI-012",
+    "booked": "07:19",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Roller",
+    "carrier": "Contractor B",
+    "yard_slot": "Row B-01"
+   },
+   {
+    "id": "FRI-013",
+    "booked": "07:22",
+    "job": "Delivery",
+    "vehicle": "Crane truck",
+    "asset": "Telehandler",
+    "carrier": "Contractor A",
+    "yard_slot": "Row B-05"
+   },
+   {
+    "id": "FRI-014",
+    "booked": "07:25",
+    "job": "Pickup",
+    "vehicle": "4\u20136 t tilt tray",
+    "asset": "Boom lift",
+    "carrier": "Customer",
+    "yard_slot": "Row D-08"
+   },
+   {
+    "id": "FRI-015",
+    "booked": "07:28",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row C-06"
+   },
+   {
+    "id": "FRI-016",
+    "booked": "07:38",
+    "job": "Delivery",
+    "vehicle": "Twin steer",
+    "asset": "Scissor lift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row C-02"
+   },
+   {
+    "id": "FRI-017",
+    "booked": "08:18",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Telehandler",
+    "carrier": "Contractor A",
+    "yard_slot": "Row C-13"
+   },
+   {
+    "id": "FRI-018",
+    "booked": "09:20",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Scissor lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-07"
+   },
+   {
+    "id": "FRI-019",
+    "booked": "09:31",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Excavator",
+    "carrier": "Contractor A",
+    "yard_slot": "Row C-12"
+   },
+   {
+    "id": "FRI-020",
+    "booked": "09:37",
+    "job": "Pickup",
+    "vehicle": "Hook lift",
+    "asset": "Scissor lift",
+    "carrier": "Customer",
+    "yard_slot": "Row A-09"
+   },
+   {
+    "id": "FRI-021",
+    "booked": "10:03",
+    "job": "Delivery",
+    "vehicle": "Crane truck",
+    "asset": "Excavator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row B-07"
+   },
+   {
+    "id": "FRI-022",
+    "booked": "10:24",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Excavator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row D-15"
+   },
+   {
+    "id": "FRI-023",
+    "booked": "10:27",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-15"
+   },
+   {
+    "id": "FRI-024",
+    "booked": "10:39",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-05"
+   },
+   {
+    "id": "FRI-025",
+    "booked": "11:11",
+    "job": "Pickup",
+    "vehicle": "Hook lift",
+    "asset": "Generator",
+    "carrier": "Contractor B",
+    "yard_slot": "Row A-04"
+   },
+   {
+    "id": "FRI-026",
+    "booked": "11:35",
+    "job": "Delivery",
+    "vehicle": "Twin steer",
+    "asset": "Forklift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row C-15"
+   },
+   {
+    "id": "FRI-027",
+    "booked": "11:53",
+    "job": "Pickup",
+    "vehicle": "Crane truck",
+    "asset": "Forklift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row B-16"
+   },
+   {
+    "id": "FRI-028",
+    "booked": "11:58",
+    "job": "Pickup",
+    "vehicle": "Twin steer",
+    "asset": "Telehandler",
+    "carrier": "Customer",
+    "yard_slot": "Row B-02"
+   },
+   {
+    "id": "FRI-029",
+    "booked": "12:20",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-06"
+   },
+   {
+    "id": "FRI-030",
+    "booked": "12:24",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Scissor lift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row B-12"
+   },
+   {
+    "id": "FRI-031",
+    "booked": "12:27",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Excavator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row A-16"
+   },
+   {
+    "id": "FRI-032",
+    "booked": "12:34",
+    "job": "Pickup",
+    "vehicle": "Crane truck",
+    "asset": "Light tower",
+    "carrier": "Own fleet",
+    "yard_slot": "Row C-10"
+   },
+   {
+    "id": "FRI-033",
+    "booked": "12:35",
+    "job": "Delivery",
+    "vehicle": "Twin steer",
+    "asset": "Scissor lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-01"
+   },
+   {
+    "id": "FRI-034",
+    "booked": "12:36",
+    "job": "Pickup",
+    "vehicle": "Ute or van",
+    "asset": "Generator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row A-07"
+   },
+   {
+    "id": "FRI-035",
+    "booked": "12:38",
+    "job": "Pickup",
+    "vehicle": "Twin steer",
+    "asset": "Forklift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row D-06"
+   },
+   {
+    "id": "FRI-036",
+    "booked": "12:38",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Excavator",
+    "carrier": "Own fleet",
+    "yard_slot": "Row C-02"
+   },
+   {
+    "id": "FRI-037",
+    "booked": "12:39",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Roller",
+    "carrier": "Own fleet",
+    "yard_slot": "Row C-09"
+   },
+   {
+    "id": "FRI-038",
+    "booked": "12:50",
+    "job": "Delivery",
+    "vehicle": "Twin steer",
+    "asset": "Forklift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row A-04"
+   },
+   {
+    "id": "FRI-039",
+    "booked": "12:53",
+    "job": "Pickup",
+    "vehicle": "4\u20136 t tilt tray",
+    "asset": "Excavator",
+    "carrier": "Customer",
+    "yard_slot": "Row A-13"
+   },
+   {
+    "id": "FRI-040",
+    "booked": "12:59",
+    "job": "Pickup",
+    "vehicle": "4\u20136 t tilt tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row D-12"
+   },
+   {
+    "id": "FRI-041",
+    "booked": "13:08",
+    "job": "Pickup",
+    "vehicle": "Twin steer",
+    "asset": "Forklift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row C-01"
+   },
+   {
+    "id": "FRI-042",
+    "booked": "13:23",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Boom lift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row C-10"
+   },
+   {
+    "id": "FRI-043",
+    "booked": "13:43",
+    "job": "Pickup",
+    "vehicle": "Hook lift",
+    "asset": "Scissor lift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row D-16"
+   },
+   {
+    "id": "FRI-044",
+    "booked": "14:03",
+    "job": "Delivery",
+    "vehicle": "Hook lift",
+    "asset": "Roller",
+    "carrier": "Contractor A",
+    "yard_slot": "Row B-07"
+   },
+   {
+    "id": "FRI-045",
+    "booked": "14:14",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Light tower",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-15"
+   },
+   {
+    "id": "FRI-046",
+    "booked": "14:23",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row B-07"
+   },
+   {
+    "id": "FRI-047",
+    "booked": "15:38",
+    "job": "Pickup",
+    "vehicle": "4\u20136 t tilt tray",
+    "asset": "Generator",
+    "carrier": "Contractor B",
+    "yard_slot": "Row A-04"
+   },
+   {
+    "id": "FRI-048",
+    "booked": "16:16",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Telehandler",
+    "carrier": "Customer",
+    "yard_slot": "Row C-06"
+   },
+   {
+    "id": "FRI-049",
+    "booked": "16:30",
+    "job": "Delivery",
+    "vehicle": "Bogie tray",
+    "asset": "Boom lift",
+    "carrier": "Contractor A",
+    "yard_slot": "Row A-14"
+   },
+   {
+    "id": "FRI-050",
+    "booked": "16:32",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Telehandler",
+    "carrier": "Contractor A",
+    "yard_slot": "Row B-04"
+   },
+   {
+    "id": "FRI-051",
+    "booked": "17:21",
+    "job": "Pickup",
+    "vehicle": "Float",
+    "asset": "Boom lift",
+    "carrier": "Contractor B",
+    "yard_slot": "Row B-11"
+   },
+   {
+    "id": "FRI-052",
+    "booked": "17:56",
+    "job": "Pickup",
+    "vehicle": "Bogie tray",
+    "asset": "Scissor lift",
+    "carrier": "Own fleet",
+    "yard_slot": "Row D-03"
+   }
+  ]
+ },
+ {
+  "tool": "get_asset_status",
+  "input": {
+   "day": 4
+  },
+  "output": [
+   {
+    "id": "FRI-001",
+    "asset": "Roller",
+    "known_tonight": true,
+    "flags": [
+     "needs fuel"
+    ]
+   },
+   {
+    "id": "FRI-003",
+    "asset": "Excavator",
+    "known_tonight": false,
+    "flags": []
+   },
+   {
+    "id": "FRI-006",
+    "asset": "Telehandler",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-007",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-010",
+    "asset": "Scissor lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-011",
+    "asset": "Scissor lift",
+    "known_tonight": true,
+    "flags": [
+     "check before staging (wash bay or battery)"
+    ]
+   },
+   {
+    "id": "FRI-014",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-015",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": [
+     "check before staging (wash bay or battery)"
+    ]
+   },
+   {
+    "id": "FRI-019",
+    "asset": "Excavator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-020",
+    "asset": "Scissor lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-022",
+    "asset": "Excavator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-023",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-024",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-025",
+    "asset": "Generator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-027",
+    "asset": "Forklift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-028",
+    "asset": "Telehandler",
+    "known_tonight": true,
+    "flags": [
+     "needs fuel"
+    ]
+   },
+   {
+    "id": "FRI-031",
+    "asset": "Excavator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-032",
+    "asset": "Light tower",
+    "known_tonight": true,
+    "flags": [
+     "check before staging (wash bay or battery)"
+    ]
+   },
+   {
+    "id": "FRI-034",
+    "asset": "Generator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-035",
+    "asset": "Forklift",
+    "known_tonight": true,
+    "flags": [
+     "check before staging (wash bay or battery)"
+    ]
+   },
+   {
+    "id": "FRI-036",
+    "asset": "Excavator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-037",
+    "asset": "Roller",
+    "known_tonight": false,
+    "flags": []
+   },
+   {
+    "id": "FRI-039",
+    "asset": "Excavator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-040",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": [
+     "needs fuel"
+    ]
+   },
+   {
+    "id": "FRI-041",
+    "asset": "Forklift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-042",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-043",
+    "asset": "Scissor lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-047",
+    "asset": "Generator",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-048",
+    "asset": "Telehandler",
+    "known_tonight": false,
+    "flags": []
+   },
+   {
+    "id": "FRI-050",
+    "asset": "Telehandler",
+    "known_tonight": true,
+    "flags": [
+     "needs fuel"
+    ]
+   },
+   {
+    "id": "FRI-051",
+    "asset": "Boom lift",
+    "known_tonight": true,
+    "flags": []
+   },
+   {
+    "id": "FRI-052",
+    "asset": "Scissor lift",
+    "known_tonight": true,
+    "flags": [
+     "needs fuel"
+    ]
+   }
+  ]
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "yard_staff": 1,
+   "pre_staged": 80
+  },
+  "output": {
+   "options": {
+    "mode": "B",
+    "yard_staff": 1,
+    "pre_staged": 80,
+    "offer_later_slots": false
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 21.8,
+    "p50": 18.6,
+    "p90": 39.1,
+    "max": 70.5,
+    "pickup": 23.8,
+    "delivery": 18.4,
+    "footMin": 0,
+    "exclusionMin": 0,
+    "truckHours": 18.9,
+    "held": 7,
+    "staffHours": 5.6
+   },
+   "peak_on_site": {
+    "time": "12:55",
+    "trucks": 8
+   },
+   "max_gate_queue": 3,
+   "drivers_waiting_for_operator": 26,
+   "driver_minutes_in_exclusion_zones": 0
+  }
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "yard_staff": 2,
+   "pre_staged": 80
+  },
+  "output": {
+   "options": {
+    "mode": "B",
+    "yard_staff": 2,
+    "pre_staged": 80,
+    "offer_later_slots": false
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 15.9,
+    "p50": 14.8,
+    "p90": 21.9,
+    "max": 40,
+    "pickup": 17.2,
+    "delivery": 13.7,
+    "footMin": 0,
+    "exclusionMin": 0,
+    "truckHours": 13.8,
+    "held": 2,
+    "staffHours": 5.6
+   },
+   "peak_on_site": {
+    "time": "12:40",
+    "trucks": 7
+   },
+   "max_gate_queue": 2,
+   "drivers_waiting_for_operator": 10,
+   "driver_minutes_in_exclusion_zones": 0
+  }
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "yard_staff": 3,
+   "pre_staged": 80
+  },
+  "output": {
+   "options": {
+    "mode": "B",
+    "yard_staff": 3,
+    "pre_staged": 80,
+    "offer_later_slots": false
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 15.3,
+    "p50": 14.2,
+    "p90": 21.6,
+    "max": 32.1,
+    "pickup": 16.6,
+    "delivery": 13.3,
+    "footMin": 0,
+    "exclusionMin": 0,
+    "truckHours": 13.3,
+    "held": 1,
+    "staffHours": 5.6
+   },
+   "peak_on_site": {
+    "time": "12:40",
+    "trucks": 7
+   },
+   "max_gate_queue": 1,
+   "drivers_waiting_for_operator": 2,
+   "driver_minutes_in_exclusion_zones": 0
+  }
+ },
+ {
+  "tool": "run_twin",
+  "input": {
+   "day": 4,
+   "yard_staff": 2,
+   "pre_staged": 80,
+   "offer_later_slots": true
+  },
+  "output": {
+   "options": {
+    "mode": "B",
+    "yard_staff": 2,
+    "pre_staged": 80,
+    "offer_later_slots": true
+   },
+   "kpis": {
+    "n": 52,
+    "mean": 15.5,
+    "p50": 14.4,
+    "p90": 21.6,
+    "max": 29.2,
+    "pickup": 16.6,
+    "delivery": 13.7,
+    "footMin": 0,
+    "exclusionMin": 0,
+    "truckHours": 13.4,
+    "held": 0,
+    "staffHours": 5.6
+   },
+   "peak_on_site": {
+    "time": "07:25",
+    "trucks": 5
+   },
+   "max_gate_queue": 0,
+   "drivers_waiting_for_operator": 7,
+   "driver_minutes_in_exclusion_zones": 0,
+   "moved_bookings": [
+    {
+     "id": "FRI-001",
+     "from": "05:14",
+     "to": "06:14"
+    },
+    {
+     "id": "FRI-005",
+     "from": "05:40",
+     "to": "06:40"
+    },
+    {
+     "id": "FRI-029",
+     "from": "12:20",
+     "to": "13:20"
+    },
+    {
+     "id": "FRI-030",
+     "from": "12:24",
+     "to": "13:24"
+    },
+    {
+     "id": "FRI-034",
+     "from": "12:36",
+     "to": "13:36"
+    },
+    {
+     "id": "FRI-035",
+     "from": "12:38",
+     "to": "13:38"
+    },
+    {
+     "id": "FRI-036",
+     "from": "12:38",
+     "to": "13:38"
+    },
+    {
+     "id": "FRI-040",
+     "from": "12:59",
+     "to": "13:59"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "search_luez",
+  "input": {
+   "query": "driver safety zone while plant loads, operator view"
+  },
+  "output": [
+   {
+    "id": "SZ-5",
+    "sec": "Safety zone",
+    "title": "Within the operator's view",
+    "text": "Place the safety zone so the operator can keep visual contact while operating.",
+    "tags": "location visual contact operator view",
+    "score": 10.63
+   },
+   {
+    "id": "4.2-2",
+    "sec": "4.2 System control",
+    "title": "Driver safety zones",
+    "text": "Provide driver safety zones out of the line of fire, where the operator can keep the driver in view and the driver can watch the loading.",
+    "tags": "driver safety zone line of fire surveillance watch loading",
+    "score": 9.15
+   },
+   {
+    "id": "SZ-9",
+    "sec": "Safety zone",
+    "title": "Temporary safety zones",
+    "text": "At irregular sites, the driver and operator agree a temporary safety zone with the same controls before loading starts.",
+    "tags": "temporary adhoc site agree before loading",
+    "score": 5.66
+   },
+   {
+    "id": "EZ-8i",
+    "sec": "Exclusion zone rules",
+    "title": "Only the operator inside",
+    "text": "Nobody except the loading operator is inside the zone while loading or unloading.",
+    "tags": "only operator inside zone during loading nobody",
+    "score": 5.32
+   }
+  ]
+ },
+ {
+  "tool": "search_luez",
+  "input": {
+   "query": "enter exclusion zone to restrain, machinery stationary, operator approval"
+  },
+  "output": [
+   {
+    "id": "EZ-8v",
+    "sec": "Exclusion zone rules",
+    "title": "Plant stationary before entry",
+    "text": "Before anyone enters or leaves, the load and machinery must be stationary.",
+    "tags": "stationary machinery stopped before entry restrain chains chain chain the load go back in re-enter",
+    "score": 13.98
+   },
+   {
+    "id": "EZ-6",
+    "sec": "Exclusion zone",
+    "title": "Entry needs operator approval",
+    "text": "The operator controls the zone. People enter or leave only with the operator's prior approval, under clear zone rules.",
+    "tags": "access exit entry approval operator rules go back in re-enter",
+    "score": 10.19
+   },
+   {
+    "id": "4.2-1",
+    "sec": "4.2 System control",
+    "title": "Exclusion zones for equipment only",
+    "text": "Mark out pedestrian exclusion zones that only the loading equipment uses, demarcated to suit the loading environment.",
+    "tags": "exclusion zone designated demarcated equipment only",
+    "score": 6.56
+   },
+   {
+    "id": "EZ-7",
+    "sec": "Exclusion zone",
+    "title": "Physical barriers work best",
+    "text": "Fences, barriers, bollards, gates, chains or tape are the most effective way to mark an exclusion zone.",
+    "tags": "barriers fence bollard gate chain tape delineation",
+    "score": 4.94
+   }
+  ]
+ }
+]

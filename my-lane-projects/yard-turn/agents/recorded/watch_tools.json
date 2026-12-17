@@ -1,0 +1,441 @@
+[
+ {
+  "tool": "detect",
+  "input": {
+   "day": 4,
+   "mode": "A"
+  },
+  "output": [
+   {
+    "t": 19008,
+    "kind": "luez_breach",
+    "id": "FRI-001",
+    "bay": 1,
+    "fact": "FRI-001 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 19911,
+    "kind": "luez_breach",
+    "id": "FRI-003",
+    "bay": 3,
+    "fact": "FRI-003 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 23553,
+    "kind": "luez_breach",
+    "id": "FRI-006",
+    "bay": 1,
+    "fact": "FRI-006 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 24862,
+    "kind": "luez_breach",
+    "id": "FRI-007",
+    "bay": 2,
+    "fact": "FRI-007 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 26216,
+    "kind": "luez_breach",
+    "id": "FRI-010",
+    "bay": 4,
+    "fact": "FRI-010 driver walked into the plant yard exclusion zone from bay 4"
+   },
+   {
+    "t": 26301,
+    "kind": "luez_breach",
+    "id": "FRI-011",
+    "bay": 5,
+    "fact": "FRI-011 driver walked into the plant yard exclusion zone from bay 5"
+   },
+   {
+    "t": 26400,
+    "kind": "bays_full",
+    "fact": "6 bays occupied; next arrivals will wait at the gate"
+   },
+   {
+    "t": 26687,
+    "kind": "asset_not_ready",
+    "id": "FRI-011",
+    "bay": 5,
+    "min": 7,
+    "fact": "FRI-011 Scissor lift is still at the wash bay; the truck is waiting at bay 5"
+   },
+   {
+    "t": 27023,
+    "kind": "gate_queue",
+    "id": "FRI-014",
+    "min": 13,
+    "fact": "FRI-014 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 27209,
+    "kind": "gate_queue",
+    "id": "FRI-015",
+    "min": 14,
+    "fact": "FRI-015 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 27729,
+    "kind": "luez_breach",
+    "id": "FRI-014",
+    "bay": 2,
+    "fact": "FRI-014 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 27787,
+    "kind": "gate_queue",
+    "id": "FRI-016",
+    "min": 6,
+    "fact": "FRI-016 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 27914,
+    "kind": "luez_breach",
+    "id": "FRI-015",
+    "bay": 1,
+    "fact": "FRI-015 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 28102,
+    "kind": "asset_not_ready",
+    "id": "FRI-015",
+    "bay": 1,
+    "min": 10,
+    "fact": "FRI-015 Boom lift is still at the wash bay; the truck is waiting at bay 1"
+   },
+   {
+    "t": 34447,
+    "kind": "luez_breach",
+    "id": "FRI-019",
+    "bay": 2,
+    "fact": "FRI-019 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 34767,
+    "kind": "luez_breach",
+    "id": "FRI-020",
+    "bay": 3,
+    "fact": "FRI-020 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 37636,
+    "kind": "luez_breach",
+    "id": "FRI-022",
+    "bay": 2,
+    "fact": "FRI-022 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 37855,
+    "kind": "luez_breach",
+    "id": "FRI-023",
+    "bay": 1,
+    "fact": "FRI-023 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 38523,
+    "kind": "luez_breach",
+    "id": "FRI-024",
+    "bay": 3,
+    "fact": "FRI-024 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 40439,
+    "kind": "luez_breach",
+    "id": "FRI-025",
+    "bay": 1,
+    "fact": "FRI-025 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 43000,
+    "kind": "luez_breach",
+    "id": "FRI-027",
+    "bay": 1,
+    "fact": "FRI-027 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 43235,
+    "kind": "luez_breach",
+    "id": "FRI-028",
+    "bay": 3,
+    "fact": "FRI-028 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 45007,
+    "kind": "luez_breach",
+    "id": "FRI-031",
+    "bay": 4,
+    "fact": "FRI-031 driver walked into the plant yard exclusion zone from bay 4"
+   },
+   {
+    "t": 45408,
+    "kind": "luez_breach",
+    "id": "FRI-032",
+    "bay": 5,
+    "fact": "FRI-032 driver walked into the plant yard exclusion zone from bay 5"
+   },
+   {
+    "t": 45632,
+    "kind": "luez_breach",
+    "id": "FRI-034",
+    "bay": 3,
+    "fact": "FRI-034 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 45782,
+    "kind": "asset_not_ready",
+    "id": "FRI-032",
+    "bay": 5,
+    "min": 18,
+    "fact": "FRI-032 Light tower is still at the wash bay; the truck is waiting at bay 5"
+   },
+   {
+    "t": 45796,
+    "kind": "gate_queue",
+    "id": "FRI-036",
+    "min": 10,
+    "fact": "FRI-036 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 45836,
+    "kind": "gate_queue",
+    "id": "FRI-037",
+    "min": 22,
+    "fact": "FRI-037 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 45957,
+    "kind": "luez_breach",
+    "id": "FRI-035",
+    "bay": 2,
+    "fact": "FRI-035 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 46332,
+    "kind": "luez_breach",
+    "id": "FRI-036",
+    "bay": 1,
+    "fact": "FRI-036 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 46504,
+    "kind": "gate_queue",
+    "id": "FRI-038",
+    "min": 15,
+    "fact": "FRI-038 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 46701,
+    "kind": "gate_queue",
+    "id": "FRI-039",
+    "min": 14,
+    "fact": "FRI-039 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 47053,
+    "kind": "gate_queue",
+    "id": "FRI-040",
+    "min": 19,
+    "fact": "FRI-040 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 47088,
+    "kind": "luez_breach",
+    "id": "FRI-037",
+    "bay": 6,
+    "fact": "FRI-037 driver walked into the plant yard exclusion zone from bay 6"
+   },
+   {
+    "t": 47458,
+    "kind": "luez_breach",
+    "id": "FRI-039",
+    "bay": 4,
+    "fact": "FRI-039 driver walked into the plant yard exclusion zone from bay 4"
+   },
+   {
+    "t": 47551,
+    "kind": "gate_queue",
+    "id": "FRI-041",
+    "min": 14,
+    "fact": "FRI-041 has waited 5 min at the gate; all 6 bays are busy"
+   },
+   {
+    "t": 48038,
+    "kind": "luez_breach",
+    "id": "FRI-040",
+    "bay": 5,
+    "fact": "FRI-040 driver walked into the plant yard exclusion zone from bay 5"
+   },
+   {
+    "t": 48269,
+    "kind": "luez_breach",
+    "id": "FRI-041",
+    "bay": 1,
+    "fact": "FRI-041 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 48401,
+    "kind": "luez_breach",
+    "id": "FRI-042",
+    "bay": 3,
+    "fact": "FRI-042 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 49592,
+    "kind": "luez_breach",
+    "id": "FRI-043",
+    "bay": 2,
+    "fact": "FRI-043 driver walked into the plant yard exclusion zone from bay 2"
+   },
+   {
+    "t": 56444,
+    "kind": "luez_breach",
+    "id": "FRI-047",
+    "bay": 1,
+    "fact": "FRI-047 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 58708,
+    "kind": "luez_breach",
+    "id": "FRI-048",
+    "bay": 1,
+    "fact": "FRI-048 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 59662,
+    "kind": "luez_breach",
+    "id": "FRI-050",
+    "bay": 3,
+    "fact": "FRI-050 driver walked into the plant yard exclusion zone from bay 3"
+   },
+   {
+    "t": 60055,
+    "kind": "load_changed",
+    "id": "FRI-049",
+    "bay": 2,
+    "min": 17,
+    "fact": "FRI-049 load changed at the last minute at bay 2"
+   },
+   {
+    "t": 62618,
+    "kind": "luez_breach",
+    "id": "FRI-051",
+    "bay": 1,
+    "fact": "FRI-051 driver walked into the plant yard exclusion zone from bay 1"
+   },
+   {
+    "t": 64693,
+    "kind": "luez_breach",
+    "id": "FRI-052",
+    "bay": 1,
+    "fact": "FRI-052 driver walked into the plant yard exclusion zone from bay 1"
+   }
+  ]
+ },
+ {
+  "tool": "detect",
+  "input": {
+   "day": 4,
+   "mode": "B",
+   "offer_later_slots": true
+  },
+  "output": [
+   {
+    "t": 45378,
+    "kind": "asset_not_ready",
+    "id": "FRI-032",
+    "bay": 2,
+    "min": 13,
+    "fact": "FRI-032 Light tower is still at the wash bay; the truck is waiting at bay 2"
+   },
+   {
+    "t": 59688,
+    "kind": "load_changed",
+    "id": "FRI-049",
+    "bay": 2,
+    "min": 17,
+    "fact": "FRI-049 load changed at the last minute at bay 2"
+   }
+  ]
+ },
+ {
+  "tool": "search_luez",
+  "input": {
+   "query": "person leaves safety zone, loading stops"
+  },
+  "output": [
+   {
+    "id": "SZ-8",
+    "sec": "Safety zone",
+    "title": "Eye contact and leaving",
+    "text": "Eye contact with the operator is kept at all times. Leaving needs the operator's approval. If someone leaves without it, loading stops until they are back or located.",
+    "tags": "eye contact leave approval stop loading cease",
+    "score": 5.18
+   },
+   {
+    "id": "4-P2",
+    "sec": "4 Principles",
+    "title": "Operator has authority",
+    "text": "The person operating the loading equipment has authority over the area where loading or unloading is happening.",
+    "tags": "authority operator control area",
+    "score": 4.48
+   },
+   {
+    "id": "SZ-9",
+    "sec": "Safety zone",
+    "title": "Temporary safety zones",
+    "text": "At irregular sites, the driver and operator agree a temporary safety zone with the same controls before loading starts.",
+    "tags": "temporary adhoc site agree before loading",
+    "score": 4.03
+   },
+   {
+    "id": "SZ-1",
+    "sec": "Safety zone",
+    "title": "What a safety zone is",
+    "text": "A safety zone is an area with no interaction between equipment and people.",
+    "tags": "safety zone definition no interaction",
+    "score": 3.98
+   }
+  ]
+ },
+ {
+  "tool": "search_luez",
+  "input": {
+   "query": "only operator inside exclusion zone during loading"
+  },
+  "output": [
+   {
+    "id": "EZ-8i",
+    "sec": "Exclusion zone rules",
+    "title": "Only the operator inside",
+    "text": "Nobody except the loading operator is inside the zone while loading or unloading.",
+    "tags": "only operator inside zone during loading nobody",
+    "score": 13.29
+   },
+   {
+    "id": "4.2-1",
+    "sec": "4.2 System control",
+    "title": "Exclusion zones for equipment only",
+    "text": "Mark out pedestrian exclusion zones that only the loading equipment uses, demarcated to suit the loading environment.",
+    "tags": "exclusion zone designated demarcated equipment only",
+    "score": 9.31
+   },
+   {
+    "id": "CM-6",
+    "sec": "Communication",
+    "title": "Operator leadership",
+    "text": "The operator leads the loading process through their actions, not only managers.",
+    "tags": "leadership operator",
+    "score": 4.95
+   },
+   {
+    "id": "SZ-2",
+    "sec": "Safety zone",
+    "title": "Green means safe",
+    "text": "Green is the standard colour for the safety zone during loading and unloading.",
+    "tags": "colour green safe zone",
+    "score": 4.88
+   }
+  ]
+ }
+]
