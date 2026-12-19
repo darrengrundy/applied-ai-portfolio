@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 11 of 30 labs run hands-on in my own subscription (37%; includes lab 2.6 Agent Framework adaptation) · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 20 of 30 labs run hands-on in my own subscription (67%; includes lab 2.6 Agent Framework adaptation) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -55,8 +55,8 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | 2.4 | [Build knowledge-enhanced AI agents with Foundry IQ](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/04-integrate-agent-with-foundry-iq.html) | 2026-12-11 (own subscription) | [Complete - lab evidence](2-4-foundry-iq-product-agent/) · Curriculum overlap - DAX #9 | Agent grounded on Chain of Responsibility (CoR) guidance documents |
 | 2.5 | [Integrate your agent with Microsoft 365](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/05a-m365-teams-integration.html) | | Pending - agent grounded and tested; Teams publishing blocked because Teams is not provisioned in personal tenant | Transport-desk agent published to Teams |
 | 2.6 | [Build agent-driven workflows using Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/06-build-workflow-ms-foundry.html) | 2026-12-11 (own subscription; Agent Framework adaptation) | [Complete - adapted lab evidence](2-6-agent-framework-workflow/) · Visual builder retired; curriculum overlap - DAX #10 | Freight-invoice approval workflow with a human approval step |
-| 2.7 | [Develop an AI agent with Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/07-agent-framework.html) | | Planned | Carrier performance agent built with the Agent Framework SDK |
-| 2.8 | [Orchestrate a multi-agent solution using Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/08-agent-framework-multi-agents.html) | | Related work - verify | Builds on the [CoR multi-agent prototype](../../my-lane-projects/transport-cor-multi-agent/) |
+| 2.7 | [Develop an AI agent with Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/07-agent-framework.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](2-7-agent-framework-expense-agent/) | Carrier performance agent built with the Agent Framework SDK |
+| 2.8 | [Orchestrate a multi-agent solution using Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/08-agent-framework-multi-agents.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](2-8-multi-agent-feedback-triage/) · A2A extension (2.9) not run | Builds on the [CoR multi-agent prototype](../../my-lane-projects/transport-cor-multi-agent/) |
 | 2.9 | [Discover Azure AI Agents with A2A](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/09-multi-remote-agents-with-a2a.html) | | Planned | Shipper agent negotiating a booking with a remote carrier agent |
 
 ## 3. Develop natural language solutions in Azure
@@ -65,13 +65,13 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 
 | # | Exercise | Lab run | Portfolio status | Supply-chain adaptation |
 |---:|---|---|---|---|
-| 3.1 | [Analyze text with Azure Language in Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/01-analyze-text.html) | | Related work - verify | Sentiment and entity extraction on customer delivery feedback |
-| 3.2 | [Develop a text analysis agent with the Azure Language MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/02-language-agent.html) | | Planned | Agent that triages incoming carrier and customer emails |
-| 3.3 | [Develop a speech-capable generative AI application](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/03-gen-ai-speech.html) | | Related work - verify | Voice notes from drivers summarised into incident reports |
-| 3.4 | [Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/04-azure-speech.html) | | Related work - verify | Spoken delivery status read-outs for warehouse staff |
-| 3.5 | [Develop a speech agent with the Azure Speech MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/05-azure-speech-mcp.html) | | Planned | Hands-free speech agent for drivers to log delays |
-| 3.6 | [Develop an Azure Speech Voice Live Agent in Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/06-voice-live-agent.html) | | Planned | Real-time voice dispatch assistant |
-| 3.7 | [Translate text and speech with Microsoft Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/07-translation.html) | | [Shared evidence - DAX #8](../ai-engineering-bootcamp/08-translate-text-and-speech/) | Translated safety briefings for a multilingual driver workforce |
+| 3.1 | [Analyze text with Azure Language in Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/01-analyze-text.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-1-analyze-text/) | Sentiment and entity extraction on customer delivery feedback |
+| 3.2 | [Develop a text analysis agent with the Azure Language MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/02-language-agent.html) | 2026-12-19 (own subscription; partly run) | Partly run - agent and Language MCP connection created and direct MCP call succeeded; agent tool calls fail with HTTP 400 tool_user_error, cause unresolved | Agent that triages incoming carrier and customer emails |
+| 3.3 | [Develop a speech-capable generative AI application](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/03-gen-ai-speech.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-3-generative-ai-speech/) | Voice notes from drivers summarised into incident reports |
+| 3.4 | [Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/04-azure-speech.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-4-azure-speech-voicemail/) | Spoken delivery status read-outs for warehouse staff |
+| 3.5 | [Develop a speech agent with the Azure Speech MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/05-azure-speech-mcp.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-5-speech-mcp-agent/) | Hands-free speech agent for drivers to log delays |
+| 3.6 | [Develop an Azure Speech Voice Live Agent in Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/06-voice-live-agent.html) | 2026-12-19 (own subscription) | [Complete (core) - lab evidence](3-6-voice-live-agent/) | Real-time voice dispatch assistant |
+| 3.7 | [Translate text and speech with Microsoft Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/07-translation.html) | 2026-12-19 (own subscription) | [Complete (core) - lab evidence](3-7-translate-text-speech/) · [Shared evidence - DAX #8](../ai-engineering-bootcamp/08-translate-text-and-speech/) | Translated safety briefings for a multilingual driver workforce |
 
 ## 4. Extract insights from visual data on Azure
 
@@ -79,7 +79,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 
 | # | Exercise | Lab run | Portfolio status | Supply-chain adaptation |
 |---:|---|---|---|---|
-| 4.1 | [Develop a vision-enabled generative AI application](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/01-gen-ai-vision.html) | | Planned | Load photos checked for damage and unsafe load restraint |
+| 4.1 | [Develop a vision-enabled generative AI application](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/01-gen-ai-vision.html) | 2026-12-19 (own subscription) | [Complete (core) - lab evidence](4-1-vision-chat-app/) | Load photos checked for damage and unsafe load restraint |
 | 4.2 | [Generate images with AI](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/02-generate-image.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](4-2-generate-images-with-ai/) · [Shared evidence - DAX #7](../ai-engineering-bootcamp/07-generate-images-with-ai/) | Visual safety signage and training illustrations |
 | 4.3 | [Generate videos with Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/03-generate-video.html) | | Planned | Short safety-induction clip (watch the cost of video generation) |
 | 4.4 | [Analyze images with Content Understanding](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/04-content-understanding.html) | | Planned | Proof-of-delivery photo analysis |
