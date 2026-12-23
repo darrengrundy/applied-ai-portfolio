@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 21 of 30 labs run hands-on in my own subscription (70%; includes adapted labs 2.6 and 4.3) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 22 of 30 labs run hands-on in my own subscription (73%; includes adapted labs 2.6 and 4.3) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -82,7 +82,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | 4.1 | [Develop a vision-enabled generative AI application](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/01-gen-ai-vision.html) | 2026-12-19 (own subscription) | [Complete (core) - lab evidence](4-1-vision-chat-app/) | Load photos checked for damage and unsafe load restraint |
 | 4.2 | [Generate images with AI](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/02-generate-image.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](4-2-generate-images-with-ai/) · [Shared evidence - DAX #7](../ai-engineering-bootcamp/07-generate-images-with-ai/) | Visual safety signage and training illustrations |
 | 4.3 | [Generate videos with Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/03-generate-video.html) | 2026-12-19 (own subscription; fal MiniMax adaptation) | [Complete (adapted) - lab evidence](4-3-generate-video/) · Sora 2 retired; remix not available | Short safety-induction clip (watch the cost of video generation) |
-| 4.4 | [Analyze images with Content Understanding](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/04-content-understanding.html) | | Planned | Proof-of-delivery photo analysis |
+| 4.4 | [Analyze images with Content Understanding](https://microsoftlearning.github.io/mslearn-ai-vision/Instructions/Exercises/04-content-understanding.html) | 2026-12-24 (own subscription) | [Complete - lab evidence](4-4-content-understanding-images/) | Proof-of-delivery photo analysis |
 | 4.5 | [Create a multimodal analysis solution with Azure Content Understanding](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/01-content-understanding.html) | | Planned | Consignment notes, PODs and delivery photos analysed together |
 | 4.6 | [Create an Azure Content Understanding client application](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/02-content-understanding-api.html) | | Related work - verify | Client app extracting fields from carrier documents |
 | 4.7 | [Extract data with Azure Document Intelligence](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/03-document-intelligence.html) | | Related work - verify | Freight-invoice extraction for cost auditing |
