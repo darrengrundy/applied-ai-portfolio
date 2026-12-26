@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 26 of 30 labs run hands-on in my own subscription (87%; includes adapted labs 2.6, 4.3, 4.7 and 4.8) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 27 of 30 labs run hands-on in my own subscription (90%; includes adapted labs 2.6, 4.3, 4.7 and 4.8) · partly run: 1.5, 2.5 · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -66,7 +66,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | # | Exercise | Lab run | Portfolio status | Supply-chain adaptation |
 |---:|---|---|---|---|
 | 3.1 | [Analyze text with Azure Language in Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/01-analyze-text.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-1-analyze-text/) | Sentiment and entity extraction on customer delivery feedback |
-| 3.2 | [Develop a text analysis agent with the Azure Language MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/02-language-agent.html) | 2026-12-19 (own subscription; partly run) | Partly run - agent and Language MCP connection created and direct MCP call succeeded; agent tool calls fail with HTTP 400 tool_user_error, cause unresolved | Agent that triages incoming carrier and customer emails |
+| 3.2 | [Develop a text analysis agent with the Azure Language MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/02-language-agent.html) | 2026-12-19, completed 2026-12-26 (own subscription) | [Complete - lab evidence](3-2-language-mcp-agent/) · per-call tool approval | Agent that triages incoming carrier and customer emails |
 | 3.3 | [Develop a speech-capable generative AI application](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/03-gen-ai-speech.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-3-generative-ai-speech/) | Voice notes from drivers summarised into incident reports |
 | 3.4 | [Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/04-azure-speech.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-4-azure-speech-voicemail/) | Spoken delivery status read-outs for warehouse staff |
 | 3.5 | [Develop a speech agent with the Azure Speech MCP server](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/05-azure-speech-mcp.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](3-5-speech-mcp-agent/) | Hands-free speech agent for drivers to log delays |
