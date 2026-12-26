@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 27 of 30 labs run hands-on in my own subscription (90%; includes adapted labs 2.6, 4.3, 4.7 and 4.8) · partly run: 1.5, 2.5 · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 28 of 30 labs run hands-on in my own subscription (93%; includes adapted labs 2.6, 4.3, 4.7 and 4.8) · partly run: 1.5, 2.5 · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -57,7 +57,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | 2.6 | [Build agent-driven workflows using Microsoft Foundry](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/06-build-workflow-ms-foundry.html) | 2026-12-11 (own subscription; Agent Framework adaptation) | [Complete - adapted lab evidence](2-6-agent-framework-workflow/) · Visual builder retired; curriculum overlap - DAX #10 | Freight-invoice approval workflow with a human approval step |
 | 2.7 | [Develop an AI agent with Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/07-agent-framework.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](2-7-agent-framework-expense-agent/) | Carrier performance agent built with the Agent Framework SDK |
 | 2.8 | [Orchestrate a multi-agent solution using Microsoft Agent Framework](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/08-agent-framework-multi-agents.html) | 2026-12-19 (own subscription) | [Complete - lab evidence](2-8-multi-agent-feedback-triage/) · A2A extension (2.9) not run | Builds on the [CoR multi-agent prototype](../../my-lane-projects/transport-cor-multi-agent/) |
-| 2.9 | [Discover Azure AI Agents with A2A](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/09-multi-remote-agents-with-a2a.html) | | Planned | Shipper agent negotiating a booking with a remote carrier agent |
+| 2.9 | [Discover Azure AI Agents with A2A](https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/09-multi-remote-agents-with-a2a.html) | 2026-12-26 (own subscription) | [Complete - lab evidence](2-9-a2a-remote-agents/) | Shipper agent negotiating a booking with a remote carrier agent |
 
 ## 3. Develop natural language solutions in Azure
 
