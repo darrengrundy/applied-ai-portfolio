@@ -1,0 +1,44 @@
+{
+  "run_date": "2026-12-26",
+  "search_tier": "free",
+  "semantic_ranking": false,
+  "indexer": {
+    "status": "success",
+    "itemsProcessed": 6,
+    "itemsFailed": 0
+  },
+  "warnings": [
+    "ImageAction is set on the indexer and will incur an additional charge for image extraction."
+  ],
+  "queries": [
+    {
+      "query": "*",
+      "filter": null,
+      "count": 6
+    },
+    {
+      "query": "New York",
+      "filter": null,
+      "count": 3
+    },
+    {
+      "query": "New York",
+      "filter": "metadata_storage_size lt 380000",
+      "count": 1
+    },
+    {
+      "query": "London",
+      "filter": null,
+      "count": 2
+    },
+    {
+      "query": "flights",
+      "filter": null,
+      "count": 1
+    }
+  ],
+  "enrichment_checks": {
+    "locations_populated": true,
+    "key_phrases_populated": true
+  }
+}

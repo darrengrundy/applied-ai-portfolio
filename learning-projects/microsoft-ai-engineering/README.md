@@ -4,7 +4,7 @@ This tracker covers the **30 practical exercises** retained for Microsoft course
 
 The exercise names and numbering follow the local AI-103 course pack retained in August 2026. Microsoft updates its live exercise catalogues over time, so the linked catalogues may not always contain the same historical set or wording.
 
-**Progress:** 25 of 30 labs run hands-on in my own subscription (83%; includes adapted labs 2.6, 4.3 and 4.7) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
+**Progress:** 26 of 30 labs run hands-on in my own subscription (87%; includes adapted labs 2.6, 4.3, 4.7 and 4.8) · partly run: 1.5, 2.5, 3.2 · module quizzes completed: Prepare for Azure AI development (score pending)
 
 ## How labs are run
 
@@ -86,7 +86,7 @@ The exercise names and numbering follow the local AI-103 course pack retained in
 | 4.5 | [Create a multimodal analysis solution with Azure Content Understanding](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/01-content-understanding.html) | 2026-12-24 (own subscription) | [Complete - lab evidence](4-5-content-understanding-multimodal/) | Consignment notes, PODs and delivery photos analysed together |
 | 4.6 | [Create an Azure Content Understanding client application](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/02-content-understanding-api.html) | 2026-12-24 (own subscription) | [Complete - lab evidence](4-6-content-understanding-client/) | Client app extracting fields from carrier documents |
 | 4.7 | [Extract data with Azure Document Intelligence](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/03-document-intelligence.html) | 2026-12-24 (own subscription; SDK adaptation) | [Complete (adapted) - lab evidence](4-7-document-intelligence/) · Studio steps run in code | Freight-invoice extraction for cost auditing |
-| 4.8 | [Create a knowledge-mining solution with Azure AI Search](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/04-knowledge-mining.html) | | Related work - verify | Searchable archive of carrier contracts and rate cards |
+| 4.8 | [Create a knowledge-mining solution with Azure AI Search](https://microsoftlearning.github.io/mslearn-ai-information-extraction/Instructions/Exercises/04-knowledge-mining.html) | 2026-12-26 (own subscription; Free-tier adaptation) | [Complete (adapted) - lab evidence](4-8-knowledge-mining/) · semantic ranking omitted | Searchable archive of carrier contracts and rate cards |
 
 ## Optional extras
 
